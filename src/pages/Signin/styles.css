@@ -1,0 +1,14 @@
+.sign-in-block {
+    background-color: var(--color-surface-primary);
+    margin-top: 35px;
+    width: 100%;
+}
+
+.nbb-signin-forgot-password {
+    color: var(--color-text-link);
+    text-align: center;
+}
+
+.nbb-signin-title {
+    font-size: 25px !important;
+}
