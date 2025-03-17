@@ -2,11 +2,16 @@ import {MatchingAppDomain} from '@basaldev/nodeblocks-frontend-domain-matching-a
 import React from 'react';
 import {ToastContainer} from 'react-toastify';
 
+import {AsideBar} from './components/AsideBar';
+import {Footer} from './components/Footer';
 import {LoadingScreen} from './components/LoadingScreen';
+import {NavBar} from './components/NavBar';
 import {pageSize} from './constants';
 import {serviceEndpoints} from './constants/env';
+import {HomePage} from './pages/Home';
 import {SigninPage} from './pages/Signin';
 import {routes} from './routes';
+import {CustomProduct} from './types/product';
 
 function App() {
   return (
@@ -25,9 +30,21 @@ function App() {
           console?.log?.('middleware', middleware);
         }
         let Page = null;
+        const isLoggedIn = middleware.isLoggedIn();
+
         switch (state.currentPage) {
           case 'home': {
-            Page = <div>Home page</div>;
+            if (middleware.isLoggedIn()) {
+              middleware.redirect(routes.page);
+              return;
+            }
+            Page = (
+              <HomePage
+                attributes={state.homeProducts?.[0]?.attributes || []}
+                products={(state.homeProducts || []) as unknown as CustomProduct[]}
+                onRedirect={middleware.redirect}
+              />
+            );
             break;
           }
           case 'login': {
@@ -49,6 +66,10 @@ function App() {
           }
         }
 
+        const onToggleMenu = () => {
+          middleware.onActionToggleMenu(!state.isMenuOpen);
+        };
+
         return (
           <React.Fragment>
             <ToastContainer
@@ -66,10 +87,13 @@ function App() {
               limit={3}
               toastClassName="toast-container"
             />
+            <AsideBar isMenuOpen={state.isMenuOpen} setIsMenuOpen={onToggleMenu} isLoggedIn={isLoggedIn} />
+            <NavBar onToggleMenu={onToggleMenu} isLoggedIn={isLoggedIn} onRedirect={middleware.redirect} />
             <main className="main-container">
               {state.isLoading && <LoadingScreen />}
               {Page}
             </main>
+            <Footer />
           </React.Fragment>
         );
       }}

@@ -1,7 +1,5 @@
 import {type api} from '@basaldev/blocks-frontend-sdk';
 
-export type CapitalRange = '<1000000' | '1000000-5000000' | '5000000-10000000' | '10000000-50000000' | '>50000000';
-
 export type ApplicationUserInfo = {
   contact_name: string;
   contact_email_address: string;
@@ -19,7 +17,7 @@ export type SubscriptionStatus =
   | 'unpaid';
 
 export type CustomOrganization = api.OrganizationResponse<{
-  capital_range: CapitalRange;
+  capital_range: string;
   representative_person_name: string;
   establishment_year: number;
   establishment_month: number;

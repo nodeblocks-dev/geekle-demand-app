@@ -1,9 +1,5 @@
 import {AuditStatus} from '../types/organization';
 
-export const links = {
-  stripe: 'https://dashboard.stripe.com/login',
-};
-
 export const statuses: Record<AuditStatus, string> = {
   [AuditStatus.WAITING_FOR_REVIEW]: '審査中',
   [AuditStatus.APPROVED]: '承認済',
@@ -52,4 +48,5 @@ export const pageSize = {
   invitations: 20,
   productsList: 20,
   usersList: 20,
+  categories: 100,
 };
