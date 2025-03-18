@@ -13,3 +13,11 @@ export const getErrorMessage = (errors: NBError[]) => {
 export const getTotalPages = (total: number, pageSize: number) => {
   return Math.ceil(total / pageSize);
 };
+
+export const debounce = (func: (...args: unknown[]) => void, delay = 150) => {
+  let timeout: number | undefined;
+  return function (...args: unknown[]) {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => func(...args), delay);
+  };
+};

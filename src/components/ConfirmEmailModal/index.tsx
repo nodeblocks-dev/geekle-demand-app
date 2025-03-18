@@ -1,12 +1,12 @@
 import {Typography} from '@basaldev/blocks-frontend-framework';
 import {Modal} from '@basaldev/blocks-frontend-framework';
 
-type SuccessModalProps = {
+type ConfirmEmailModalProps = {
   open: boolean;
   email: string;
 };
 
-export const SuccessModal = ({open, email}: SuccessModalProps) => {
+export const ConfirmEmailModal = ({open, email}: ConfirmEmailModalProps) => {
   return (
     <Modal
       displayModal={open}
@@ -15,7 +15,6 @@ export const SuccessModal = ({open, email}: SuccessModalProps) => {
       titleIcon={'mail'}
       headerAlign="center"
       contentAlign="center"
-      size="M"
       paddingSize="S"
       contentPadding={false}
       content={

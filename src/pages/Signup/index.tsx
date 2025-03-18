@@ -2,10 +2,8 @@ import './styles.css';
 
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import SignUpBlock from '@nodeblocks/frontend-sign-up-block';
-import {useState} from 'react';
 
 import {routes} from '../../routes';
-import {SuccessModal} from './blocks';
 
 export type SignUpFormData = {
   email: string;
@@ -21,19 +19,13 @@ export type SignUpPageProps = {
 };
 
 export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
-  const [successEmail, setSuccessEmail] = useState<string | undefined>(undefined);
-
   const handleRedirect = (path: string) => () => {
     onRedirect(path);
   };
 
   const handleSignUp = async (data: SignUpFormData) => {
     const {email, password, agreesPrivacyPolicy, agreesUserAgreement} = data;
-    console.log(data);
-    const success = await onSignUp(email, password, agreesUserAgreement, agreesPrivacyPolicy);
-    if (success) {
-      setSuccessEmail(email);
-    }
+    await onSignUp(email, password, agreesUserAgreement, agreesPrivacyPolicy);
   };
 
   return (
@@ -73,9 +65,11 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
           },
           GotoSignIn: {
             content: (
-              <Typography color="brand">
-                すでに会員の方はこちらから<Typography>に同意</Typography>
-              </Typography>
+              <div onClick={handleRedirect(routes.signIn)}>
+                <Typography color="brand">
+                  すでに会員の方はこちらから<Typography>に同意</Typography>
+                </Typography>
+              </div>
             ),
           },
         }}
@@ -83,7 +77,6 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
       <Button className="go-home-button" fill="fill0" width="full" onClick={handleRedirect(routes.home)}>
         前の画面に戻る
       </Button>
-      <SuccessModal open={!!successEmail} email={successEmail || ''} />
     </div>
   );
 };

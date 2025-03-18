@@ -1,6 +1,8 @@
 import {SideNavigation} from '@nodeblocks/frontend-side-navigation-block';
 import React from 'react';
 
+import {routes} from '../../routes';
+
 export type MatchingAppSideNavigationProps = {
   isMenuOpen: boolean;
   setIsMenuOpen: (isOpen: boolean) => void;
@@ -13,15 +15,15 @@ export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn}: MatchingAppSid
       <SideNavigation.Items>
         {!isLoggedIn && (
           <React.Fragment>
-            <a key="positions" href="/positions">
+            <a key="positions" href={routes.positions}>
               <span className="material-symbols-outlined">search</span>
               <span>求人検索</span>
             </a>
-            <a key="job-applications" href="/job-applications">
+            <a key="job-applications" href={routes.applications}>
               <span className="material-symbols-outlined">maps_home_work</span>
               <span>求人掲載したい企業の方</span>
             </a>
-            <a key="profile" href="/profile">
+            <a key="profile" href="https://nodeblocks.com/privacy-policy">
               <span className="material-symbols-outlined">privacy_tip</span>
               <span>プライバシーポリシー</span>
             </a>
@@ -29,23 +31,23 @@ export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn}: MatchingAppSid
         )}
         {isLoggedIn && (
           <>
-            <a key="positions" href="/positions">
+            <a key="positions" href={routes.positions}>
               <span className="material-symbols-outlined">search</span>
               <span>求人検索</span>
             </a>
-            <a key="job-applications" href="/job-applications">
+            <a key="job-applications" href={routes.applications}>
               <span className="material-symbols-outlined">front_hand</span>
               <span>応募・お気に入り</span>
             </a>
-            <a key="profile" href="/profile">
+            <a key="profile" href={routes.profile}>
               <span className="material-symbols-outlined">person</span>
               <span>プロフィール</span>
             </a>
-            <a key="settings" href="/settings">
+            <a key="settings" href={routes.settings}>
               <span className="material-symbols-outlined">settings</span>
               <span>設定</span>
             </a>
-            <a key="logout" href="/logout">
+            <a key="logout" href={routes.logout}>
               <span className="material-symbols-outlined">logout</span>
               <span>ログアウト</span>
             </a>
