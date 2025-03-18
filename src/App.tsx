@@ -3,19 +3,23 @@ import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
 import {AsideBar} from './components/AsideBar';
+import {ConfirmEmailModal} from './components/ConfirmEmailModal';
 import {Footer} from './components/Footer';
 import {LoadingScreen} from './components/LoadingScreen';
 import {NavBar} from './components/NavBar';
 import {errorMessages, pageSize, skills_name, successMessages} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {HomePage} from './pages/Home';
+import {ResetPasswordPage} from './pages/ResetPassword';
+import {ResetPasswordSubmitPage} from './pages/ResetPasswordSubmit';
+import {ResetPasswordSuccessPage} from './pages/ResetPasswordSuccess';
 import {SigninPage} from './pages/Signin';
 import {SignUpPage} from './pages/Signup';
 import {SignupWizard} from './pages/SignupWizard';
 import {routes, SignUpWizardRoutes} from './routes';
 import {CustomProduct} from './types/product';
 import {CustomUser, UpdateUser, UserCustomFields} from './types/user';
-import {getErrorMessage} from './utils/common';
+import {debounce, getErrorMessage} from './utils/common';
 
 const emptyNavigationPaths = ['login', 'sign_up', 'sign_up_wizard'];
 
@@ -24,13 +28,14 @@ function App() {
     <MatchingAppDomain<UserCustomFields>
       applicationType={['demand']}
       serviceEndpoints={serviceEndpoints}
-      logoutRedirectUrl={routes.login}
-      notLoggedInRedirect={routes.home}
       sessionType="local_storage"
       defaultWizardPage="base-info"
       attributesName={skills_name}
-      loggedInRedirectUrl={routes.home}
+      loggedInRedirectUrl={routes.page}
+      logoutRedirectUrl={routes.login}
+      notLoggedInRedirect={routes.home}
       pageSize={pageSize}
+      verifiedEmailUrl={routes.signUpWizard('base-info')}
     >
       {({state, middleware}) => {
         if (import.meta.env.DEV) {
@@ -42,10 +47,6 @@ function App() {
 
         switch (state.currentPage) {
           case 'home': {
-            // if (isLoggedIn) {
-            //   middleware.redirect(routes.page);
-            //   return;
-            // }
             Page = (
               <HomePage
                 attributes={state.attributes || []}
@@ -60,18 +61,14 @@ function App() {
             break;
           }
           case 'login': {
-            if (isLoggedIn) {
-              middleware.redirect(state.intendedUrl || routes.home);
-              return;
-            }
-
             Page = (
               <SigninPage
-                hasError={state.hasError}
+                error={getErrorMessage(state.errors)}
                 isLoading={state.isLoading}
                 onLogin={middleware.onActionLogin}
-                onSuccessLogin={middleware.onSuccessLogin}
                 intendedUrl={state.intendedUrl}
+                onRedirect={middleware.redirect}
+                onSuccess={middleware.onSuccessLogin}
               />
             );
             break;
@@ -108,7 +105,7 @@ function App() {
             break;
           }
           case 'verify_email_success': {
-            toast.success(successMessages.VERIFY_EMAIL_SUCCESS);
+            debounce(() => toast.success(successMessages.VERIFY_EMAIL_SUCCESS));
             Page = <LoadingScreen />;
             break;
           }
@@ -155,14 +152,72 @@ function App() {
             );
             break;
           }
+          case 'reset_password_request': {
+            const onResetPassword = async (email: string) => {
+              const res = await middleware.onRequestPasswordChange(email);
+              if (res) {
+                toast.success(successMessages.PASSWORD_RESET_REQUESTED);
+                middleware.redirect(routes.login);
+              } else {
+                toast.error(getErrorMessage(state.errors));
+              }
+            };
+
+            Page = <ResetPasswordPage onResetPassword={onResetPassword} />;
+            break;
+          }
+          case 'reset_password_submit': {
+            const onSubmitResetPassword = async (password: string, repeatPassword: string) => {
+              if (!password || !repeatPassword) {
+                toast.error(errorMessages.ALL_FIELDS_REQUIRED);
+                return;
+              }
+              if (password !== repeatPassword) {
+                toast.error(errorMessages.PASSWORD_NOT_MATCH);
+                return;
+              }
+              const res = await middleware.onResetPasswordSubmit({
+                password,
+                token: state.resetPasswordToken,
+              });
+              if (res) {
+                middleware.redirect(routes.resetPasswordSuccess);
+              } else {
+                toast.error(getErrorMessage(state.errors));
+              }
+            };
+            Page = <ResetPasswordSubmitPage onSubmitResetPassword={onSubmitResetPassword} />;
+            break;
+          }
+          case 'reset_password_success': {
+            const onRedirect = () => {
+              middleware.redirect(routes.login);
+            };
+
+            Page = <ResetPasswordSuccessPage onRedirect={onRedirect} />;
+            break;
+          }
         }
 
         const onToggleMenu = () => {
           middleware.onActionToggleMenu(!state.isMenuOpen);
         };
 
+        const backButton =
+          state.currentPage === 'reset_password_request'
+            ? {
+                title: 'パスワードを再設定',
+                onClick: () => {
+                  middleware.redirect(routes.login);
+                },
+              }
+            : undefined;
+
         return (
           <React.Fragment>
+            {state.loggedInUser?.email && !state.loggedInUser?.emailVerified && (
+              <ConfirmEmailModal open={true} email={state.loggedInUser?.email} />
+            )}
             <ToastContainer
               position="top-center"
               autoClose={3000}
@@ -184,6 +239,7 @@ function App() {
               isLoggedIn={isLoggedIn}
               onRedirect={middleware.redirect}
               hideLinks={emptyNavigationPaths.includes(state.currentPage)}
+              backButton={backButton}
             />
             <main className="main-container">
               {state.isLoading && <LoadingScreen />}

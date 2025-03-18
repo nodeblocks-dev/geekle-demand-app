@@ -28,3 +28,6 @@
     flex-direction: row;
 }
 
+.nav-bar-gray {
+    background-color: var(--color-background-primary);
+}

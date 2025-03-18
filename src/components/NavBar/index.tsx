@@ -11,23 +11,40 @@ export type LoggedOutNavbarProps = {
   onRedirect: (path: string) => void;
   isLoggedIn: boolean;
   hideLinks: boolean;
+  backButton?: {
+    title: string;
+    onClick: () => void;
+  };
 };
 
-export const NavBar = ({onRedirect, onToggleMenu, isLoggedIn, hideLinks}: LoggedOutNavbarProps) => {
+export const NavBar = ({onRedirect, onToggleMenu, isLoggedIn, hideLinks, backButton}: LoggedOutNavbarProps) => {
   const handleRedirect = (path: string) => () => {
     onRedirect(path);
   };
 
   return (
-    <NavbarBlock>
+    <NavbarBlock backgroundColor={backButton?.title ? 'secondary' : 'primary'}>
       <NavbarBlock.Left>
-        <div onClick={isLoggedIn ? handleRedirect(routes.home) : handleRedirect(routes.login)}>
-          <Typography className="text-bold-700" color="brand" type="heading" size="3XL">
-            Geekle
-          </Typography>
-        </div>
+        {backButton?.title ? (
+          <div className="nav-back-button" onClick={backButton.onClick}>
+            <span className="material-symbols-outlined">arrow_back</span>
+          </div>
+        ) : (
+          <div onClick={isLoggedIn ? handleRedirect(routes.home) : handleRedirect(routes.login)}>
+            <Typography className="text-bold-700" color="brand" type="heading" size="3XL">
+              Geekle
+            </Typography>
+          </div>
+        )}
       </NavbarBlock.Left>
-      {!hideLinks && (
+      {backButton?.title && (
+        <NavbarBlock.Center>
+          <Typography type="heading" size="L" weight="bold">
+            {backButton.title}
+          </Typography>
+        </NavbarBlock.Center>
+      )}
+      {!hideLinks && !backButton && (
         <NavbarBlock.Right>
           {isLoggedIn ? (
             <React.Fragment>
