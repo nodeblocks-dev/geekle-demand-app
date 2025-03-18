@@ -1,0 +1,227 @@
+import {Button, CheckboxField, Select, Typography} from '@basaldev/blocks-frontend-framework';
+import {api} from '@basaldev/blocks-frontend-sdk';
+import React, {useState} from 'react';
+
+import {compensationAmountValues, compensationTypeValues, skills_name, years_experience} from '../../constants';
+import {routes} from '../../routes';
+import {translations} from '../../translations';
+import {SignupWizardValues} from '.';
+
+export type BasicInformationProps = {
+  onSubmit: (data: SignupWizardValues['experience']) => void;
+  onRedirect: (path: string) => void;
+  categories: api.CategoryResponse[];
+};
+
+export const ExperienceInformation = ({onRedirect, onSubmit, categories}: BasicInformationProps) => {
+  const [step, setStep] = useState<'experience' | 'years'>('experience');
+  const [selectedAttributes, setSelectedAttributes] = useState<string[]>([]);
+  const [years, setYears] = useState<Record<string, string>>({});
+
+  const handleSelect = (value: string | null, name?: string) => {
+    if (!value || !name) return;
+    setYears(prev => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const onBack = () => {
+    if (step === 'years') {
+      setStep('experience');
+    } else {
+      onRedirect(routes.signUpWizard('base-info'));
+    }
+  };
+
+  const onNext = () => {
+    if (step === 'experience') {
+      setStep('years');
+    } else {
+      onSubmit(years);
+    }
+  };
+
+  const isDisabled =
+    step === 'experience'
+      ? !selectedAttributes.length
+      : Object.values(years)?.length !== selectedAttributes.length || Object.values(years).some(year => !year);
+
+  return (
+    <div className="experience-information-container">
+      <Typography className="experience-information-title" weight="bold" size="2XL">
+        {step === 'experience' ? '職種' : '経験年数'}
+      </Typography>
+      <Typography className="experience-information-subtitle" weight="bold" size="S">
+        {step === 'experience' ? 'ご自身の職種を選択してください' : 'それぞれのスキルの経験年数を選択してください'}
+      </Typography>
+      <div className="experience-information-form">
+        {step === 'experience' && (
+          <CheckboxField
+            label="役割"
+            fill={'fill'}
+            onChange={setSelectedAttributes}
+            items={categories?.map(attr => ({
+              key: attr.name,
+              label: translations.categories[attr.name as keyof typeof translations.categories],
+            }))}
+            value={selectedAttributes}
+          />
+        )}
+        {step === 'years' && (
+          <React.Fragment>
+            {selectedAttributes.map(attr => (
+              <Select
+                key={attr}
+                label={translations.categories[attr as keyof typeof translations.categories]}
+                placeholder="経験年数を選択"
+                name={attr}
+                onChange={handleSelect}
+                value={years[attr]}
+                selectOptionValues={years_experience}
+              />
+            ))}
+          </React.Fragment>
+        )}
+
+        <Button isDisabled={isDisabled} fill="fill" width="full" onClick={onNext}>
+          次へ
+        </Button>
+        <Button fill="fill0" width="full" onClick={onBack}>
+          戻る
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export type SkillsInformationProps = {
+  onSubmit: (data: SignupWizardValues['skills']) => void;
+  onRedirect: (path: string) => void;
+  attributes: api.AttributeResponse[];
+  experience: SignupWizardValues['experience'];
+};
+
+export const SkillsInformation = ({onSubmit, onRedirect, experience, attributes}: SkillsInformationProps) => {
+  const experienceKeys = Object.entries(experience)
+    ?.filter(([, value]) => !!value)
+    .map(([key]) => key);
+  const [step, setStep] = useState(experienceKeys[0]);
+  const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
+
+  const group = attributes
+    ?.find(attr => attr.name === skills_name)
+    ?.itemGroups?.find(group => group.categoryIds?.find(id => id === step));
+
+  const items = attributes
+    ?.find(attr => attr.name === skills_name)
+    ?.items?.filter(item => item?.groupName === group?.key);
+
+  const onNext = () => {
+    if (experienceKeys.indexOf(step) === experienceKeys.length - 1) {
+      onSubmit(selectedSkills);
+    } else {
+      setStep(experienceKeys[experienceKeys.indexOf(step) + 1]);
+    }
+  };
+
+  const onBack = () => {
+    if (experienceKeys.indexOf(step) === 0) {
+      onRedirect(routes.signUpWizard('experience'));
+    } else {
+      setStep(experienceKeys[experienceKeys.indexOf(step) - 1]);
+    }
+  };
+
+  return (
+    <div className="experience-information-container">
+      <Typography className="experience-information-title" weight="bold" size="2XL">
+        {translations.categories[step as keyof typeof translations.categories]}
+      </Typography>
+      <Typography className="experience-information-subtitle" weight="bold" size="S">
+        お持ちのスキルを選択してください
+      </Typography>
+      <div className="experience-information-form">
+        <CheckboxField
+          label="バックエンド技術"
+          cols={2}
+          fill={'fill'}
+          onChange={setSelectedSkills}
+          items={
+            items?.map(attr => ({
+              key: attr.key,
+              label: attr.value,
+            })) ?? []
+          }
+          value={selectedSkills}
+        />
+        <Button isDisabled={!selectedSkills.length} fill="fill" width="full" onClick={onNext}>
+          次へ
+        </Button>
+        <Button fill="fill0" width="full" onClick={onBack}>
+          戻る
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export type SalaryInformationProps = {
+  onSubmit: (data: SignupWizardValues['salary']) => void;
+  onRedirect: (path: string) => void;
+};
+
+export const SalaryInformation = ({onSubmit, onRedirect}: SalaryInformationProps) => {
+  const [compensationType, setCompensationType] = useState<string>('');
+  const [compensationAmount, setCompensationAmount] = useState<string>('');
+
+  const onNext = () => {
+    onSubmit({compensation_type: compensationType, compensation_amount: compensationAmount});
+  };
+
+  const onBack = () => {
+    onRedirect(routes.signUpWizard('skills'));
+  };
+
+  const handleCompensationTypeChange = (value: string | null) => {
+    setCompensationType(value ?? '');
+    setCompensationAmount('');
+  };
+
+  const handleCompensationAmountChange = (value: string | null) => {
+    setCompensationAmount(value ?? '');
+  };
+
+  return (
+    <div className="salary-information-container">
+      <Typography className="salary-information-title" weight="bold" size="2XL">
+        希望報酬
+      </Typography>
+      <div className="salary-information-form">
+        <Select
+          label="希望報酬タイプ"
+          isRequired
+          name="compensation_type"
+          selectOptionValues={compensationTypeValues}
+          onChange={handleCompensationTypeChange}
+        />
+        <Select
+          isDisabled={!compensationType}
+          label="希望報酬"
+          isRequired
+          name="compensation_amount"
+          selectOptionValues={
+            !compensationType ? [] : compensationAmountValues[compensationType as keyof typeof compensationAmountValues]
+          }
+          onChange={handleCompensationAmountChange}
+        />
+        <Button fill="fill" width="full" onClick={onNext}>
+          次へ
+        </Button>
+        <Button fill="fill0" width="full" onClick={onBack}>
+          戻る
+        </Button>
+      </div>
+    </div>
+  );
+};

@@ -45,7 +45,7 @@ export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn}: MatchingAppSid
               <span className="material-symbols-outlined">settings</span>
               <span>設定</span>
             </a>
-            <a key="settings" href="/logout">
+            <a key="logout" href="/logout">
               <span className="material-symbols-outlined">logout</span>
               <span>ログアウト</span>
             </a>

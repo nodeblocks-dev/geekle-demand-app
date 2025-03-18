@@ -1,0 +1,26 @@
+.nbb-signup {
+  min-width: 375px;
+  padding: 0 !important;
+
+  .nbb-signin-link {
+    justify-content: center;
+  }
+
+  .MuiInput-root {
+    border-color: var(--color-border-mid-emphasis) !important;
+    background-color: var(--color-background-primary) !important;
+
+    input {
+      border-color: var(--color-border-mid-emphasis) !important;
+      background-color: var(--color-background-primary) !important;
+    }
+  }
+}
+
+.nbb-signup-container {
+  padding: 40px 16px;
+}
+
+.go-home-button {
+  margin-top: 32px;
+}

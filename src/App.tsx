@@ -1,26 +1,34 @@
 import {MatchingAppDomain} from '@basaldev/nodeblocks-frontend-domain-matching-app';
 import React from 'react';
-import {ToastContainer} from 'react-toastify';
+import {toast, ToastContainer} from 'react-toastify';
 
 import {AsideBar} from './components/AsideBar';
 import {Footer} from './components/Footer';
 import {LoadingScreen} from './components/LoadingScreen';
 import {NavBar} from './components/NavBar';
-import {pageSize} from './constants';
+import {errorMessages, pageSize, skills_name, successMessages} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {HomePage} from './pages/Home';
 import {SigninPage} from './pages/Signin';
-import {routes} from './routes';
+import {SignUpPage} from './pages/Signup';
+import {SignupWizard} from './pages/SignupWizard';
+import {routes, SignUpWizardRoutes} from './routes';
 import {CustomProduct} from './types/product';
+import {CustomUser, UpdateUser, UserCustomFields} from './types/user';
+import {getErrorMessage} from './utils/common';
+
+const emptyNavigationPaths = ['login', 'sign_up', 'sign_up_wizard'];
 
 function App() {
   return (
-    <MatchingAppDomain
+    <MatchingAppDomain<UserCustomFields>
       applicationType={['demand']}
       serviceEndpoints={serviceEndpoints}
-      logoutRedirectUrl="/login"
-      notLoggedInRedirect="/login"
+      logoutRedirectUrl={routes.login}
+      notLoggedInRedirect={routes.home}
       sessionType="local_storage"
+      defaultWizardPage="base-info"
+      attributesName={skills_name}
       loggedInRedirectUrl={routes.home}
       pageSize={pageSize}
     >
@@ -34,23 +42,27 @@ function App() {
 
         switch (state.currentPage) {
           case 'home': {
-            if (middleware.isLoggedIn()) {
-              middleware.redirect(routes.page);
-              return;
-            }
+            // if (isLoggedIn) {
+            //   middleware.redirect(routes.page);
+            //   return;
+            // }
             Page = (
               <HomePage
-                attributes={state.homeProducts?.[0]?.attributes || []}
+                attributes={state.attributes || []}
                 products={(state.homeProducts || []) as unknown as CustomProduct[]}
                 onRedirect={middleware.redirect}
               />
             );
             break;
           }
+          case 'my_page': {
+            Page = <div>My Page</div>;
+            break;
+          }
           case 'login': {
-            const isLoggedIn = middleware.isLoggedIn();
             if (isLoggedIn) {
               middleware.redirect(state.intendedUrl || routes.home);
+              return;
             }
 
             Page = (
@@ -60,6 +72,85 @@ function App() {
                 onLogin={middleware.onActionLogin}
                 onSuccessLogin={middleware.onSuccessLogin}
                 intendedUrl={state.intendedUrl}
+              />
+            );
+            break;
+          }
+          case 'sign_up': {
+            const onSignUp = async (email: string, password: string, termsOfUse: boolean, privacyPolicy: boolean) => {
+              if (!email || !password) {
+                middleware.updateState('errors', [
+                  {
+                    code: 'ALL_FIELDS_REQUIRED',
+                    error: new Error(errorMessages.ALL_FIELDS_REQUIRED),
+                    message: errorMessages.ALL_FIELDS_REQUIRED,
+                  },
+                ]);
+                return false;
+              }
+              if (!privacyPolicy || !termsOfUse) {
+                middleware.updateState('errors', [
+                  {
+                    code: 'TERMS_AND_PRIVACY_POLICY_REQUIRED',
+                    error: new Error(errorMessages.TERMS_AND_PRIVACY_POLICY_REQUIRED),
+                    message: errorMessages.TERMS_AND_PRIVACY_POLICY_REQUIRED,
+                  },
+                ]);
+                return false;
+              }
+              await middleware.onActionSignUp({email, password, privacyPolicy, termsOfUse});
+              return true;
+            };
+
+            Page = (
+              <SignUpPage error={getErrorMessage(state.errors)} onRedirect={middleware.redirect} onSignUp={onSignUp} />
+            );
+            break;
+          }
+          case 'verify_email_success': {
+            toast.success(successMessages.VERIFY_EMAIL_SUCCESS);
+            Page = <LoadingScreen />;
+            break;
+          }
+          case 'sign_up_wizard': {
+            const page = state.signUpWizardPage as SignUpWizardRoutes;
+
+            const onUpdate = async (values: UpdateUser) => {
+              const res = await middleware.onUpdateUser({
+                ...values,
+                customFields: {
+                  ...values.customFields,
+                  ...(page === 'salary' ? {is_signup_wizard_complete: true} : {}),
+                  //todo: adapter `rest` all values, so it should be nullefied
+                  years_experience: {
+                    ...state?.categories?.reduce((acc, category) => {
+                      return {
+                        ...acc,
+                        [category.name]: null,
+                      };
+                    }, {}),
+                    ...values.customFields?.years_experience,
+                  },
+                } satisfies UpdateUser['customFields'],
+              });
+              if (res && page === 'salary') {
+                toast.success(successMessages.SIGNUP_WIZARD_SUCCESS);
+              }
+              if (!res) {
+                toast.error(getErrorMessage(state.errors));
+                return false;
+              }
+              return true;
+            };
+
+            Page = (
+              <SignupWizard
+                onRedirect={middleware.redirect}
+                categories={state.categories || []}
+                attributes={state.attributes || []}
+                onUpdate={onUpdate}
+                user={state.loggedInUser as CustomUser}
+                page={page}
               />
             );
             break;
@@ -88,12 +179,17 @@ function App() {
               toastClassName="toast-container"
             />
             <AsideBar isMenuOpen={state.isMenuOpen} setIsMenuOpen={onToggleMenu} isLoggedIn={isLoggedIn} />
-            <NavBar onToggleMenu={onToggleMenu} isLoggedIn={isLoggedIn} onRedirect={middleware.redirect} />
+            <NavBar
+              onToggleMenu={onToggleMenu}
+              isLoggedIn={isLoggedIn}
+              onRedirect={middleware.redirect}
+              hideLinks={emptyNavigationPaths.includes(state.currentPage)}
+            />
             <main className="main-container">
               {state.isLoading && <LoadingScreen />}
               {Page}
             </main>
-            <Footer />
+            <Footer hideLinks={emptyNavigationPaths.includes(state.currentPage)} />
           </React.Fragment>
         );
       }}

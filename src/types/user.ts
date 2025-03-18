@@ -11,6 +11,24 @@ export type UserCustomFields = {
   years_experience: YearsExperienceMap;
   compensation_type: string;
   compensation_amount: string;
+  is_signup_wizard_complete?: boolean;
 };
 
-export type CustomUser = api.UserResponse<UserCustomFields>;
+export type CustomUser = api.UserResponse<Partial<UserCustomFields>>;
+
+export type UpdateUser = Partial<
+  Omit<
+    api.UserResponse<Partial<UserCustomFields>>,
+    | 'id'
+    | 'createdAt'
+    | 'updatedAt'
+    | 'provider'
+    | 'providerId'
+    | 'isLocked'
+    | 'failedAttempts'
+    | 'reviewStats'
+    | 'typeId'
+    | 'emailVerified'
+    | 'email'
+  >
+>;

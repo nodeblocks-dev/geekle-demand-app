@@ -1,5 +1,7 @@
 import {AuditStatus} from '../types/organization';
 
+export const skills_name = 'skills';
+
 export const statuses: Record<AuditStatus, string> = {
   [AuditStatus.WAITING_FOR_REVIEW]: '審査中',
   [AuditStatus.APPROVED]: '承認済',
@@ -15,6 +17,7 @@ export const errorMessages = {
   ERROR_CREATING_INVITATION: 'メールアドレスはすでに存在します',
   PASSWORD_NOT_MATCH: 'パスワードが一致しません',
   ALL_FIELDS_REQUIRED: 'すべての欄にご記入ください',
+  TERMS_AND_PRIVACY_POLICY_REQUIRED: '利用規約とプライバシーポリシーに同意してください',
   ERROR_ACCEPTING_INVITATION: 'アカウント作成に失敗しました',
   INVITATION_NOT_FOUND: '招待が見つかりません',
   FAILED_LOGIN: 'ログインに失敗しました',
@@ -25,6 +28,8 @@ export const errorMessages = {
 };
 
 export const successMessages = {
+  SIGNUP_WIZARD_SUCCESS: 'プロフィールの作成が完了しました',
+  VERIFY_EMAIL_SUCCESS: 'メールアドレスの認証が完了しました。',
   ACCOUNT_CREATED: 'アカウント作成が完了しました',
   INVITATION_SENT: '招待メールの送信が完了しました',
   REJECT_APPLICATION: (organizationName: string) => `${organizationName}を却下しました`,
@@ -50,3 +55,94 @@ export const pageSize = {
   usersList: 20,
   categories: 100,
 };
+
+export const years_experience = [
+  {label: '1年未満', value: 'lt1'},
+  {label: '1~3年', value: '1-3'},
+  {label: '3~5年', value: '3-5'},
+  {label: '5~10年', value: '5-10'},
+  {label: '10年以上', value: 'gt10'},
+];
+
+export const compensationTypeValues = [
+  {label: '時給', value: 'hour'},
+  {label: '日給', value: 'day'},
+  {label: '月給', value: 'month'},
+];
+
+export const compensationAmountValues = {
+  day: [
+    {label: '日 10000円未満', value: 'lt10000'},
+    {label: '日 10000~20000円', value: '10000-20000'},
+    {label: '日 20000~30000円', value: '20000-30000'},
+    {label: '日 30000~40000円', value: '30000-40000'},
+    {label: '日 40000~50000円', value: '40000-50000'},
+    {label: '日 50000円以上', value: 'gt50000'},
+  ],
+  month: [
+    {label: '月 20万円未満', value: 'lt200000'},
+    {label: '月 20~40万円', value: '200000-400000'},
+    {label: '月 40~60万円', value: '400000-600000'},
+    {label: '月 60~80万円', value: '600000-800000'},
+    {label: '月 80~100万円', value: '800000-1000000'},
+    {label: '月 100万円以上', value: 'gt1000000'},
+  ],
+  hour: [
+    {label: '時 2000円未満', value: 'lt2000'},
+    {label: '時 2000~3000円', value: '2000-3000'},
+    {label: '時 3000~4000円', value: '3000-4000'},
+    {label: '時 4000~5000円', value: '4000-5000'},
+    {label: '時 5000~6000円', value: '5000-6000'},
+    {label: '時 6000円以上', value: 'gt6000'},
+  ],
+};
+
+export const prefectures = [
+  {label: '北海道', value: '北海道'}, // Hokkaido
+  {label: '青森県', value: '青森県'}, // Aomori
+  {label: '岩手県', value: '岩手県'}, // Iwate
+  {label: '宮城県', value: '宮城県'}, // Miyagi
+  {label: '秋田県', value: '秋田県'}, // Akita
+  {label: '山形県', value: '山形県'}, // Yamagata
+  {label: '福島県', value: '福島県'}, // Fukushima
+  {label: '茨城県', value: '茨城県'}, // Ibaraki
+  {label: '栃木県', value: '栃木県'}, // Tochigi
+  {label: '群馬県', value: '群馬県'}, // Gunma
+  {label: '埼玉県', value: '埼玉県'}, // Saitama
+  {label: '千葉県', value: '千葉県'}, // Chiba
+  {label: '東京都', value: '東京都'}, // Tokyo
+  {label: '神奈川県', value: '神奈川県'}, // Kanagawa
+  {label: '新潟県', value: '新潟県'}, // Niigata
+  {label: '富山県', value: '富山県'}, // Toyama
+  {label: '石川県', value: '石川県'}, // Ishikawa
+  {label: '福井県', value: '福井県'}, // Fukui
+  {label: '山梨県', value: '山梨県'}, // Yamanashi
+  {label: '長野県', value: '長野県'}, // Nagano
+  {label: '岐阜県', value: '岐阜県'}, // Gifu
+  {label: '静岡県', value: '静岡県'}, // Shizuoka
+  {label: '愛知県', value: '愛知県'}, // Aichi
+  {label: '三重県', value: '三重県'}, // Mie
+  {label: '滋賀県', value: '滋賀県'}, // Shiga
+  {label: '京都府', value: '京都府'}, // Kyoto
+  {label: '大阪府', value: '大阪府'}, // Osaka
+  {label: '兵庫県', value: '兵庫県'}, // Hyogo
+  {label: '奈良県', value: '奈良県'}, // Nara
+  {label: '和歌山県', value: '和歌山県'}, // Wakayama
+  {label: '鳥取県', value: '鳥取県'}, // Tottori
+  {label: '島根県', value: '島根県'}, // Shimane
+  {label: '岡山県', value: '岡山県'}, // Okayama
+  {label: '広島県', value: '広島県'}, // Hiroshima
+  {label: '山口県', value: '山口県'}, // Yamaguchi
+  {label: '徳島県', value: '徳島県'}, // Tokushima
+  {label: '香川県', value: '香川県'}, // Kagawa
+  {label: '愛媛県', value: '愛媛県'}, // Ehime
+  {label: '高知県', value: '高知県'}, // Kochi
+  {label: '福岡県', value: '福岡県'}, // Fukuoka
+  {label: '佐賀県', value: '佐賀県'}, // Saga
+  {label: '長崎県', value: '長崎県'}, // Nagasaki
+  {label: '熊本県', value: '熊本県'}, // Kumamoto
+  {label: '大分県', value: '大分県'}, // Oita
+  {label: '宮崎県', value: '宮崎県'}, // Miyazaki
+  {label: '鹿児島県', value: '鹿児島県'}, // Kagoshima
+  {label: '沖縄県', value: '沖縄県'}, // Okinawa
+];

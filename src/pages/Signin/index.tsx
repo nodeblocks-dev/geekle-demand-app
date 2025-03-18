@@ -1,6 +1,7 @@
 import './styles.css';
 
 import {Typography} from '@basaldev/blocks-frontend-framework';
+import {onActionLoginResult} from '@basaldev/nodeblocks-frontend-domain-matching-app/dist/types';
 import {SignInBlock} from '@nodeblocks/frontend-sign-in-block';
 import React from 'react';
 
@@ -11,7 +12,7 @@ export type LoginPageProps = {
   isLoading: boolean;
   intendedUrl?: string;
   hasError: boolean;
-  onLogin: (loginFormData: {email: string; password: string}) => Promise<void>;
+  onLogin: (loginFormData: {email: string; password: string}) => onActionLoginResult;
   onSuccessLogin: (redirect?: string) => void;
 };
 
@@ -24,7 +25,7 @@ export function SigninPage({onLogin, onSuccessLogin, isLoading, hasError}: Login
   const handleLoginSubmit = async (data: LoginFormData) => {
     const {email, password} = data;
     await onLogin({email, password});
-    onSuccessLogin(routes.applications);
+    onSuccessLogin(routes.page);
   };
 
   return (
