@@ -183,17 +183,7 @@ export const Products = ({data, onRedirect}: ProductsProps) => {
           return {
             blocks: {
               ...defaultBlocks,
-              item: (
-                <ProductCard
-                  href={''}
-                  imageUrl={''}
-                  onNavigate={function (): void {
-                    throw new Error('Function not implemented.');
-                  }}
-                  subtitle={''}
-                  title={''}
-                />
-              ),
+              item: <ProductCard href={''} imageUrl={''} onNavigate={() => {}} subtitle={''} title={''} />,
             },
           };
         }}
