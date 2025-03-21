@@ -146,3 +146,5 @@ export const prefectures = [
   {label: '鹿児島県', value: '鹿児島県'}, // Kagoshima
   {label: '沖縄県', value: '沖縄県'}, // Okinawa
 ];
+
+export const fallbackImage = 'https://unsplash.it/640';

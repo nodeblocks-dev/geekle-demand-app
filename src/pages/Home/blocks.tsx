@@ -13,11 +13,10 @@ import heroImage from '../../assets/hero_image.png';
 import MeritFirst from '../../assets/merit_first.png';
 import MeritSecond from '../../assets/merit_second.png';
 import MeritThird from '../../assets/merit_third.png';
-import {fallbackImage} from '../../constants';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
-import {CustomProduct} from '../../types/product';
-import {formatCompensation} from '../../utils/textFormatter';
+import {ProductCustomFields} from '../../types/product';
+import {formatProductsList} from '../../utils/productFormatter';
 
 export type MeritsProps = {
   onRedirect: (path: string) => void;
@@ -105,49 +104,12 @@ export const Hero = ({onRedirect}: HeroProps) => {
 };
 
 export type ProductsProps = {
-  data: CustomProduct[];
+  data: api.ProductResponse<ProductCustomFields>[];
   onRedirect: (url: string) => void;
 };
 
 export const Products = ({data, onRedirect}: ProductsProps) => {
-  const products: ProductCardProps[] = data.map(product => {
-    return {
-      labels: {
-        chips: {
-          newProduct: '新着',
-          ...(product.customFields?.supports_remote_work ? {remoteWork: 'リモートワーク'} : {}),
-        },
-        tags: {
-          category: translations.categories[product?.category?.name as keyof typeof translations.categories],
-          ...(product.customFields?.supports_remote_work ? {remoteWork: 'フルリモート'} : {}),
-          compensation: formatCompensation(
-            product.customFields?.compensation_amount || '',
-            product.customFields?.compensation_type || '',
-          ),
-          //todo: check if location is available
-          location: product.organization?.addressLine1 || '-',
-          //todo: check if unique skills are available
-          skills: Array.isArray(product.attributes[0]?.value)
-            ? [
-                ...new Set(
-                  product.attributes[0]?.value.map(
-                    skill => product?.attributes[0]?.items?.find(item => item.key === skill)?.value || '-',
-                  ),
-                ),
-              ]
-            : [],
-        },
-      },
-      subtitleImageUrl: product.organization?.logoImageUri || '',
-      href: routes.positiondId(product.id),
-      imageUrl: product.organization?.logoImageUri || fallbackImage,
-      onNavigate: () => {
-        onRedirect(routes.positiondId(product.id));
-      },
-      subtitle: product?.organization?.name || '-',
-      title: product.name,
-    };
-  });
+  const products: ProductCardProps[] = formatProductsList(data, onRedirect);
 
   return (
     <ProductListBlock.Root>
@@ -224,10 +186,13 @@ export const HowToUse = () => {
         },
       ]}
     >
-      {defaultBlocks => {
+      {({defaultBlocks}) => {
         return {
           blocks: {
             ...defaultBlocks,
+          },
+          settings: {
+            showArrows: true,
           },
         };
       }}

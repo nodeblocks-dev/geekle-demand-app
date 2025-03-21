@@ -15,7 +15,7 @@
     "@basaldev/blocks-frontend-sdk": "^1.5.0-rc.0",
     "@basaldev/nodeblocks-frontend-domain-matching-app": "file:../../nodeblocks-frontend-domain-matching-app",
     "@nodeblocks/frontend-create-organization-block": "file:../../nodeblocks-frontend-blocks/packages/create-organization",
-    "@nodeblocks/frontend-error-block-block": "file:../../nodeblocks-frontend-blocks/packages/error-block",
+    "@nodeblocks/frontend-error-block": "file:../../nodeblocks-frontend-blocks/packages/error-block",
     "@nodeblocks/frontend-list-organization-block": "file:../../nodeblocks-frontend-blocks/packages/list-organizations",
     "@nodeblocks/frontend-list-users-block": "file:../../nodeblocks-frontend-blocks/packages/list-users",
     "@nodeblocks/frontend-navbar-block": "file:../../nodeblocks-frontend-blocks/packages/navbar",

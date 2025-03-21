@@ -1,10 +1,10 @@
 import {type api} from '@basaldev/blocks-frontend-sdk';
 
-import {CustomProduct} from '../../types/product';
+import {ProductCustomFields} from '../../types/product';
 import {FAQ, Hero, HowToUse, Merits, Products, SearchByChips} from './blocks';
 type HomePageProps = {
   onRedirect: (url: string) => void;
-  products: CustomProduct[];
+  products: api.ProductResponse<ProductCustomFields>[];
   attributes: api.AttributeResponse[];
 };
 
