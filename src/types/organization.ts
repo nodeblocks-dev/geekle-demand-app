@@ -1,5 +1,3 @@
-import {type api} from '@basaldev/blocks-frontend-sdk';
-
 export type ApplicationUserInfo = {
   contact_name: string;
   contact_email_address: string;
@@ -7,33 +5,18 @@ export type ApplicationUserInfo = {
   agree_to_terms_of_use: boolean;
 };
 
-export type SubscriptionStatus =
-  | 'trialing'
-  | 'active'
-  | 'canceled'
-  | 'incomplete'
-  | 'incomplete_expired'
-  | 'past_due'
-  | 'unpaid';
-
-export type CustomOrganization = api.OrganizationResponse<{
+export type OrganizationCustomFields = {
+  application_user_info: ApplicationUserInfo;
   capital_range: string;
+  company_registration_form_completed: boolean;
   representative_person_name: string;
-  establishment_year: number;
-  establishment_month: number;
   establishment_date: string;
   industry: string;
   industry_category: string;
   business_operations: string;
+  organization_summary: string;
   upcoming_hiring_positions: string;
-  company_registration_form_completed: boolean;
-  application_approval_date: string;
-  application_user_info: ApplicationUserInfo;
-  subscription_status: SubscriptionStatus;
-  payment_customer_id: string;
-  subscription_id: string;
-  needs_payment_method_setup: boolean;
-}>;
+};
 
 export enum AuditStatus {
   WAITING_FOR_REVIEW = 'waiting_for_review',

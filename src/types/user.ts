@@ -5,20 +5,18 @@ export type YearsExperienceMap = {
 };
 
 export type UserCustomFields = {
-  katakana_name: string;
-  profession_category_names: string[];
-  skills: string[];
-  years_experience: YearsExperienceMap;
-  compensation_type: string;
-  compensation_amount: string;
+  katakana_name?: string;
+  profession_category_names?: string[];
+  skills?: string[];
+  years_experience?: YearsExperienceMap;
+  compensation_type?: string;
+  compensation_amount?: string;
   is_signup_wizard_complete?: boolean;
 };
 
-export type CustomUser = api.UserResponse<Partial<UserCustomFields>>;
-
 export type UpdateUser = Partial<
   Omit<
-    api.UserResponse<Partial<UserCustomFields>>,
+    api.UserResponse<UserCustomFields>,
     | 'id'
     | 'createdAt'
     | 'updatedAt'
