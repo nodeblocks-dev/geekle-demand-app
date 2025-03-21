@@ -1,0 +1,39 @@
+
+.filter-search-modal {
+    width: 100%;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    inset: 0;
+    background-color: var(--color-surface-primary);
+    z-index: 100;
+
+    .filter-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px;
+        background-color: var(--color-surface-secondary);
+
+        .filter-header-back-button {
+            margin-bottom: -8px;
+        }
+    }
+
+    .nbb-filter-list {
+        flex: 1;
+        padding-bottom: 76px;
+
+        .nbb-action-buttons {
+            height: 76px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px;
+            background-color: var(--color-surface-secondary);
+            
+        }
+    }
+}

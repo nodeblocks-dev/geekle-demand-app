@@ -1,0 +1,25 @@
+.application-list-container {
+    /* background-color: var(--color-surface-primary); */
+    width: 100%;
+    .nbb-search-container {
+        padding: 16px;
+        border-bottom: 1px solid var(--color-border-mid-emphasis);
+        overflow: hidden;
+        max-width: 100dvw;
+    }
+
+    .nbb-list-product-items-container {
+        padding-top: 16px;
+
+        > div > div:nth-child(1) {
+            display: none;
+        }
+    }
+
+    .application-list-filter-count {
+        display: block;
+        padding: 16px 16px 0 16px;
+        background-color: var(--color-surface-secondary);
+        width: 100%;
+    }
+}
