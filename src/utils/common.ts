@@ -14,10 +14,16 @@ export const getTotalPages = (total: number, pageSize: number) => {
   return Math.ceil(total / pageSize);
 };
 
-export const debounce = (func: (...args: unknown[]) => void, delay = 150) => {
-  let timeout: number | undefined;
-  return function (...args: unknown[]) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const debounce = <T extends (...args: any[]) => any>(
+  func: T,
+  delay = 150,
+): ((...args: Parameters<T>) => void) => {
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return function (this: any, ...args: Parameters<T>) {
     clearTimeout(timeout);
-    timeout = setTimeout(() => func(...args), delay);
+    timeout = setTimeout(() => func.apply(this, args), delay);
   };
 };
