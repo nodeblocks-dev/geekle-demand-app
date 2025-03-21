@@ -1,0 +1,42 @@
+.organization-applications-container {
+    max-width: 100%;
+
+    .organization-applications-logo {
+        height: 120px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: contain;
+        }
+
+        border-bottom: 1px solid var(--color-border-mid-emphasis);
+    }
+
+    .organization-applications-title {
+        padding: 16px;
+        border-bottom: 1px solid var(--color-border-mid-emphasis);
+    }
+
+    .organization-applications-description {
+        padding: 16px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        background-color: var(--color-surface-secondary);
+        gap: 8px;
+        padding-top: 32px;
+    }
+
+    .nbb-list-product-items-container {
+        padding-top: 0px;
+
+        > div > div:nth-child(1) {
+            display: none;
+        }
+    }
+}
