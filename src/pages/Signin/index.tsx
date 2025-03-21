@@ -13,7 +13,7 @@ export type LoginPageProps = {
   error?: string;
   onLogin: (loginFormData: {email: string; password: string}) => onActionLoginResult;
   onRedirect: (redirect: string) => void;
-  onSuccess: (redirect: string) => void;
+  onSuccess: () => void;
 };
 
 type LoginFormData = {
@@ -25,7 +25,7 @@ export function SigninPage({onLogin, isLoading, error, onRedirect, onSuccess}: L
   const handleLoginSubmit = async (data: LoginFormData) => {
     const {email, password} = data;
     await onLogin({email, password});
-    onSuccess(routes.page);
+    onSuccess();
   };
 
   const resetPasswordRedirect = () => {
@@ -66,7 +66,6 @@ export function SigninPage({onLogin, isLoading, error, onRedirect, onSuccess}: L
       }}
     >
       {({defaultBlocks, fieldOrder}) => {
-        console.log(defaultBlocks);
         return {
           blocks: {
             ...defaultBlocks,

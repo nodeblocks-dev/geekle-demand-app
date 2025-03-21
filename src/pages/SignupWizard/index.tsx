@@ -5,7 +5,7 @@ import {BasicInformation} from '@nodeblocks/frontend-basic-information-block';
 
 import {ProgressBar} from '../../components/ProgressBar';
 import {routes, SignUpWizardRoutes} from '../../routes';
-import {CustomUser, UpdateUser} from '../../types/user';
+import {UpdateUser, UserCustomFields} from '../../types/user';
 import {ExperienceInformation, SalaryInformation, SkillsInformation} from './blocks';
 
 export type SignupWizardValues = {
@@ -30,7 +30,7 @@ export type SignupWizardValues = {
 
 export type SignupWizardProps = {
   onUpdate: (values: UpdateUser) => Promise<boolean>;
-  user: CustomUser;
+  user?: api.UserResponse<UserCustomFields>;
   page: SignUpWizardRoutes;
   onRedirect: (path: string) => void;
   categories: api.CategoryResponse[];
