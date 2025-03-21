@@ -1,0 +1,78 @@
+import './styles.css';
+
+import {Button} from '@basaldev/blocks-frontend-framework';
+import {api} from '@basaldev/blocks-frontend-sdk';
+import {ViewProduct} from '@nodeblocks/frontend-view-product';
+import {useState} from 'react';
+
+import {routes} from '../../routes';
+import {ProductCustomFields} from '../../types/product';
+import {formatProduct} from '../../utils/productFormatter';
+import {JobApplyModal, JobApplySuccessModal, JobLoginModal} from './blocks';
+
+export type ApplicationPageProps = {
+  product: api.ProductResponse<ProductCustomFields>;
+  onApply: (product: api.ProductResponse<ProductCustomFields>) => Promise<void>;
+  isLoggedIn: boolean;
+  onRedirect: (url: string) => void;
+};
+
+export const ApplicationPage = ({product, onApply, isLoggedIn, onRedirect}: ApplicationPageProps) => {
+  const [modal, setModal] = useState<'apply' | 'login' | 'success' | undefined>(undefined);
+  const productSections = formatProduct(product);
+
+  const handleModalClose = () => {
+    setModal(undefined);
+  };
+
+  const handleModalApply = () => {
+    if (!isLoggedIn) {
+      setModal('login');
+      return;
+    }
+    setModal('apply');
+  };
+
+  const handleApply = async () => {
+    await onApply(product);
+    setModal('success');
+  };
+
+  //   const handleInterested = () => {
+  //     if (!isLoggedIn) {
+  //       setModal('login');
+  //       return;
+  //     }
+  //     onInterested();
+  //   };
+
+  const onSignUpRedirect = () => {
+    onRedirect(routes.signUp);
+  };
+
+  const onLoginRedirect = () => {
+    onRedirect(routes.loginWithUrl(routes.positiondId(product.id)));
+  };
+
+  return (
+    <div className="application-page-container">
+      <ViewProduct sections={productSections} />
+      <div className="application-page-footer">
+        {/* <Button size="S" width="full" onClick={handleInterested}>
+          興味あり
+        </Button> */}
+        <Button size="S" width="full" fill="fill" onClick={handleModalApply}>
+          応募する
+        </Button>
+      </div>
+      <JobApplyModal name={product?.name} open={modal === 'apply'} onApply={handleApply} onClose={handleModalClose} />
+      <JobLoginModal
+        open={modal === 'login'}
+        onClose={handleModalClose}
+        onLoginRedirect={onLoginRedirect}
+        onSignUpRedirect={onSignUpRedirect}
+      />
+      <JobApplySuccessModal open={modal === 'success'} onClose={handleModalClose} />
+    </div>
+  );
+};
