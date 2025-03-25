@@ -11,12 +11,22 @@ export type BasicInformationProps = {
   onSubmit: (data: SignupWizardValues['experience']) => void;
   onRedirect: (path: string) => void;
   categories: api.CategoryResponse[];
+  experience: SignupWizardValues['experience'];
+  isUpdate?: boolean;
 };
 
-export const ExperienceInformation = ({onRedirect, onSubmit, categories}: BasicInformationProps) => {
+export const ExperienceInformation = ({
+  onRedirect,
+  onSubmit,
+  categories,
+  experience,
+  isUpdate,
+}: BasicInformationProps) => {
+  const defaultExperience = Object.keys(experience).filter(key => experience[key]);
+
   const [step, setStep] = useState<'experience' | 'years'>('experience');
-  const [selectedAttributes, setSelectedAttributes] = useState<string[]>([]);
-  const [years, setYears] = useState<Record<string, string>>({});
+  const [selectedAttributes, setSelectedAttributes] = useState<string[]>(defaultExperience);
+  const [years, setYears] = useState<Record<string, string>>(experience);
 
   const handleSelect = (value: string | null, name?: string) => {
     if (!value || !name) return;
@@ -27,6 +37,10 @@ export const ExperienceInformation = ({onRedirect, onSubmit, categories}: BasicI
   };
 
   const onBack = () => {
+    if (isUpdate && step === 'experience') {
+      onRedirect(routes.profile);
+      return;
+    }
     if (step === 'years') {
       setStep('experience');
     } else {
@@ -45,7 +59,7 @@ export const ExperienceInformation = ({onRedirect, onSubmit, categories}: BasicI
   const isDisabled =
     step === 'experience'
       ? !selectedAttributes.length
-      : Object.values(years)?.length !== selectedAttributes.length || Object.values(years).some(year => !year);
+      : Object.values(years)?.filter(Boolean)?.length !== selectedAttributes.length;
 
   return (
     <div className="experience-information-container">
@@ -100,14 +114,24 @@ export type SkillsInformationProps = {
   onRedirect: (path: string) => void;
   attributes: api.AttributeResponse[];
   experience: SignupWizardValues['experience'];
+  skills: SignupWizardValues['skills'];
+  isUpdate?: boolean;
 };
 
-export const SkillsInformation = ({onSubmit, onRedirect, experience, attributes}: SkillsInformationProps) => {
+export const SkillsInformation = ({
+  onSubmit,
+  onRedirect,
+  experience,
+  attributes,
+  skills,
+  isUpdate,
+}: SkillsInformationProps) => {
   const experienceKeys = Object.entries(experience)
     ?.filter(([, value]) => !!value)
     .map(([key]) => key);
+
   const [step, setStep] = useState(experienceKeys[0]);
-  const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
+  const [selectedSkills, setSelectedSkills] = useState<string[]>(skills);
 
   const group = attributes
     ?.find(attr => attr.name === skills_name)
@@ -133,6 +157,8 @@ export const SkillsInformation = ({onSubmit, onRedirect, experience, attributes}
     }
   };
 
+  const isDisabled = !selectedSkills.length || !items?.find(item => selectedSkills.includes(item?.key));
+
   return (
     <div className="experience-information-container">
       <Typography className="experience-information-title" weight="bold" size="2XL">
@@ -155,8 +181,8 @@ export const SkillsInformation = ({onSubmit, onRedirect, experience, attributes}
           }
           value={selectedSkills}
         />
-        <Button isDisabled={!selectedSkills.length} fill="fill" width="full" onClick={onNext}>
-          次へ
+        <Button isDisabled={isDisabled} fill="fill" width="full" onClick={onNext}>
+          {isUpdate && experienceKeys.indexOf(step) === experienceKeys.length - 1 ? '完了' : '次へ'}
         </Button>
         <Button fill="fill0" width="full" onClick={onBack}>
           戻る
@@ -169,18 +195,25 @@ export const SkillsInformation = ({onSubmit, onRedirect, experience, attributes}
 export type SalaryInformationProps = {
   onSubmit: (data: SignupWizardValues['salary']) => void;
   onRedirect: (path: string) => void;
+  type: string;
+  amount: string;
+  isUpdate: boolean;
 };
 
-export const SalaryInformation = ({onSubmit, onRedirect}: SalaryInformationProps) => {
-  const [compensationType, setCompensationType] = useState<string>('');
-  const [compensationAmount, setCompensationAmount] = useState<string>('');
+export const SalaryInformation = ({onSubmit, onRedirect, type, amount, isUpdate}: SalaryInformationProps) => {
+  const [compensationType, setCompensationType] = useState<string>(type);
+  const [compensationAmount, setCompensationAmount] = useState<string>(amount);
 
   const onNext = () => {
     onSubmit({compensation_type: compensationType, compensation_amount: compensationAmount});
   };
 
   const onBack = () => {
-    onRedirect(routes.signUpWizard('skills'));
+    if (isUpdate) {
+      onRedirect(routes.profile);
+    } else {
+      onRedirect(routes.signUpWizard('skills'));
+    }
   };
 
   const handleCompensationTypeChange = (value: string | null) => {
@@ -204,6 +237,7 @@ export const SalaryInformation = ({onSubmit, onRedirect}: SalaryInformationProps
           name="compensation_type"
           selectOptionValues={compensationTypeValues}
           onChange={handleCompensationTypeChange}
+          value={compensationType}
         />
         <Select
           isDisabled={!compensationType}
@@ -214,9 +248,10 @@ export const SalaryInformation = ({onSubmit, onRedirect}: SalaryInformationProps
             !compensationType ? [] : compensationAmountValues[compensationType as keyof typeof compensationAmountValues]
           }
           onChange={handleCompensationAmountChange}
+          value={compensationAmount}
         />
         <Button fill="fill" width="full" onClick={onNext}>
-          次へ
+          {isUpdate ? '完了' : '次へ'}
         </Button>
         <Button fill="fill0" width="full" onClick={onBack}>
           戻る

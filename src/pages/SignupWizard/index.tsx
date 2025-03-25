@@ -1,7 +1,9 @@
 import './styles.css';
 
+import {Button} from '@basaldev/blocks-frontend-framework';
 import {api} from '@basaldev/blocks-frontend-sdk';
 import {BasicInformation} from '@nodeblocks/frontend-basic-information-block';
+import React from 'react';
 
 import {ProgressBar} from '../../components/ProgressBar';
 import {routes, SignUpWizardRoutes} from '../../routes';
@@ -35,6 +37,7 @@ export type SignupWizardProps = {
   onRedirect: (path: string) => void;
   categories: api.CategoryResponse[];
   attributes: api.AttributeResponse[];
+  isUpdate: boolean;
 };
 
 const stepsMap: Record<SignUpWizardRoutes, number> = {
@@ -44,7 +47,13 @@ const stepsMap: Record<SignUpWizardRoutes, number> = {
   salary: 4,
 };
 
-export function SignupWizard({onUpdate, user, page, onRedirect, categories, attributes}: SignupWizardProps) {
+const stepsMapUpdate: Partial<Record<SignUpWizardRoutes, number>> = {
+  experience: 1,
+  skills: 2,
+  salary: 3,
+};
+
+export function SignupWizard({onUpdate, user, page, onRedirect, categories, attributes, isUpdate}: SignupWizardProps) {
   const onSubmitBasicInfo = async (data: unknown) => {
     const values = data as SignupWizardValues['basic'];
     const res = await onUpdate({
@@ -59,7 +68,13 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
         katakana_name: values.FuriganaInput,
       },
     });
-    if (res) onRedirect(routes.signUpWizard('experience'));
+    if (res) {
+      if (isUpdate) {
+        onRedirect(routes.profile);
+        return;
+      }
+      onRedirect(routes.signUpWizard('experience', isUpdate));
+    }
   };
 
   const onSubmitExperienceInfo = async (data: SignupWizardValues['experience']) => {
@@ -69,7 +84,7 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
         years_experience: data,
       },
     });
-    if (res) onRedirect(routes.signUpWizard('skills'));
+    if (res) onRedirect(routes.signUpWizard('skills', isUpdate));
   };
 
   const onSubmitSkillsInfo = async (data: SignupWizardValues['skills']) => {
@@ -79,7 +94,13 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
         skills: data,
       },
     });
-    if (res) onRedirect(routes.signUpWizard('salary'));
+    if (res) {
+      if (isUpdate) {
+        onRedirect(routes.profile);
+        return;
+      }
+      onRedirect(routes.signUpWizard('salary', isUpdate));
+    }
   };
 
   const onSubmitSalaryInfo = async (data: SignupWizardValues['salary']) => {
@@ -90,42 +111,91 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
         compensation_amount: data.compensation_amount,
       },
     });
-    if (res) onRedirect(routes.page);
+    if (res) {
+      if (isUpdate) {
+        onRedirect(routes.profile);
+        return;
+      }
+      onRedirect(routes.page);
+    }
   };
+
+  const onGoBackToProfile = () => {
+    onRedirect(routes.profile);
+  };
+
+  const isShowProgressBar = !isUpdate || (isUpdate && page === 'skills') || page === 'experience';
 
   return (
     <div className="signup-wizard-container">
-      <div className="signup-wizard-progress-bar-container">
-        <ProgressBar total={Object.keys(stepsMap).length} step={stepsMap[page]} label="完了" />
-      </div>
+      {isShowProgressBar && (
+        <div className="signup-wizard-progress-bar-container">
+          <ProgressBar
+            total={Object.keys(isUpdate ? stepsMapUpdate : stepsMap).length}
+            step={isUpdate ? (stepsMapUpdate[page] ?? 0) : stepsMap[page]}
+            label="完了"
+          />
+        </div>
+      )}
       {page === 'base-info' && (
-        <BasicInformation
-          title="基本情報"
-          onInvalid={() => {}}
-          onChange={() => {}}
-          onSubmit={onSubmitBasicInfo}
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-expect-error
-          inputs={{
-            FuriganaInput: {
-              label: 'カタカナÍ',
-              name: 'FuriganaInput',
-              required: true,
-            },
-          }}
-          defaultValues={{
-            NameInput: user?.name ?? '',
-            FuriganaInput: user?.customFields?.katakana_name ?? '',
-            PostalCodeInput: user?.postalCode ?? '',
-            PrefectureSelect: user?.addressLine1 ?? '',
-            CityInput: user?.addressLine2 ?? '',
-            AddressInput: user?.addressLine3 ?? '',
-            PhoneInput: user?.phoneNumber ?? '',
-          }}
-        />
+        <React.Fragment>
+          <BasicInformation
+            title="基本情報"
+            onInvalid={() => {}}
+            onChange={() => {}}
+            onSubmit={onSubmitBasicInfo}
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-expect-error
+            inputs={{
+              FuriganaInput: {
+                label: 'カタカナÍ',
+                name: 'FuriganaInput',
+                required: true,
+              },
+            }}
+            defaultValues={{
+              NameInput: user?.name ?? '',
+              FuriganaInput: user?.customFields?.katakana_name ?? '',
+              PostalCodeInput: user?.postalCode ?? '',
+              PrefectureSelect: user?.addressLine1 ?? '',
+              CityInput: user?.addressLine2 ?? '',
+              AddressInput: user?.addressLine3 ?? '',
+              PhoneInput: user?.phoneNumber ?? '',
+            }}
+            submitLabel={isUpdate ? '保存' : '次へ'}
+          >
+            {({defaultBlocks, control}) => {
+              return {
+                blocks: {
+                  ...defaultBlocks.blocks,
+                  SubmitButton: () => (
+                    <div className="signup-wizard-base-info-buttons">
+                      <Button type="submit" width="full" fill="fill">
+                        {isUpdate ? '保存' : '次へ'}
+                      </Button>
+                      {isUpdate && (
+                        <Button onClick={onGoBackToProfile} width="full" fill="fill0">
+                          戻る
+                        </Button>
+                      )}
+                    </div>
+                  ),
+                },
+                control,
+                inputOrder: defaultBlocks.inputOrder,
+              };
+            }}
+          </BasicInformation>
+        </React.Fragment>
       )}
       {page === 'experience' && (
-        <ExperienceInformation categories={categories} onSubmit={onSubmitExperienceInfo} onRedirect={onRedirect} />
+        <ExperienceInformation
+          categories={categories}
+          onSubmit={onSubmitExperienceInfo}
+          onRedirect={onRedirect}
+          experience={user?.customFields?.years_experience ?? {}}
+          isUpdate={isUpdate}
+        />
       )}
       {page === 'skills' && (
         <SkillsInformation
@@ -133,9 +203,19 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
           attributes={attributes}
           onSubmit={onSubmitSkillsInfo}
           onRedirect={onRedirect}
+          skills={user?.customFields?.skills ?? []}
+          isUpdate={isUpdate}
         />
       )}
-      {page === 'salary' && <SalaryInformation onSubmit={onSubmitSalaryInfo} onRedirect={onRedirect} />}
+      {page === 'salary' && (
+        <SalaryInformation
+          onSubmit={onSubmitSalaryInfo}
+          onRedirect={onRedirect}
+          amount={user?.customFields?.compensation_amount ?? ''}
+          type={user?.customFields?.compensation_type ?? ''}
+          isUpdate={isUpdate}
+        />
+      )}
     </div>
   );
 }

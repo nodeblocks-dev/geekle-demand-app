@@ -1,0 +1,23 @@
+.user-update-page-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    .user-update-title {
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--color-border-mid-emphasis);
+        width: 100%;
+    }
+
+    .nbb-settings {
+        flex: 1;
+    }
+
+    .nbb-settings-text {
+        font-size: 16px !important;
+    }
+
+    .material-symbols-outlined {
+        font-size: 24px !important;
+    }
+}

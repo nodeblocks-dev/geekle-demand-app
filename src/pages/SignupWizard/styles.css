@@ -9,6 +9,12 @@
   }
 }
 
+.signup-wizard-base-info-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+}
+
 .signup-wizard-progress-bar-container {
   padding: 24px;
   padding-top: 48px;
@@ -35,7 +41,7 @@
     flex-direction: column;
     gap: 12px;
     margin-bottom: 32px;
-    gap: 28px;
+    gap: 42px;
     > div >span::after {
       content: '*';
       color: var(--color-error);
@@ -64,7 +70,7 @@
     flex-direction: column;
     gap: 12px;
     margin-bottom: 32px;
-    gap: 28px;
+    gap: 42px;
     > div >span::after {
       content: '*';
       color: var(--color-error);
@@ -88,7 +94,7 @@
     flex-direction: column;
     gap: 12px;
     margin-bottom: 32px;
-    gap: 28px;
+    gap: 42px;
     > div >span::after {
       content: '*';
       color: var(--color-error);
