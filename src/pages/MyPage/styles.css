@@ -1,0 +1,42 @@
+.my-page-container {
+    width: 100%;
+    .my-page-header {
+        width: 100%;
+        padding: 24px 16px;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+
+        .my-page-header-item {
+            background-color: var(--color-surface-secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: start;
+            width: 100%;
+            padding: 11px 12px 11px 18px;
+            gap: 8px;
+
+            > :nth-child(1) {
+                color: var(--color-text-accent-primary);
+            }
+
+            > :nth-child(3) {
+              margin-left: auto;
+            }
+        }
+    }
+    .my-page-title {
+        width: 100%;
+        padding: 32px 16px 0px 16px;
+        background-color: var(--color-surface-secondary);
+    }
+    
+    .nbb-list-product-items-container {
+        padding-top: 16px;
+
+        > div > div:nth-child(1) {
+            display: none;
+        }
+    }
+}
