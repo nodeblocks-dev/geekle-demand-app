@@ -1,3 +1,9 @@
+.nav-right-button {
+    span {
+        color: var(--color-text-mid-emphasis);
+    }
+}
+
 .nav-menu-button {
     margin-left: 12px;
 

@@ -48,9 +48,9 @@ export const NavBar = ({onRedirect, onToggleMenu, isLoggedIn, hideLinks, backBut
         <NavbarBlock.Right>
           {isLoggedIn ? (
             <React.Fragment>
-              <div>
+              <div className="nav-right-button">
                 <button onClick={handleRedirect(routes.chat)}>
-                  <span className="material-symbols-outlined">chat</span>
+                  <span className="material-symbols-outlined">chat_bubble_outline</span>
                 </button>
               </div>
               <button className="nav-menu-button" onClick={onToggleMenu}>
