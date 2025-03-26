@@ -197,7 +197,7 @@
         }
 
         .nbb-arrow {
-             width: auto;
+            width: auto;
             transform: rotate(-90deg);
         }
         
@@ -212,7 +212,7 @@
 
         .nbb-how-to-use-steps{
            gap: 0px;
-           flex-direction: row;
+           flex-direction: row !important;
            justify-content: center;
            width: 100%;
 
@@ -222,8 +222,8 @@
                 align-items: center;
             }
 
-            > div :last-child {
-                > span {
+            > :last-child {
+                .nbb-arrow {
                     display: none;
                 }
             }

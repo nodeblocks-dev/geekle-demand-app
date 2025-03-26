@@ -97,13 +97,14 @@ export const ExperienceInformation = ({
             ))}
           </React.Fragment>
         )}
-
-        <Button isDisabled={isDisabled} fill="fill" width="full" onClick={onNext}>
-          次へ
-        </Button>
-        <Button fill="fill0" width="full" onClick={onBack}>
-          戻る
-        </Button>
+        <div className="signup-wizard-button-container">
+          <Button isDisabled={isDisabled} fill="fill" width="full" onClick={onNext}>
+            次へ
+          </Button>
+          <Button fill="fill0" width="full" onClick={onBack}>
+            戻る
+          </Button>
+        </div>
       </div>
     </div>
   );
@@ -160,14 +161,14 @@ export const SkillsInformation = ({
   const isDisabled = !selectedSkills.length || !items?.find(item => selectedSkills.includes(item?.key));
 
   return (
-    <div className="experience-information-container">
+    <div className="skills-information-container">
       <Typography className="experience-information-title" weight="bold" size="2XL">
         {translations.categories[step as keyof typeof translations.categories]}
       </Typography>
       <Typography className="experience-information-subtitle" weight="bold" size="S">
         お持ちのスキルを選択してください
       </Typography>
-      <div className="experience-information-form">
+      <div className="skills-information-form">
         <CheckboxField
           label="バックエンド技術"
           cols={2}
@@ -181,12 +182,14 @@ export const SkillsInformation = ({
           }
           value={selectedSkills}
         />
-        <Button isDisabled={isDisabled} fill="fill" width="full" onClick={onNext}>
-          {isUpdate && experienceKeys.indexOf(step) === experienceKeys.length - 1 ? '完了' : '次へ'}
-        </Button>
-        <Button fill="fill0" width="full" onClick={onBack}>
-          戻る
-        </Button>
+        <div className="signup-wizard-button-container">
+          <Button isDisabled={isDisabled} fill="fill" width="full" onClick={onNext}>
+            {isUpdate && experienceKeys.indexOf(step) === experienceKeys.length - 1 ? '完了' : '次へ'}
+          </Button>
+          <Button fill="fill0" width="full" onClick={onBack}>
+            戻る
+          </Button>
+        </div>
       </div>
     </div>
   );
@@ -250,12 +253,14 @@ export const SalaryInformation = ({onSubmit, onRedirect, type, amount, isUpdate}
           onChange={handleCompensationAmountChange}
           value={compensationAmount}
         />
-        <Button fill="fill" width="full" onClick={onNext}>
-          {isUpdate ? '完了' : '次へ'}
-        </Button>
-        <Button fill="fill0" width="full" onClick={onBack}>
-          戻る
-        </Button>
+        <div className="signup-wizard-button-container">
+          <Button fill="fill" width="full" onClick={onNext}>
+            {isUpdate ? '完了' : '次へ'}
+          </Button>
+          <Button fill="fill0" width="full" onClick={onBack}>
+            戻る
+          </Button>
+        </div>
       </div>
     </div>
   );

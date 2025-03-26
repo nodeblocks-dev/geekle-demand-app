@@ -6,11 +6,10 @@ import {CatalogFilter} from '@basaldev/nodeblocks-frontend-domain-matching-app/d
 import {FilterSearchPanel} from '@nodeblocks/frontend-filter-search-panel-block';
 import {FilterChip} from '@nodeblocks/frontend-filter-search-panel-block/dist/blocks';
 import * as ListProductsBlock from '@nodeblocks/frontend-list-products-block';
-import {useEffect, useRef} from 'react';
 
+import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
 import {ProductCustomFields} from '../../types/product';
-import {debounce} from '../../utils/common';
 import {formatProductsList} from '../../utils/productFormatter';
 
 type ApplicationListProps = {
@@ -22,6 +21,7 @@ type ApplicationListProps = {
   selectedFilters: CatalogFilter[];
   onGetMore: () => Promise<void>;
   searchText: string;
+  totalCount: number;
 };
 
 export default function ApplicationList({
@@ -33,42 +33,14 @@ export default function ApplicationList({
   onRemoveFilter,
   onGetMore,
   searchText,
+  totalCount,
 }: ApplicationListProps) {
-  const loadMoreRef = useRef<HTMLDivElement>(null);
+  const {loadMoreRef} = useLoadMore({onGetMore});
 
   const data = formatProductsList(products, onRedirect);
 
-  useEffect(() => {
-    const onGetMoreDebounced = debounce(onGetMore, 5000);
-
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            console.log('load more');
-            onGetMoreDebounced();
-          }
-        });
-      },
-      {
-        rootMargin: '100px',
-        threshold: 0.1,
-      },
-    );
-    if (loadMoreRef.current) {
-      observer.observe(loadMoreRef.current);
-    }
-    return () => {
-      observer.disconnect();
-    };
-  }, [onGetMore]);
-
   const handleRedirect = (url: string) => () => {
     onRedirect(url);
-  };
-
-  const handleSearch = async () => {
-    await onFilter();
   };
 
   const onSearchChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -91,7 +63,7 @@ export default function ApplicationList({
     <div className="application-list-container">
       <FilterSearchPanel
         defaultSearchValue={searchText}
-        onClickSearchIcon={handleSearch}
+        onClickSearchIcon={onFilter}
         onClickFilterButton={handleRedirect(routes.positionsFilter)}
         onSearchChange={onSearchChange}
         onClickRemoveFilter={handleRemoveFilter}
@@ -100,20 +72,28 @@ export default function ApplicationList({
           key: filter.value,
         }))}
       />
-      {/* todo: remove hardcoded number */}
-      {selectedFilters?.length > 0 && <Typography className="application-list-filter-count">80件の検索結果</Typography>}
+      {selectedFilters?.length > 0 && (
+        <div className="application-list-filter-count">
+          <Typography>{totalCount} 件の検索結果</Typography>
+        </div>
+      )}
       <ListProductsBlock.Root>
         <ListProductsBlock.GridLayout data={data}>
           {({defaultBlocks}) => {
             return {
               blocks: {
                 ...defaultBlocks,
-                Item: item => {
-                  //todo: wait for fix of types
-                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                  //@ts-ignore
-                  return <ProductCard {...item} />;
-                },
+                item: (
+                  <ProductCard
+                    href={''}
+                    imageUrl={''}
+                    onNavigate={function (): void {
+                      throw new Error('Function not implemented.');
+                    }}
+                    subtitle={''}
+                    title={''}
+                  />
+                ),
               },
             };
           }}

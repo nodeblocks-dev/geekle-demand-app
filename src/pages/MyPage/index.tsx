@@ -19,6 +19,9 @@ export const MyPage = ({products, onRedirect}: MyPageProps) => {
   return (
     <div className="my-page-container">
       <div className="my-page-header">
+        <Typography size="3XL" weight="bold" className="my-page-header-title">
+          ステータス
+        </Typography>
         <a href={routes.applications} className="my-page-header-item">
           <span className="material-symbols-outlined">front_hand</span>
           <Typography size="S" weight="bold">
@@ -29,7 +32,7 @@ export const MyPage = ({products, onRedirect}: MyPageProps) => {
       </div>
       <div className="my-page-title">
         <Typography size="2XL" weight="bold">
-          新着求人
+          新着求人1
         </Typography>
       </div>
       <ListProductsBlock.Root>
@@ -38,12 +41,17 @@ export const MyPage = ({products, onRedirect}: MyPageProps) => {
             return {
               blocks: {
                 ...defaultBlocks,
-                Item: item => {
-                  //todo: wait for fix of types
-                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                  //@ts-ignore
-                  return <ProductCard {...item} />;
-                },
+                item: (
+                  <ProductCard
+                    href={''}
+                    imageUrl={''}
+                    onNavigate={function (): void {
+                      throw new Error('Function not implemented.');
+                    }}
+                    subtitle={''}
+                    title={''}
+                  />
+                ),
               },
             };
           }}

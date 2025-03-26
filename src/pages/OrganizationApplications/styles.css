@@ -1,7 +1,22 @@
 .organization-applications-container {
-    max-width: 100%;
+    width: 100%;
+    background: var(--color-surface-secondary);
+
+    --page-width: 920px;
+
+    @media screen and (min-width: 1024px) {
+        > :nth-child(1) {
+            width: 100vw;
+            border-bottom: 1px solid var(--color-border-mid-emphasis);
+            button {
+                width: 182px;
+                border-bottom: none
+            };
+        }
+    }
 
     .organization-applications-logo {
+        background-color: var(--color-surface-primary);
         height: 120px;
         width: 100%;
         display: flex;
@@ -20,6 +35,15 @@
     .organization-applications-title {
         padding: 16px;
         border-bottom: 1px solid var(--color-border-mid-emphasis);
+
+        @media screen and (min-width: 1024px) {
+            background-color: var(--color-surface-primary);
+            span {
+                display: block;
+                margin: 0 auto;
+                width: 920px;
+            }
+        }
     }
 
     .organization-applications-description {
@@ -30,6 +54,13 @@
         background-color: var(--color-surface-secondary);
         gap: 8px;
         padding-top: 32px;
+
+        @media screen and (min-width: 1024px) {
+            margin: 0 auto;
+            width: 920px;
+            padding-left: 0;
+            padding-right: 0;
+        }
     }
 
     .nbb-list-product-items-container {
@@ -37,6 +68,44 @@
 
         > div > div:nth-child(1) {
             display: none;
+        }
+
+        @media screen and (min-width: 1024px) {
+            width: var(--page-width);
+            margin: 0 auto;
+            padding-left: 0;
+            padding-right: 0;
+
+            > div > div:nth-child(2) {
+                grid-template-columns: repeat(1, 100%);
+    
+                > a > div {
+                    max-width: 100%;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+
+                    img {
+                        flex: 1;
+                    }
+    
+                    > div {
+                        display: contents;
+
+                        > :nth-child(1) {
+                            flex: 1;
+                            hr {
+                                display: none;
+                            }
+                        }
+
+                        > :nth-child(2) {
+                           border-top: 1px solid var(--color-border-mid-emphasis);
+                           padding-top: 16px;
+                           width: 100%;
+                        }
+                    }
+                }
+            }
         }
     }
 }

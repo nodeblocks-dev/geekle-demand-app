@@ -1,16 +1,37 @@
 .user-update-page-container {
+    --page-width: 684px;
+    background-color: var(--color-surface-secondary);
     display: flex;
     flex-direction: column;
     flex: 1;
     width: 100%;
+    
     .user-update-title {
         padding: 10px 16px;
         border-bottom: 1px solid var(--color-border-mid-emphasis);
+        background-color: var(--color-surface-primary);
         width: 100%;
+
+        @media screen and (min-width: 1024px) {
+            span {
+                display: block;
+                margin: 0 auto;
+                width: var(--page-width);
+                font-size: 25px;
+            }
+        }
     }
 
     .nbb-settings {
         flex: 1;
+
+        @media screen and (min-width: 1024px) {
+            width: var(--page-width);
+            margin: 0 auto;
+            padding-left: 0;
+            padding-right: 0;
+            box-shadow: none;
+        }
     }
 
     .nbb-settings-text {

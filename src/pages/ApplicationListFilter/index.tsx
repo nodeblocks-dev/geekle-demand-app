@@ -43,8 +43,7 @@ const filterOptions = [
     children: [
       {
         label: 'リモートワーク',
-        //todo: fix remote value
-        value: 'true',
+        value: true,
         groupName: 'remote',
         columns: 1 as 1 | 2,
       },
@@ -185,6 +184,9 @@ export const ApplicationListFilter = ({
         <div />
       </div>
       <FilterList
+        //todo: fix remote value type
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        //@ts-ignore
         options={options}
         defaultSelectedFilters={defaultSelectedFilters}
         resetButtonLabel="条件解除"

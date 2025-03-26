@@ -5,9 +5,11 @@ import {Navbar as NavbarBlock} from '@nodeblocks/frontend-navbar-block';
 import React from 'react';
 
 import {routes} from '../../routes';
+import {NavMenu} from './blocks';
 
 export type LoggedOutNavbarProps = {
   onToggleMenu: () => void;
+  isMenuOpen: boolean;
   onRedirect: (path: string) => void;
   isLoggedIn: boolean;
   hideLinks: boolean;
@@ -15,9 +17,24 @@ export type LoggedOutNavbarProps = {
     title: string;
     onClick: () => void;
   };
+  email: string;
+  name: string;
+  onLogout: () => void;
+  onSuccessLogout: (to: string) => void;
 };
 
-export const NavBar = ({onRedirect, onToggleMenu, isLoggedIn, hideLinks, backButton}: LoggedOutNavbarProps) => {
+export const NavBar = ({
+  onRedirect,
+  onToggleMenu,
+  isLoggedIn,
+  hideLinks,
+  backButton,
+  isMenuOpen,
+  email,
+  name,
+  onLogout,
+  onSuccessLogout,
+}: LoggedOutNavbarProps) => {
   const handleRedirect = (path: string) => () => {
     onRedirect(path);
   };
@@ -47,28 +64,42 @@ export const NavBar = ({onRedirect, onToggleMenu, isLoggedIn, hideLinks, backBut
       {!hideLinks && !backButton && (
         <NavbarBlock.Right>
           {isLoggedIn ? (
-            <React.Fragment>
-              <div className="nav-right-button">
-                <button onClick={handleRedirect(routes.chat)}>
-                  <span className="material-symbols-outlined">chat_bubble_outline</span>
-                </button>
-              </div>
-              <button className="nav-menu-button" onClick={onToggleMenu}>
-                <span className="material-symbols-outlined">menu</span>
+            <div className="nav-right-item-container-logged-in">
+              <button onClick={handleRedirect(routes.positions)} className="nav-right-item">
+                <span className="material-symbols-outlined">search</span>
+                <Typography weight="bold">求人検索</Typography>
               </button>
-            </React.Fragment>
+              <button onClick={handleRedirect(routes.applications)} className="nav-right-item">
+                <span className="material-symbols-outlined">front_hand</span>
+                <Typography weight="bold">応募</Typography>
+              </button>
+              {/* <button onClick={handleRedirect(routes.chat)} className="nav-right-item">
+                <span className="material-symbols-outlined">chat_bubble_outline</span>
+                <Typography weight="bold">メッセージ</Typography>
+              </button> */}
+              <NavMenu
+                onToggleMenu={onToggleMenu}
+                isMenuOpen={isMenuOpen}
+                onRedirect={onRedirect}
+                email={email}
+                name={name}
+                onLogout={onLogout}
+                onSuccessLogout={onSuccessLogout}
+                isLoggedIn={isLoggedIn}
+              />
+            </div>
           ) : (
-            <React.Fragment>
+            <div className="nav-right-item-container-logged-out">
               <div className="link-container">
-                <a className="link" key="positions" href="/positions">
+                <a className="link" key="positions" href={routes.positions}>
                   <span className="material-symbols-outlined">search</span>
                   <span>求人検索</span>
                 </a>
-                <a className="link" key="job-applications" href="/job-applications">
+                <a className="link" key="job-applications" href={'https://example-private-company.com'}>
                   <span className="material-symbols-outlined">maps_home_work</span>
                   <span>求人掲載したい企業の方</span>
                 </a>
-                <a className="link" key="profile" href="/profile">
+                <a className="link" key="profile" href={'https://example-private-company.com'}>
                   <span className="material-symbols-outlined">privacy_tip</span>
                   <span>プロフィール</span>
                 </a>
@@ -79,10 +110,17 @@ export const NavBar = ({onRedirect, onToggleMenu, isLoggedIn, hideLinks, backBut
               <Button size="XS" fill="fill" onClick={handleRedirect(routes.signUp)}>
                 無料登録
               </Button>
-              <button className="nav-menu-button" onClick={onToggleMenu}>
-                <span className="material-symbols-outlined">menu</span>
-              </button>
-            </React.Fragment>
+              <NavMenu
+                onToggleMenu={onToggleMenu}
+                isMenuOpen={isMenuOpen}
+                onRedirect={onRedirect}
+                email={email}
+                name={name}
+                onLogout={onLogout}
+                onSuccessLogout={onSuccessLogout}
+                isLoggedIn={isLoggedIn}
+              />
+            </div>
           )}
         </NavbarBlock.Right>
       )}

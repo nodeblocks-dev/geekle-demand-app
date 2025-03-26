@@ -169,7 +169,7 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
                 blocks: {
                   ...defaultBlocks.blocks,
                   SubmitButton: () => (
-                    <div className="signup-wizard-base-info-buttons">
+                    <div className="signup-wizard-button-container">
                       <Button type="submit" width="full" fill="fill">
                         {isUpdate ? '保存' : '次へ'}
                       </Button>

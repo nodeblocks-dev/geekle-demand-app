@@ -51,7 +51,7 @@ export const ApplicationPage = ({product, onApply, isLoggedIn, onRedirect}: Appl
   };
 
   const onLoginRedirect = () => {
-    onRedirect(routes.loginWithUrl(routes.positiondId(product.id)));
+    onRedirect(routes.loginWithUrl(routes.positionId(product.id)));
   };
 
   return (

@@ -13,11 +13,18 @@ export const routes = {
   chat: '/messages/topics',
   positions: '/positions',
   positionsFilter: '/positions/filter',
-  positiondId: (id: string) => `/positions/${id}`,
-  settings: '/settings',
+  positionId: (id: string) => `/positions/${id}`,
   profile: '/profile',
+  settings: '/settings',
   applications: '/job-applications',
-  signUpWizard: (page: SignUpWizardRoutes) => `/sign-up-wizard/${page}`,
+  signUpWizard: (page: SignUpWizardRoutes, update?: boolean) =>
+    `/sign-up-wizard/${page}` + (!update ? '' : '?update=true'),
   organizationById: (id: string) => `/organization/${id}`,
   organizationPositionsList: (id: string) => `/organization/${id}/positions`,
+
+  settingsChangeEmail: '/settings/change-email',
+  settingsChangePassword: '/settings/change-password',
+  settingsDeactivateAccount: '/settings/deactivate-account',
+  settingsDeactivateAccountSuccess: '/settings/deactivate-account-success',
+  settingsVerifyChangeEmailSuccess: '/settings/verify-change-email-success/:verifyChangeEmailToken',
 };

@@ -28,7 +28,6 @@ export const formatProductsList = (
             product.customFields?.compensation_type || '',
           ),
           location: product.organization?.addressLine1 || '-',
-          //todo: check if unique skills are available
           skills: Array.isArray(product.attributes[0]?.value)
             ? [
                 ...new Set(
@@ -41,9 +40,9 @@ export const formatProductsList = (
         },
       },
       subtitleImageUrl: product.organization?.logoImageUri || '',
-      href: routes.positiondId(product.id),
+      href: routes.positionId(product.id),
       imageUrl: product?.images?.[0]?.url || fallbackImage,
-      onNavigate: () => onRedirect(routes.positiondId(product.id)),
+      onNavigate: () => onRedirect(routes.positionId(product.id)),
       subtitle: product?.organization?.name || '-',
       title: product.name,
       summary: product.description,

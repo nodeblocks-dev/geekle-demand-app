@@ -14,21 +14,67 @@ import ApplicationList from './pages/ApplicationList';
 import {ApplicationListFilter} from './pages/ApplicationListFilter';
 import {ApplicationPage} from './pages/ApplicationPage';
 import {AppliedPage} from './pages/AppliedPage';
+import {ChatPage} from './pages/ChatPage';
 import {ErrorPage} from './pages/Error';
 import {HomePage} from './pages/Home';
+import {MyPage} from './pages/MyPage';
 import {OrganiztionApplications} from './pages/OrganizationApplications';
 import {OrganizationPage} from './pages/OrganizationPage';
 import {ResetPasswordPage} from './pages/ResetPassword';
 import {ResetPasswordSubmitPage} from './pages/ResetPasswordSubmit';
 import {ResetPasswordSuccessPage} from './pages/ResetPasswordSuccess';
+import {SettingsChangeEmailPage} from './pages/SettingsChangeEmailPage';
+import {SettingsChangePasswordPage} from './pages/SettingsChangePasswordPage';
+import {SettingsDeactivatePage} from './pages/SettingsDeactivatePage';
+import {SettingsDeactivateSuccessPage} from './pages/SettingsDeactivateSuccess';
+import {SettingsPage} from './pages/SettingsPage';
 import {SigninPage} from './pages/Signin';
 import {SignUpPage} from './pages/Signup';
 import {SignupWizard} from './pages/SignupWizard';
+import {UserUpdatePage} from './pages/UserUpdatePage';
 import {routes, SignUpWizardRoutes} from './routes';
 import {OrganizationCustomFields} from './types/organization';
 import {ProductCustomFields} from './types/product';
 import {UpdateUser, UserCustomFields} from './types/user';
-import {debounce, getErrorMessage} from './utils/common';
+import {getErrorMessage} from './utils/common';
+import cx from './utils/cx';
+
+const invertNavBar = [
+  'change_email_settings',
+  'change_password_settings',
+  'reset_password_request',
+  'deactivate_account',
+  'deactivate_account_success',
+];
+
+const invertBackButtonData = (
+  onRedirect: (path: string) => void,
+): Record<string, {title: string; onClick: () => void}> => ({
+  change_email_settings: {
+    title: 'メールアドレスを変更',
+    onClick: () => {
+      onRedirect(routes.settings);
+    },
+  },
+  change_password_settings: {
+    title: 'パスワードを再設定',
+    onClick: () => {
+      onRedirect(routes.settings);
+    },
+  },
+  deactivate_account: {
+    title: '退会手続き',
+    onClick: () => {
+      onRedirect(routes.settings);
+    },
+  },
+  reset_password_request: {
+    title: 'パスワードを再設定',
+    onClick: () => {
+      onRedirect(routes.settings);
+    },
+  },
+});
 
 const emptyNavigationPaths = ['login', 'sign_up', 'sign_up_wizard'];
 
@@ -38,7 +84,7 @@ function App() {
       applicationType={['demand']}
       serviceEndpoints={serviceEndpoints}
       sessionType="local_storage"
-      defaultWizardPage="base-info"
+      defaultWizardPage={'base-info' satisfies SignUpWizardRoutes}
       attributesName={skills_name}
       loggedInRedirectUrl={routes.page}
       logoutRedirectUrl={routes.login}
@@ -46,7 +92,7 @@ function App() {
       pageSize={pageSize}
       verifiedEmailUrl={routes.signUpWizard('base-info')}
     >
-      {({state, middleware}) => {
+      {({state, middleware, updateState}) => {
         if (import.meta.env.DEV) {
           console?.log?.('state', state);
           console?.log?.('middleware', middleware);
@@ -66,18 +112,19 @@ function App() {
             break;
           }
           case 'my_page': {
-            Page = <div>My Page</div>;
+            Page = <MyPage products={state.homeProducts || []} onRedirect={middleware.redirect} />;
+            break;
+          }
+          case 'topics_list': {
+            Page = <ChatPage topics={state.topics || []} />;
             break;
           }
           case 'positions_list': {
             const onGetMore = async () => {
-              if (!state.pagination?.products?.nextToken || !state.pagination?.products?.limit) {
+              if (!state.pagination?.products?.nextToken || !state.pageSize?.productsList) {
                 return;
               }
-              await middleware.onGetMoreProducts(
-                state.pagination?.products?.nextToken,
-                state.pagination?.products?.limit,
-              );
+              await middleware.onGetMoreProducts(state.pagination?.products?.nextToken, state.pageSize?.productsList);
             };
 
             Page = (
@@ -90,13 +137,14 @@ function App() {
                 onRemoveFilter={middleware.onRemoveSelectedFilter}
                 onGetMore={onGetMore}
                 searchText={state.searchFilter?.keyword || ''}
+                totalCount={state.pagination?.products?.total || 0}
               />
             );
             break;
           }
           case 'positions_filter': {
             const onResetFilters = () => {
-              middleware.updateState('searchFilter', {
+              updateState('searchFilter', {
                 keyword: '',
                 keywordQuery: '',
                 filterQuery: '',
@@ -180,12 +228,13 @@ function App() {
           }
           case 'organization_products_list': {
             const onGetMore = async () => {
-              if (!state.pagination?.products?.nextToken || !state.pagination?.products?.limit) {
+              if (!state.pagination?.products?.nextToken || !state.pageSize?.organizationApplicationList) {
                 return;
               }
+
               await middleware.onGetMoreProducts(
                 state.pagination?.products?.nextToken,
-                state.pagination?.products?.limit,
+                state.pageSize?.organizationApplicationList,
               );
             };
             Page = (
@@ -199,15 +248,34 @@ function App() {
             break;
           }
           case 'orders': {
-            Page = <AppliedPage orders={state.ordersForUser || []} />;
+            const onGetMore = async () => {
+              if (!state.pagination?.orders?.nextToken || !state.pageSize?.ordersList) {
+                return;
+              }
+              await middleware.onGetMoreOrders(state.pagination?.orders?.nextToken, state.pageSize?.ordersList);
+            };
+            Page = (
+              <AppliedPage
+                orders={state.ordersForUser || []}
+                //todo: add onFilter orders instead
+                onFilter={middleware.onFilterProducts}
+                onUpdateFilter={middleware.onChangeSearchFilter}
+                searchText={state.searchFilter?.keyword || ''}
+                onRedirect={middleware.redirect}
+                onGetMore={onGetMore}
+              />
+            );
             break;
           }
           case 'login': {
-            const onSuccess = () => {
-              if (state.intendedUrl) {
-                middleware.onSuccessLogin(state.intendedUrl);
-              } else {
-                middleware.onSuccessLogin(routes.home);
+            const onLogin = async (email: string, password: string) => {
+              const res = await middleware.onActionLogin({email, password});
+              if (res.ok) {
+                if (state.intendedUrl) {
+                  middleware.onSuccessLogin(state.intendedUrl);
+                } else {
+                  middleware.onSuccessLogin(routes.home);
+                }
               }
             };
 
@@ -215,10 +283,9 @@ function App() {
               <SigninPage
                 error={getErrorMessage(state.errors)}
                 isLoading={state.isLoading}
-                onLogin={middleware.onActionLogin}
+                onLogin={onLogin}
                 intendedUrl={state.intendedUrl}
                 onRedirect={middleware.redirect}
-                onSuccess={onSuccess}
               />
             );
             break;
@@ -226,7 +293,7 @@ function App() {
           case 'sign_up': {
             const onSignUp = async (email: string, password: string, termsOfUse: boolean, privacyPolicy: boolean) => {
               if (!email || !password) {
-                middleware.updateState('errors', [
+                updateState('errors', [
                   {
                     code: 'ALL_FIELDS_REQUIRED',
                     error: new Error(errorMessages.ALL_FIELDS_REQUIRED),
@@ -236,7 +303,7 @@ function App() {
                 return false;
               }
               if (!privacyPolicy || !termsOfUse) {
-                middleware.updateState('errors', [
+                updateState('errors', [
                   {
                     code: 'TERMS_AND_PRIVACY_POLICY_REQUIRED',
                     error: new Error(errorMessages.TERMS_AND_PRIVACY_POLICY_REQUIRED),
@@ -245,7 +312,8 @@ function App() {
                 ]);
                 return false;
               }
-              await middleware.onActionSignUp({email, password, privacyPolicy, termsOfUse});
+              updateState('errors', []);
+              await middleware.onActionSignUp({email, password, privacyPolicy: true, termsOfUse: true});
               return true;
             };
 
@@ -255,7 +323,10 @@ function App() {
             break;
           }
           case 'verify_email_success': {
-            debounce(() => toast.success(successMessages.VERIFY_EMAIL_SUCCESS));
+            const onSuccess = () => {
+              toast.success(successMessages.VERIFY_EMAIL_SUCCESS);
+            };
+            onSuccess();
             Page = <LoadingScreen />;
             break;
           }
@@ -263,12 +334,13 @@ function App() {
             const page = state.signUpWizardPage as SignUpWizardRoutes;
 
             const onUpdate = async (values: UpdateUser) => {
+              const isComplete = values.customFields?.is_signup_wizard_complete;
               const res = await middleware.onUpdateUser({
                 ...values,
                 customFields: {
                   ...values.customFields,
                   ...(page === 'salary' ? {is_signup_wizard_complete: true} : {}),
-                  //todo: adapter `rest` all values, so it should be nullefied
+                  //adapter `rest` all values, so it should be nullefied
                   years_experience: {
                     ...state?.categories?.reduce((acc, category) => {
                       return {
@@ -280,7 +352,7 @@ function App() {
                   },
                 } satisfies UpdateUser['customFields'],
               });
-              if (res && page === 'salary') {
+              if (res && page === 'salary' && !isComplete) {
                 toast.success(successMessages.SIGNUP_WIZARD_SUCCESS);
               }
               if (!res) {
@@ -289,6 +361,8 @@ function App() {
               }
               return true;
             };
+            const search = new URLSearchParams(window.location.search);
+            const isUpdate = search.get('update') === 'true';
 
             Page = (
               <SignupWizard
@@ -298,6 +372,7 @@ function App() {
                 onUpdate={onUpdate}
                 user={state.loggedInUser}
                 page={page}
+                isUpdate={isUpdate}
               />
             );
             break;
@@ -347,6 +422,69 @@ function App() {
             Page = <ResetPasswordSuccessPage onRedirect={onRedirect} />;
             break;
           }
+          case 'user_update': {
+            Page = <UserUpdatePage onRedirect={middleware.redirect} />;
+            break;
+          }
+          case 'user_settings': {
+            Page = <SettingsPage onRedirect={middleware.redirect} email={state.loggedInUser?.email || '-'} />;
+            break;
+          }
+          case 'change_email_settings': {
+            //todo: add on success message handler
+            const onSubmit = async (email: string) => {
+              const res = await middleware.onChangeEmail(email);
+              if (res) {
+                toast.success(successMessages.EMAIL_CHANGED_REQUESTED);
+                middleware.redirect(routes.settings);
+              } else {
+                toast.error(getErrorMessage(state.errors));
+              }
+            };
+
+            Page = <SettingsChangeEmailPage email={state.loggedInUser?.email || '-'} onSubmit={onSubmit} />;
+            break;
+          }
+          case 'change_password_settings': {
+            //todo: add on success message handler
+            const onPasswordChange = async (password: string, newPassword: string, repeatPassword: string) => {
+              if (!state.loggedInUser?.id) {
+                toast.error(errorMessages.COMMON_ERROR);
+                return;
+              }
+              if (newPassword !== repeatPassword) {
+                toast.error(errorMessages.PASSWORD_NOT_MATCH);
+                return;
+              }
+              const res = await middleware.onChangePassword({
+                id: state.loggedInUser?.id,
+                newPassword: newPassword,
+                password: password,
+              });
+              if (res) {
+                toast.success(successMessages.PASSWORD_CHANGED);
+                middleware.redirect(routes.settings);
+              } else {
+                toast.error(getErrorMessage(state.errors));
+              }
+            };
+            Page = <SettingsChangePasswordPage onSubmit={onPasswordChange} />;
+            break;
+          }
+          case 'deactivate_account': {
+            const onDeactivate = async () => {
+              await middleware.onDeactivateAccount();
+            };
+            Page = <SettingsDeactivatePage onSubmit={onDeactivate} />;
+            break;
+          }
+          case 'deactivate_account_success': {
+            const onRedirect = () => {
+              middleware.redirect(routes.login);
+            };
+            Page = <SettingsDeactivateSuccessPage onRedirect={onRedirect} />;
+            break;
+          }
           default: {
             Page = <ErrorPage />;
             break;
@@ -357,20 +495,16 @@ function App() {
           middleware.onActionToggleMenu(!state.isMenuOpen);
         };
 
-        const backButton =
-          state.currentPage === 'reset_password_request'
-            ? {
-                title: 'パスワードを再設定',
-                onClick: () => {
-                  middleware.redirect(routes.login);
-                },
-              }
-            : undefined;
+        const backButton = invertNavBar.includes(state.currentPage)
+          ? {
+              ...invertBackButtonData(middleware.redirect)[state.currentPage as keyof typeof invertBackButtonData],
+            }
+          : undefined;
 
         return (
           <React.Fragment>
-            {state.loggedInUser?.email && !state.loggedInUser?.emailVerified && (
-              <ConfirmEmailModal open={true} email={state.loggedInUser?.email} />
+            {state.sessionState?.userId && !state.loggedInUser?.emailVerified && (
+              <ConfirmEmailModal open={true} email={state.loggedInUser?.email || ''} />
             )}
             <ToastContainer
               position="top-center"
@@ -394,8 +528,13 @@ function App() {
               onRedirect={middleware.redirect}
               hideLinks={emptyNavigationPaths.includes(state.currentPage)}
               backButton={backButton}
+              isMenuOpen={state.isMenuOpen}
+              email={state.loggedInUser?.email || ''}
+              name={state.loggedInUser?.name || ''}
+              onLogout={middleware.onActionLogout}
+              onSuccessLogout={middleware.onSuccessLogout}
             />
-            <main className="main-container">
+            <main className={cx('main-container', invertNavBar.includes(state.currentPage) && 'main-container-invert')}>
               {state.isLoading && <LoadingScreen />}
               {Page}
             </main>

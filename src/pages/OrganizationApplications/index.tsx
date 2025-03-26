@@ -55,12 +55,17 @@ export const OrganiztionApplications = ({
             return {
               blocks: {
                 ...defaultBlocks,
-                Item: item => {
-                  //todo: wait for fix of types
-                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                  //@ts-ignore
-                  return <ProductCard {...item} />;
-                },
+                item: (
+                  <ProductCard
+                    href={''}
+                    imageUrl={''}
+                    onNavigate={function (): void {
+                      throw new Error('Function not implemented.');
+                    }}
+                    subtitle={''}
+                    title={''}
+                  />
+                ),
               },
             };
           }}

@@ -68,7 +68,7 @@ export const AppliedPage = ({
         onSearchChange={onSearchChange}
         searchPlaceholder="社名など、フリーワードで検索"
       />
-      <ListOrder orders={data} hasMore={false} onClickOrder={data => onRedirect(routes.positiondId(data.id))} />
+      <ListOrder orders={data} hasMore={false} onClickOrder={data => onRedirect(routes.positionId(data.id))} />
       <div ref={loadMoreRef} className="fetch-more-block" />
     </div>
   );

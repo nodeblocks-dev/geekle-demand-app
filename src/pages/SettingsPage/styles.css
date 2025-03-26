@@ -1,0 +1,72 @@
+.settings-page-container {
+    --page-width: 684px;
+    background-color: var(--color-surface-secondary);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    .settings-page-title {
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--color-border-mid-emphasis);
+        background-color: var(--color-surface-primary);
+        width: 100%;
+
+        @media screen and (min-width: 1024px) {
+            span {
+                display: block;
+                margin: 0 auto;
+                width: var(--page-width);
+                font-size: 25px;
+            }
+        }
+    }
+
+    .settings-page-footer {
+        flex: 1;
+        background-color: var(--color-surface-secondary);
+        padding: 16px;
+
+        @media screen and (min-width: 1024px) {
+            width: var(--page-width);
+            margin: 0 auto;
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+
+    .nbb-settings {
+        @media screen and (min-width: 1024px) {
+            width: var(--page-width);
+            margin: 0 auto;
+            padding-left: 0;
+            padding-right: 0;
+            box-shadow: none;
+        }
+    }
+
+    .nbb-settings-text {
+        font-size: 16px !important;
+        white-space: pre-wrap;
+        line-height: 26px;
+    }
+
+    .material-symbols-outlined {
+        font-size: 24px !important;
+    }
+
+    .settings-page-cancellation-button {
+        background-color: var(--color-surface-primary);
+        color: var(--color-text-primary);
+        padding: 10px 16px;
+        border-radius: 8px;
+        text-align: left;
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .material-symbols-outlined {
+            color: var(--color-text-low-emphasis);
+        }
+    }
+}

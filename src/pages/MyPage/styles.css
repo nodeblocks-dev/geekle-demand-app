@@ -1,12 +1,26 @@
 .my-page-container {
+    --page-width: 1150px;
     width: 100%;
+    background-color: var(--color-surface-secondary);
+
+    .my-page-header-title {
+        display: none;
+        @media screen and (min-width: 1024px) {
+            display: block;
+            width: var(--page-width);
+            margin: 0 auto;
+            margin-bottom: 16px;
+        }
+    }
+    
     .my-page-header {
         width: 100%;
         padding: 24px 16px;
         display: flex;
         justify-content: center;
         flex-direction: column;
-        align-items: center;
+        align-items: start;
+        background-color: var(--color-surface-primary);
 
         .my-page-header-item {
             background-color: var(--color-surface-secondary);
@@ -25,11 +39,28 @@
               margin-left: auto;
             }
         }
+
+        @media screen and (min-width: 1024px) {
+            .my-page-header-item {
+                width: var(--page-width);
+                margin: 0 auto;
+            }
+        }
     }
+
+    
+
     .my-page-title {
         width: 100%;
         padding: 32px 16px 0px 16px;
         background-color: var(--color-surface-secondary);
+
+        @media screen and (min-width: 1024px) {
+            width: var(--page-width);
+            margin: 0 auto;
+            padding-left: 0;
+            padding-right: 0;
+        }
     }
     
     .nbb-list-product-items-container {
@@ -37,6 +68,13 @@
 
         > div > div:nth-child(1) {
             display: none;
+        }
+
+        @media screen and (min-width: 1024px) {
+            width: var(--page-width);
+            margin: 0 auto;
+            padding-left: 0;
+            padding-right: 0;
         }
     }
 }

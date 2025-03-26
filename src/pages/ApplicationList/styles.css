@@ -1,11 +1,22 @@
 .application-list-container {
     /* background-color: var(--color-surface-primary); */
+    --page-width: 1050px;
+    flex: 1;
     width: 100%;
+    background-color: var(--color-surface-secondary);
+    
     .nbb-search-container {
         padding: 16px;
         border-bottom: 1px solid var(--color-border-mid-emphasis);
         overflow: hidden;
         max-width: 100dvw;
+
+        @media screen and (min-width: 1024px) {
+            width: var(--page-width);
+            margin: 0 auto;
+            padding-left: 0;
+            padding-right: 0;
+        }
     }
 
     .nbb-list-product-items-container {
@@ -14,12 +25,56 @@
         > div > div:nth-child(1) {
             display: none;
         }
+
+        @media screen and (min-width: 1024px) {
+            width: var(--page-width);
+            margin: 0 auto;
+            padding-left: 0;
+            padding-right: 0;
+
+            > div > div:nth-child(2) {
+                grid-template-columns: repeat(1, 100%);
+    
+                > a > div {
+                    max-width: 100%;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+
+                    img {
+                        flex: 1;
+                    }
+    
+                    > div {
+                        display: contents;
+
+                        > :nth-child(1) {
+                            flex: 1;
+                            hr {
+                                display: none;
+                            }
+                        }
+
+                        > :nth-child(2) {
+                           border-top: 1px solid var(--color-border-mid-emphasis);
+                           padding-top: 16px;
+                           width: 100%;
+                        }
+                    }
+                }
+            }
+        }
     }
 
     .application-list-filter-count {
         display: block;
         padding: 16px 16px 0 16px;
-        background-color: var(--color-surface-secondary);
         width: 100%;
+
+        @media screen and (min-width: 1024px) {
+            width: var(--page-width);
+            margin: 0 auto;
+            padding-left: 0;
+            padding-right: 0;
+        }
     }
 }

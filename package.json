@@ -43,7 +43,7 @@
     "@nodeblocks/frontend-search-by-chip-block": "file:../../nodeblocks-frontend-blocks/packages/search-by-chips",
     "@nodeblocks/frontend-view-order-block": "file:../../nodeblocks-frontend-blocks/packages/view-order",
     "@nodeblocks/frontend-view-product": "file:../../nodeblocks-frontend-blocks/packages/view-product",
-
+    "@nodeblocks/frontend-chat-block": "file:../../nodeblocks-frontend-blocks/packages/chat",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-toastify": "^11.0.5"

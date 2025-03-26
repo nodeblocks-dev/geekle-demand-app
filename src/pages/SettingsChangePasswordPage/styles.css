@@ -1,0 +1,30 @@
+.settings-change-password-page {
+  --page-width: 496px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  flex: 1;
+  width: 100%;
+  background-color: var(--color-surface-primary);
+  padding: 16px;
+  gap: 32px;
+
+  @media screen and (min-width: 1024px) {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .settings-change-email-page-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .settings-change-password-page-old-password {
+    width: 100%;
+  }
+}

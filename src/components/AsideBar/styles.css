@@ -1,0 +1,11 @@
+.nbb-mobile-overlay {
+    @media screen and (min-width: 1024px) {
+        display: none;
+    }
+}
+
+.nbb-side-navigation {
+    @media screen and (min-width: 1024px) {
+        display: none !important;
+    }
+}

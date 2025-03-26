@@ -1,3 +1,5 @@
+import './styles.css';
+
 import {SideNavigation} from '@nodeblocks/frontend-side-navigation-block';
 import React from 'react';
 
@@ -37,7 +39,7 @@ export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn}: MatchingAppSid
             </a>
             <a key="job-applications" href={routes.applications}>
               <span className="material-symbols-outlined">front_hand</span>
-              <span>応募・お気に入り</span>
+              <span>応募</span>
             </a>
             <a key="profile" href={routes.profile}>
               <span className="material-symbols-outlined">person</span>

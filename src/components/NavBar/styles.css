@@ -1,44 +1,79 @@
-.nav-right-button {
-    span {
-        color: var(--color-text-mid-emphasis);
+.nbb-navbar {
+    border-bottom: 1px solid var(--color-border-low-emphasis);
+    
+    .nav-menu-button-mobile {
+        @media screen and (min-width: 1024px) {
+           display: none;
+        }
     }
-}
-
-.nav-menu-button {
-    margin-left: 12px;
-
-    @media screen and (min-width: 1024px) {
-       display: none;
-    }
-}
-
-.link-container {
-    display: none;
-    align-items: center;
-    gap: 42px;
-    text-decoration: none;
-    margin-right: 24px;
-
-    @media screen and (min-width: 1024px) {
-        display: flex;
-    }
-
-    .link {
+    .nav-right-item-container-logged-in {
+        gap: 40px;
         display: flex;
         align-items: center;
-        gap: 8px;
-        text-decoration: none;
-        color: var(--color-text-primary);
+        flex-direction: row;
+
+        @media screen and (max-width: 1024px) {
+            gap: 24px;
+            > :nth-child(2) {
+                display: none !important;
+            }
+            > :nth-child(1) {
+                display: none !important;
+            }
+            > :nth-child(4) {
+                margin-right: -24px;
+            }
+        }
+
+        .nav-menu-user-avatar {
+            @media screen and (max-width: 1024px) {
+                display: none;
+            }
+        }
+
+        .nav-right-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            @media screen and (max-width: 1024px) {
+                :nth-child(2) {
+                    display: none;
+                }
+            }
+            span {
+                color: var(--color-text-mid-emphasis);
+            }
+        }
+    }
+    .nav-right-item-container-logged-out {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-direction: row;
+        .link-container {
+            display: none;
+            align-items: center;
+            gap: 42px;
+            text-decoration: none;
+            margin-right: 24px;
+            flex-direction: row;
+        
+            @media screen and (min-width: 1024px) {
+                display: flex;
+            }
+        
+            .link {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                text-decoration: none;
+                color: var(--color-text-primary);
+            }
+        }
     }
 
-    flex-direction: row;
+    .nav-bar-gray {
+        background-color: var(--color-background-primary);
+    }
 }
 
-.nav-bar-gray {
-    background-color: var(--color-background-primary);
-}
-
-.nbb-navbar {
-    column-gap: 12px !important;
-    border-bottom: 1px solid var(--color-border-low-emphasis);
-}
