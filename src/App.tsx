@@ -503,7 +503,7 @@ function App() {
 
         return (
           <React.Fragment>
-            {state.sessionState?.userId && !state.loggedInUser?.emailVerified && (
+            {state.sessionState?.userId && state.loggedInUser && !state.loggedInUser?.emailVerified && (
               <ConfirmEmailModal open={true} email={state.loggedInUser?.email || ''} />
             )}
             <ToastContainer

@@ -62,7 +62,7 @@ export const NavMenu = ({
               items={[
                 <MenuItemHeader key="header" email={email} name={name} />,
                 <MenuItem
-                  key="account-settings"
+                  key="profile-settings"
                   onClick={() => {
                     onRedirect(routes.profile);
                     onToggleMenu();
