@@ -1,5 +1,7 @@
 
 .filter-search-modal {
+    --page-width: 684px;
+
     width: 100%;
     position: fixed;
     display: flex;
@@ -35,5 +37,28 @@
             background-color: var(--color-surface-secondary);
             
         }
+
+        @media screen and (min-width: 1280px) {
+
+            .nbb-accordion {
+                width: var(--page-width);
+                margin: 0 auto;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .nbb-action-buttons {
+                display: flex;
+                justify-content: center;
+                button {
+                    width: 334px;
+                    padding-left: 0;
+                    padding-right: 0;
+                    flex: none;
+                }
+            }
+        }
     }
+    
+   
 }

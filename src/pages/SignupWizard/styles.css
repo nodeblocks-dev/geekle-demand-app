@@ -17,7 +17,7 @@
       width: 100%;
     }
 
-    @media screen and (min-width: 1024px) {
+    @media screen and (min-width: 1280px) {
       flex-direction: row-reverse;
       justify-content: center;
 
@@ -32,7 +32,7 @@
   .nbb-basic-info-form  {
     flex: 1;
 
-    @media screen and (min-width: 1024px) {
+    @media screen and (min-width: 1280px) {
       width: var(--page-width);
       margin: 0 auto;
       box-shadow: none;
@@ -43,7 +43,7 @@
     padding: 24px;
     padding-top: 48px;
 
-    @media screen and (min-width: 1024px) {
+    @media screen and (min-width: 1280px) {
       width: var(--page-width);
       margin: 0 auto;
     }
@@ -76,7 +76,7 @@
         color: var(--color-error);
       }
 
-      @media screen and (min-width: 1024px) {
+      @media screen and (min-width: 1280px) {
         width: var(--page-width);
         margin: 0 auto;
         box-shadow: none;
@@ -111,7 +111,7 @@
         color: var(--color-error);
       }
 
-      @media screen and (min-width: 1024px) {
+      @media screen and (min-width: 1280px) {
         width: var(--page-width);
         margin: 0 auto;
         box-shadow: none;
@@ -141,7 +141,7 @@
         color: var(--color-error);
       }
 
-      @media screen and (min-width: 1024px) {
+      @media screen and (min-width: 1280px) {
         width: var(--page-width);
         margin: 0 auto;
         box-shadow: none;

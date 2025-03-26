@@ -30,7 +30,7 @@ button {
     background-color: var(--color-surface-primary);
     flex:1;
 
-    @media screen and (min-width: 1024px) {
+    @media screen and (min-width: 1280px) {
         background-color: var(--color-surface-secondary);
     }
 }
