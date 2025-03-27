@@ -1,17 +1,19 @@
 import './styles.css';
 
 import {Typography} from '@basaldev/blocks-frontend-framework';
-import {OrderResponse} from '@basaldev/blocks-frontend-sdk/dist/src/api';
 import {FilterSearchPanel} from '@nodeblocks/frontend-filter-search-panel-block';
 import {ListOrder} from '@nodeblocks/frontend-list-order-block';
-import {type CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
+import {type CatalogFilter, type Order} from '@nodeblocks/matching-app-domain/dist/types';
 
 import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
+import {OrganizationCustomFields} from '../../types/organization';
+import {ProductCustomFields} from '../../types/product';
+import {UserCustomFields} from '../../types/user';
 import {formatDateWithKangi} from '../../utils/dateFormatter';
 
 export type AppliedPageProps = {
-  orders: OrderResponse<unknown>[];
+  orders: Order<unknown, OrganizationCustomFields, UserCustomFields, ProductCustomFields>[];
   searchText: string;
   onFilter: () => Promise<void>;
   onUpdateFilter: (filter: CatalogFilter) => void;
@@ -34,15 +36,9 @@ export const AppliedPage = ({
       typeof order?.lineItems?.[0]?.product === 'string'
         ? order?.lineItems?.[0]?.product
         : order?.lineItems?.[0]?.product?.id,
-    //todo: wait for fix of types
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    //@ts-ignore
-    logoUrl: order.organization?.iconImageUri,
-    title: order?.lineItems?.[0]?.productName,
-    //todo: wait for fix of types
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    //@ts-ignore
-    subtitle: order.organization?.name,
+    logoUrl: order.organization?.iconImageUri || '-',
+    title: order?.lineItems?.[0]?.productName || '-',
+    subtitle: order.organization?.name || '-',
     date: formatDateWithKangi(order.createdAt),
     status: order.status,
   }));
