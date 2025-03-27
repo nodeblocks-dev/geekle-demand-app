@@ -6,6 +6,11 @@
            display: none;
         }
     }
+    .popover-nav-menu-user-avatar {
+        @media screen and (max-width: 1280px) {
+            display: none;
+        }
+    }
     .nav-right-item-container-logged-in {
         gap: 40px;
         display: flex;
