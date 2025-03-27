@@ -61,7 +61,7 @@
   
     .experience-information-subtitle {
       width: 100%;
-      text-align: start;
+      text-align: center;
       
     }
     .experience-information-form {
@@ -75,6 +75,8 @@
         content: '*';
         color: var(--color-error);
       }
+
+     
 
       @media screen and (min-width: 1280px) {
         width: var(--page-width);
