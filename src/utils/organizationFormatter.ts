@@ -1,4 +1,4 @@
-import {api} from '@basaldev/blocks-frontend-sdk';
+import {type api} from '@basaldev/blocks-frontend-sdk';
 
 import {OrganizationCustomFields} from '../types/organization';
 

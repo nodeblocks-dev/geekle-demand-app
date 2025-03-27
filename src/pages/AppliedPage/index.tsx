@@ -2,9 +2,9 @@ import './styles.css';
 
 import {Typography} from '@basaldev/blocks-frontend-framework';
 import {OrderResponse} from '@basaldev/blocks-frontend-sdk/dist/src/api';
-import {CatalogFilter} from '@basaldev/nodeblocks-frontend-domain-matching-app/dist/types';
 import {FilterSearchPanel} from '@nodeblocks/frontend-filter-search-panel-block';
 import {ListOrder} from '@nodeblocks/frontend-list-order-block';
+import {type CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
 
 import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';

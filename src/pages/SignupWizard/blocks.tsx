@@ -1,5 +1,5 @@
 import {Button, CheckboxField, Select, Typography} from '@basaldev/blocks-frontend-framework';
-import {api} from '@basaldev/blocks-frontend-sdk';
+import {type api} from '@basaldev/blocks-frontend-sdk';
 import React, {useState} from 'react';
 
 import {compensationAmountValues, compensationTypeValues, skills_name, years_experience} from '../../constants';

@@ -1,7 +1,7 @@
 import './styles.css';
 
 import {ProductCard, Typography} from '@basaldev/blocks-frontend-framework';
-import {api} from '@basaldev/blocks-frontend-sdk';
+import {type api} from '@basaldev/blocks-frontend-sdk';
 import * as ListProductsBlock from '@nodeblocks/frontend-list-products-block';
 
 import {routes} from '../../routes';

@@ -1,7 +1,7 @@
 import './styles.css';
 
-import {api} from '@basaldev/blocks-frontend-sdk';
-import {ViewOrganization} from '@nodeblocks/frontend-view-organization';
+import {type api} from '@basaldev/blocks-frontend-sdk';
+import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 
 import {OrganizationTabs} from '../../components/OrganizationTabs';
 import {routes} from '../../routes';

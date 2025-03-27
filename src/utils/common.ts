@@ -1,4 +1,4 @@
-import {NBError} from '@basaldev/nodeblocks-frontend-domain-matching-app/dist/types';
+import {type NBError} from '@nodeblocks/matching-app-domain/dist/types';
 
 import {errorMessages} from '../constants';
 

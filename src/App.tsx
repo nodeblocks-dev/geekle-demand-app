@@ -1,5 +1,5 @@
-import {api} from '@basaldev/blocks-frontend-sdk';
-import {MatchingAppDomain} from '@basaldev/nodeblocks-frontend-domain-matching-app';
+import {type api} from '@basaldev/blocks-frontend-sdk';
+import {MatchingAppDomain} from '@nodeblocks/matching-app-domain';
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
@@ -257,8 +257,7 @@ function App() {
             Page = (
               <AppliedPage
                 orders={state.ordersForUser || []}
-                //todo: add onFilter orders instead
-                onFilter={middleware.onFilterProducts}
+                onFilter={middleware.onFilterOrders}
                 onUpdateFilter={middleware.onChangeSearchFilter}
                 searchText={state.searchFilter?.keyword || ''}
                 onRedirect={middleware.redirect}
@@ -524,21 +523,21 @@ function App() {
             <AsideBar isMenuOpen={state.isMenuOpen} setIsMenuOpen={onToggleMenu} isLoggedIn={isLoggedIn} />
             <NavBar
               onToggleMenu={onToggleMenu}
-              isLoggedIn={isLoggedIn}
-              onRedirect={middleware.redirect}
-              hideLinks={emptyNavigationPaths.includes(state.currentPage)}
               backButton={backButton}
+              isHideLinks={emptyNavigationPaths.includes(state.currentPage)}
               isMenuOpen={state.isMenuOpen}
+              isLoggedIn={isLoggedIn}
               email={state.loggedInUser?.email || ''}
               name={state.loggedInUser?.name || ''}
               onLogout={middleware.onActionLogout}
+              onRedirect={middleware.redirect}
               onSuccessLogout={middleware.onSuccessLogout}
             />
             <main className={cx('main-container', invertNavBar.includes(state.currentPage) && 'main-container-invert')}>
               {state.isLoading && <LoadingScreen />}
               {Page}
             </main>
-            <Footer hideLinks={emptyNavigationPaths.includes(state.currentPage)} />
+            <Footer isHideLinks={emptyNavigationPaths.includes(state.currentPage)} />
           </React.Fragment>
         );
       }}

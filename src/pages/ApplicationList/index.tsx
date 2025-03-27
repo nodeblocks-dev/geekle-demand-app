@@ -1,11 +1,11 @@
 import './styles.css';
 
 import {ProductCard, Typography} from '@basaldev/blocks-frontend-framework';
-import {api} from '@basaldev/blocks-frontend-sdk';
-import {CatalogFilter} from '@basaldev/nodeblocks-frontend-domain-matching-app/dist/types';
+import {type api} from '@basaldev/blocks-frontend-sdk';
 import {FilterSearchPanel} from '@nodeblocks/frontend-filter-search-panel-block';
 import {FilterChip} from '@nodeblocks/frontend-filter-search-panel-block/dist/blocks';
 import * as ListProductsBlock from '@nodeblocks/frontend-list-products-block';
+import {type CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
 
 import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
@@ -14,14 +14,14 @@ import {formatProductsList} from '../../utils/productFormatter';
 
 type ApplicationListProps = {
   products: api.ProductResponse<ProductCustomFields>[];
+  selectedFilters: CatalogFilter[];
+  searchText: string;
+  totalCount: number;
   onRedirect: (url: string) => void;
   onFilter: () => Promise<void>;
   onUpdateFilter: (filter: CatalogFilter) => void;
   onRemoveFilter: (filter: CatalogFilter) => void;
-  selectedFilters: CatalogFilter[];
   onGetMore: () => Promise<void>;
-  searchText: string;
-  totalCount: number;
 };
 
 export default function ApplicationList({

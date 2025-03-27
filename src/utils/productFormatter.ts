@@ -1,6 +1,6 @@
 import {ProductCardProps} from '@basaldev/blocks-frontend-framework';
-import {api} from '@basaldev/blocks-frontend-sdk';
-import {ViewProductSections} from '@nodeblocks/frontend-view-product';
+import {type api} from '@basaldev/blocks-frontend-sdk';
+import {type ViewProductSections} from '@nodeblocks/frontend-view-product-block';
 
 import {fallbackImage} from '../constants';
 import {routes} from '../routes';

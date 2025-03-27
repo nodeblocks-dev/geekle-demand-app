@@ -1,8 +1,8 @@
 import './styles.css';
 
 import {Button} from '@basaldev/blocks-frontend-framework';
-import {api} from '@basaldev/blocks-frontend-sdk';
-import {ViewProduct} from '@nodeblocks/frontend-view-product';
+import {type api} from '@basaldev/blocks-frontend-sdk';
+import {ViewProduct} from '@nodeblocks/frontend-view-product-block';
 import {useState} from 'react';
 
 import {routes} from '../../routes';
@@ -12,8 +12,8 @@ import {JobApplyModal, JobApplySuccessModal, JobLoginModal} from './blocks';
 
 export type ApplicationPageProps = {
   product: api.ProductResponse<ProductCustomFields>;
-  onApply: (product: api.ProductResponse<ProductCustomFields>) => Promise<void>;
   isLoggedIn: boolean;
+  onApply: (product: api.ProductResponse<ProductCustomFields>) => Promise<void>;
   onRedirect: (url: string) => void;
 };
 

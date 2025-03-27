@@ -1,7 +1,7 @@
 import './styles.css';
 
 import {Typography} from '@basaldev/blocks-frontend-framework';
-import {SignInBlock} from '@nodeblocks/frontend-sign-in-block';
+import {SignInBlock} from '@nodeblocks/frontend-signin-block';
 import React from 'react';
 
 import {routes} from '../../routes';

@@ -1,7 +1,7 @@
 import './styles.css';
 
 import {Button} from '@basaldev/blocks-frontend-framework';
-import {api} from '@basaldev/blocks-frontend-sdk';
+import {type api} from '@basaldev/blocks-frontend-sdk';
 import {BasicInformation} from '@nodeblocks/frontend-basic-information-block';
 import React from 'react';
 
@@ -31,13 +31,13 @@ export type SignupWizardValues = {
 };
 
 export type SignupWizardProps = {
-  onUpdate: (values: UpdateUser) => Promise<boolean>;
   user?: api.UserResponse<UserCustomFields>;
   page: SignUpWizardRoutes;
-  onRedirect: (path: string) => void;
   categories: api.CategoryResponse[];
   attributes: api.AttributeResponse[];
   isUpdate: boolean;
+  onUpdate: (values: UpdateUser) => Promise<boolean>;
+  onRedirect: (path: string) => void;
 };
 
 const stepsMap: Record<SignUpWizardRoutes, number> = {

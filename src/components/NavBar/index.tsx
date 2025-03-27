@@ -2,24 +2,23 @@ import './styles.css';
 
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import {Navbar as NavbarBlock} from '@nodeblocks/frontend-navbar-block';
-import React from 'react';
 
 import {routes} from '../../routes';
 import {NavMenu} from './blocks';
 
 export type LoggedOutNavbarProps = {
-  onToggleMenu: () => void;
   isMenuOpen: boolean;
-  onRedirect: (path: string) => void;
   isLoggedIn: boolean;
-  hideLinks: boolean;
+  isHideLinks: boolean;
   backButton?: {
     title: string;
     onClick: () => void;
   };
   email: string;
   name: string;
+  onToggleMenu: () => void;
   onLogout: () => void;
+  onRedirect: (path: string) => void;
   onSuccessLogout: (to: string) => void;
 };
 
@@ -27,7 +26,7 @@ export const NavBar = ({
   onRedirect,
   onToggleMenu,
   isLoggedIn,
-  hideLinks,
+  isHideLinks,
   backButton,
   isMenuOpen,
   email,
@@ -61,7 +60,7 @@ export const NavBar = ({
           </Typography>
         </NavbarBlock.Center>
       )}
-      {!hideLinks && !backButton && (
+      {!isHideLinks && !backButton && (
         <NavbarBlock.Right>
           {isLoggedIn ? (
             <div className="nav-right-item-container-logged-in">

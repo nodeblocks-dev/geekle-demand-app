@@ -2,8 +2,8 @@ import {Tab} from '@basaldev/blocks-frontend-framework';
 
 export type OrganizationTabsProps = {
   productsCount: number;
-  onRedirect: () => void;
   activeTab: 'organization' | 'list';
+  onRedirect: () => void;
 };
 
 export const OrganizationTabs = ({productsCount, onRedirect, activeTab}: OrganizationTabsProps) => {

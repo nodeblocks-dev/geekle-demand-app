@@ -6,8 +6,8 @@ import {Settings} from '@nodeblocks/frontend-settings-block';
 import {routes} from '../../routes';
 
 export type SettingsPageProps = {
-  onRedirect: (path: string) => void;
   email: string;
+  onRedirect: (path: string) => void;
 };
 
 export const SettingsPage = ({onRedirect, email}: SettingsPageProps) => {

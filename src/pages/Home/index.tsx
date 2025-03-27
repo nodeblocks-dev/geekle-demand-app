@@ -3,9 +3,9 @@ import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ProductCustomFields} from '../../types/product';
 import {FAQ, Hero, HowToUse, Merits, Products, SearchByChips} from './blocks';
 type HomePageProps = {
-  onRedirect: (url: string) => void;
   products: api.ProductResponse<ProductCustomFields>[];
   attributes: api.AttributeResponse[];
+  onRedirect: (url: string) => void;
 };
 
 export const HomePage = ({onRedirect, products, attributes}: HomePageProps) => {

@@ -1,8 +1,8 @@
 import './styles.css';
 
-import {api} from '@basaldev/blocks-frontend-sdk';
-import {CatalogFilter} from '@basaldev/nodeblocks-frontend-domain-matching-app/dist/types';
+import {type api} from '@basaldev/blocks-frontend-sdk';
 import {FilterList} from '@nodeblocks/frontend-filter-list-block';
+import {type CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
 import {useMemo} from 'react';
 
 import {prefectures, skills_name} from '../../constants';
@@ -73,13 +73,13 @@ type SkillsByGroup = Record<
   }>
 >;
 export type ApplicationListFilterProps = {
-  onSelectFilter: (filter: CatalogFilter) => void;
-  onRemoveFilter: (filter: CatalogFilter) => void;
   selectedFilters: CatalogFilter[];
-  onResetFilter: () => void;
-  onRedirect: (url: string) => void;
   categories: api.CategoryResponse[];
   attributes: api.AttributeResponse[];
+  onSelectFilter: (filter: CatalogFilter) => void;
+  onRemoveFilter: (filter: CatalogFilter) => void;
+  onResetFilter: () => void;
+  onRedirect: (url: string) => void;
 };
 
 export const ApplicationListFilter = ({

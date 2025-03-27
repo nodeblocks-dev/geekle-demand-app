@@ -7,8 +7,8 @@ import {routes} from '../../routes';
 
 export type MatchingAppSideNavigationProps = {
   isMenuOpen: boolean;
+  isLoggedIn: boolean;
   setIsMenuOpen: (isOpen: boolean) => void;
-  isLoggedIn?: boolean;
 };
 
 export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn}: MatchingAppSideNavigationProps) => {

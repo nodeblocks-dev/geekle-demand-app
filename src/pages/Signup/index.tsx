@@ -1,7 +1,7 @@
 import './styles.css';
 
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
-import SignUpBlock from '@nodeblocks/frontend-sign-up-block';
+import SignUpBlock from '@nodeblocks/frontend-signup-block';
 
 import {routes} from '../../routes';
 
