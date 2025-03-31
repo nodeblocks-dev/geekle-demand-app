@@ -1,5 +1,5 @@
+import NoImage from '../assets/no_image.png';
 import {AuditStatus} from '../types/organization';
-
 export const skills_name = 'skills';
 
 export const statuses: Record<AuditStatus, string> = {
@@ -138,4 +138,4 @@ export const prefectures = [
   {label: '沖縄県', value: '沖縄県'}, // Okinawa
 ];
 
-export const fallbackImage = 'https://unsplash.it/640';
+export const fallbackImage = NoImage;
