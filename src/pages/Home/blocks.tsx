@@ -94,7 +94,6 @@ export const Hero = ({onRedirect}: HeroProps) => {
       byline={'良い条件の求人に出会える'}
       onClickButton={handleRedirect}
       imageUrl={heroImage}
-      className={'hero-block'}
     >
       {blocks => {
         return {
