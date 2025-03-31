@@ -1,12 +1,19 @@
-import {ErrorBlock} from '@nodeblocks/frontend-error-block';
+import { ErrorBlock } from "@nodeblocks/frontend-error-block";
+import { routes } from "../../routes";
 
-import {routes} from '../../routes';
+export type ErrorPageProps = {
+  isBlocked?: boolean;
+};
 
-export function ErrorPage() {
+export function ErrorPage({isBlocked}: ErrorPageProps) {
   return (
     <ErrorBlock
-      title={'404エラー\nお探しのページが見つかりませんでした'}
-      subtitle={'指定されたページは\n削除されたか、移動された可能性があります。'}
+      title={isBlocked ? '権限がないため閲覧できません' : '404エラー\nお探しのページが見つかりませんでした'}
+      subtitle={
+        isBlocked
+          ? `指定されたページは権限がないため\n閲覧することができません。\n管理者に閲覧権限をリクエストしてください。`
+          : '指定されたページは\n削除されたか、移動された可能性があります。'
+      }
       href={routes.login}
       buttonText="トップページへ戻る"
     />

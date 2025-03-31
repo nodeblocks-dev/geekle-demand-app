@@ -4,6 +4,7 @@ export const routes = {
   home: '/',
   page: '/mypage',
   login: '/login',
+  blocked: '/not-found?blocked=true',
   loginWithUrl: (url: string) => `/login?intendedUrl=${url}`,
   resetPasswordRequest: '/reset-password-request',
   resetPasswordSuccess: '/reset-password-success',

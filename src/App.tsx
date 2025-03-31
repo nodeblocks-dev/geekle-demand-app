@@ -268,13 +268,17 @@ function App() {
           }
           case 'login': {
             const onLogin = async (email: string, password: string) => {
-              const res = await middleware.onActionLogin({email, password});
-              if (res.ok) {
-                if (state.intendedUrl) {
-                  middleware.onSuccessLogin(state.intendedUrl);
-                } else {
-                  middleware.onSuccessLogin(routes.home);
-                }
+              const result = await middleware.onActionLogin({email, password});
+              if (result?.ok) {
+                middleware.onSuccessLogin(state.intendedUrl || routes.applications);
+                return;
+              }
+              //todo: fix types
+              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+              //@ts-ignore
+              if (result?.error?.response?.data?.innerError?.code === 'user_is_locked') {
+                middleware.redirect(routes.blocked);
+                return;
               }
             };
 
@@ -485,7 +489,11 @@ function App() {
             break;
           }
           default: {
-            Page = <ErrorPage />;
+            
+            const search = new URLSearchParams(window.location.search);
+            const isBlocked = search.get('blocked') === 'true';
+
+            Page = <ErrorPage isBlocked={isBlocked} />;
             break;
           }
         }
