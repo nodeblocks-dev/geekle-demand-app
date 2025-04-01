@@ -30,3 +30,5 @@ export type UpdateUser = Partial<
     | 'email'
   >
 >;
+
+export type CustomUser = api.UserResponse<UserCustomFields>;

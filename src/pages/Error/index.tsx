@@ -1,5 +1,6 @@
-import { ErrorBlock } from "@nodeblocks/frontend-error-block";
-import { routes } from "../../routes";
+import {ErrorBlock} from '@nodeblocks/frontend-error-block';
+
+import {routes} from '../../routes';
 
 export type ErrorPageProps = {
   isBlocked?: boolean;

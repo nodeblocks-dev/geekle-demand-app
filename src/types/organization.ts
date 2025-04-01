@@ -1,3 +1,5 @@
+import {api} from '@basaldev/blocks-frontend-sdk';
+
 export type ApplicationUserInfo = {
   contact_name: string;
   contact_email_address: string;
@@ -26,3 +28,5 @@ export enum AuditStatus {
   CHANGE_REQUESTED = 'change_requested',
   WAITING_FOR_CHANGE_REVIEW = 'waiting_for_change_review',
 }
+
+export type CustomOrganization = api.OrganizationResponse<OrganizationCustomFields>;

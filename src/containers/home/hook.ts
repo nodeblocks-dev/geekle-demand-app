@@ -1,6 +1,6 @@
 import {AppMiddleware, AppState} from '../../types';
 import {ResultRender} from '../types';
-import { HomeResultData } from './types';
+import {HomeResultData} from './types';
 
 export const useHomePage = (state: AppState, middleware: AppMiddleware): ResultRender<HomeResultData> => {
   return {

@@ -1,4 +1,6 @@
-import { routes } from "../routes";
+import {api} from '@basaldev/blocks-frontend-sdk';
+
+import {routes} from '../routes';
 
 export type ErrorMessage = {
   code: string;
@@ -13,3 +15,7 @@ export type Pagination = {
   totalPages: number;
   onPageChange: (page: number) => void;
 };
+
+export type Category = api.CategoryResponse;
+export type Attribute = api.AttributeResponse;
+export type Topic = api.TopicResponse;
