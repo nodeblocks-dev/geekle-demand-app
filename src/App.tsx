@@ -16,7 +16,6 @@ import {ApplicationPage} from './pages/ApplicationPage';
 import {AppliedPage} from './pages/AppliedPage';
 import {ChatPage} from './pages/ChatPage';
 import {ErrorPage} from './pages/Error';
-import {HomePage} from './pages/Home';
 import {MyPage} from './pages/MyPage';
 import {OrganiztionApplications} from './pages/OrganizationApplications';
 import {OrganizationPage} from './pages/OrganizationPage';
@@ -38,6 +37,7 @@ import {ProductCustomFields} from './types/product';
 import {UpdateUser, UserCustomFields} from './types/user';
 import {getErrorMessage} from './utils/common';
 import cx from './utils/cx';
+import { HomePage } from './containers';
 
 const invertNavBar = [
   'change_email_settings',
@@ -102,13 +102,7 @@ function App() {
 
         switch (state.currentPage) {
           case 'home': {
-            Page = (
-              <HomePage
-                attributes={state.attributes || []}
-                products={state.homeProducts || []}
-                onRedirect={middleware.redirect}
-              />
-            );
+            Page = HomePage(state, middleware);
             break;
           }
           case 'my_page': {
