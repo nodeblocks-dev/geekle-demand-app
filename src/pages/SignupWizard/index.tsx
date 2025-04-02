@@ -6,10 +6,10 @@ import {BasicInformation} from '@nodeblocks/frontend-basic-information-block';
 import React from 'react';
 
 import {ProgressBar} from '../../components/ProgressBar';
+import {prefectures} from '../../constants';
 import {routes, SignUpWizardRoutes} from '../../routes';
 import {UpdateUser, UserCustomFields} from '../../types/user';
 import {ExperienceInformation, SalaryInformation, SkillsInformation} from './blocks';
-import { prefectures } from '../../constants';
 
 export type SignupWizardValues = {
   basic: {
@@ -159,7 +159,7 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
                 isRequired: true,
                 selectOptionValues: prefectures,
                 placeholder: '都道府県を選択',
-              }
+              },
             }}
             defaultValues={{
               NameInput: user?.name ?? '',
