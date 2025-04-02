@@ -90,7 +90,7 @@ function App() {
       attributesName={skills_name}
       loggedInRedirectUrl={routes.page}
       logoutRedirectUrl={routes.login}
-      notLoggedInRedirect={routes.home}
+      notLoggedInRedirect={routes.login}
       pageSize={pageSize}
       verifiedEmailUrl={routes.signUpWizard('base-info')}
     >
