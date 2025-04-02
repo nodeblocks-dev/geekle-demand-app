@@ -1,0 +1,29 @@
+import {AppMiddleware, AppState} from '../../types';
+import {ResultRender} from '../types';
+import {OrganizationProductsListResultData} from './types';
+
+export const useOrganizationProductsListPage = (
+  state: AppState,
+  middleware: AppMiddleware,
+): ResultRender<OrganizationProductsListResultData> => {
+  const onGetMore = async () => {
+    if (!state.pagination?.products?.nextToken || !state.pageSize?.organizationApplicationList) {
+      return;
+    }
+
+    await middleware.onGetMoreProducts(
+      state.pagination?.products?.nextToken,
+      state.pageSize?.organizationApplicationList,
+    );
+  };
+
+  return {
+    type: 'render',
+    data: {
+      onGetMore,
+      organizationProductsCount: state.organizationProductsCount,
+      products: state.organizationProducts || [],
+      onRedirect: middleware.redirect,
+    },
+  };
+};
