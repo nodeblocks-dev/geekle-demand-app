@@ -22,7 +22,7 @@ export type SignupWizardValues = {
     PhoneInput: string;
   };
   experience: {
-    [key: string]: string;
+    [key: string]: string | null;
   };
   skills: string[];
   salary: {

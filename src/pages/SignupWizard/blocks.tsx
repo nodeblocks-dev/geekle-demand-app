@@ -26,7 +26,7 @@ export const ExperienceInformation = ({
 
   const [step, setStep] = useState<'experience' | 'years'>('experience');
   const [selectedAttributes, setSelectedAttributes] = useState<string[]>(defaultExperience);
-  const [years, setYears] = useState<Record<string, string>>(experience);
+  const [years, setYears] = useState<Record<string, string | null>>(experience);
 
   const handleSelect = (value: string | null, name?: string) => {
     if (!value || !name) return;
@@ -52,14 +52,19 @@ export const ExperienceInformation = ({
     if (step === 'experience') {
       setStep('years');
     } else {
-      onSubmit(years);
+      const filteredYears = Object.keys(years).reduce(
+        (acc, key) => ({
+          ...acc,
+          [key]: selectedAttributes.includes(key) ? years[key] : null,
+        }),
+        {},
+      );
+      onSubmit(filteredYears);
     }
   };
 
   const isDisabled =
-    step === 'experience'
-      ? !selectedAttributes.length
-      : Object.values(years)?.filter(Boolean)?.length !== selectedAttributes.length;
+    step === 'experience' ? !selectedAttributes.length : selectedAttributes.some(attribute => !years[attribute]);
 
   return (
     <div className="experience-information-container">
