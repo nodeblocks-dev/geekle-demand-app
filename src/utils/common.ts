@@ -7,7 +7,8 @@ export const getErrorMessage = (errors: NBError[]) => {
   if (!last) {
     return '';
   }
-  return errorMessages[last?.code?.toUpperCase() as keyof typeof errorMessages] || errorMessages.COMMON_ERROR;
+  const code = last?.code?.toUpperCase() as keyof typeof errorMessages;
+  return code == 'PASSWORD_INVALID' ? last.message : errorMessages[code] || errorMessages.COMMON_ERROR;
 };
 
 export const getTotalPages = (total: number, pageSize: number) => {
