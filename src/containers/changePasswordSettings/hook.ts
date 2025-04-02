@@ -1,7 +1,7 @@
 import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types';
-import {getErrorMessage} from '../../utils/common';
+import {PasswordValidator} from '../../utils/validation/passwordValidator';
 import {ResultRender} from '../types';
 import {ChangePasswordSettingsResultData} from './types';
 
@@ -16,10 +16,13 @@ export const useChangePasswordSettingsPage = (
       toast.error(errorMessages.COMMON_ERROR);
       return;
     }
-    if (newPassword !== repeatPassword) {
-      toast.error(errorMessages.PASSWORD_NOT_MATCH);
+
+    const passwordValidationResult = new PasswordValidator(repeatPassword).validate(newPassword);
+    if (!passwordValidationResult.isValid) {
+      toast.error(passwordValidationResult.errors[0]);
       return;
     }
+
     const res = await middleware.onChangePassword({
       newPassword,
       password,
@@ -29,7 +32,7 @@ export const useChangePasswordSettingsPage = (
       toast.success(successMessages.PASSWORD_CHANGED);
       middleware.redirect(routes.settings);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(errorMessages.ERROR_PASSWORD_CHANGE);
     }
   };
 
