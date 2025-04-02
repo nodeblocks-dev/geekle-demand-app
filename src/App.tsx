@@ -3,6 +3,7 @@ import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
 import {AsideBar} from './components/AsideBar';
+import {ClearStateErrors} from './components/ClearStateErrors';
 import {ConfirmEmailModal} from './components/ConfirmEmailModal';
 import {Footer} from './components/Footer';
 import {LoadingScreen} from './components/LoadingScreen';
@@ -206,8 +207,13 @@ function App() {
             }
           : undefined;
 
+        const onClearErrors = () => {
+          updateState('errors', []);
+        };
+
         return (
           <React.Fragment>
+            <ClearStateErrors currentPage={state.currentPage} onClear={onClearErrors} />
             {state.sessionState?.userId && state.loggedInUser && !state.loggedInUser?.emailVerified && (
               <ConfirmEmailModal open={true} email={state.loggedInUser?.email || ''} />
             )}
