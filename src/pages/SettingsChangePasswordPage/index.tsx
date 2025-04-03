@@ -22,9 +22,19 @@ export const SettingsChangePasswordPage = ({onSubmit}: SettingsChangePasswordPag
     repeatPassword: '',
   });
   const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
 
   const handleShowOldPassword = () => {
     setShowPassword(!showPassword);
+  };
+
+  const handleShowNewPassword = () => {
+    setShowNewPassword(!showNewPassword);
+  };
+
+  const handleShowRepeatPassword = () => {
+    setShowRepeatPassword(!showRepeatPassword);
   };
 
   const onChange = (name: string) => (value: string) => {
@@ -55,16 +65,16 @@ export const SettingsChangePasswordPage = ({onSubmit}: SettingsChangePasswordPag
       <InputText
         label="新しいパスワード"
         onChange={onChange('newPassword')}
-        showPassword={showPassword}
-        onShowPasswordClick={handleShowOldPassword}
+        showPassword={showNewPassword}
+        onShowPasswordClick={handleShowNewPassword}
         placeholder="新しいパスワードを入力"
         inputType="password"
       />
       <InputText
         label="新しいパスワードを再入力"
         onChange={onChange('repeatPassword')}
-        showPassword={showPassword}
-        onShowPasswordClick={handleShowOldPassword}
+        showPassword={showRepeatPassword}
+        onShowPasswordClick={handleShowRepeatPassword}
         placeholder="新しいパスワードを再入力"
         inputType="password"
       />

@@ -1,7 +1,7 @@
 import {type api} from '@basaldev/blocks-frontend-sdk';
 
 export type YearsExperienceMap = {
-  [key: string]: string;
+  [key: string]: string | null;
 };
 
 export type UserCustomFields = {

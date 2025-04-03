@@ -1,6 +1,7 @@
 import {errorMessages} from '../../constants';
 import {AppMiddleware, AppState, UpdateState} from '../../types';
 import {getErrorMessage} from '../../utils/common';
+import {PasswordValidator} from '../../utils/validation/passwordValidator';
 import {ResultRender} from '../types';
 import {SignUpResultData} from './types';
 
@@ -26,6 +27,17 @@ export const useSignUpPage = (
           code: 'TERMS_AND_PRIVACY_POLICY_REQUIRED',
           error: new Error(errorMessages.TERMS_AND_PRIVACY_POLICY_REQUIRED),
           message: errorMessages.TERMS_AND_PRIVACY_POLICY_REQUIRED,
+        },
+      ]);
+      return false;
+    }
+    const passwordValidationResult = new PasswordValidator().validate(password);
+    if (!passwordValidationResult.isValid) {
+      updateState('errors', [
+        {
+          code: 'PASSWORD_INVALID',
+          error: new Error(passwordValidationResult.errors[0]),
+          message: passwordValidationResult.errors[0],
         },
       ]);
       return false;

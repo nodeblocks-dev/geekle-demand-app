@@ -22,6 +22,7 @@ export const errorMessages = {
   INVITATION_NOT_FOUND: '招待が見つかりません',
   FAILED_LOGIN: 'ログインに失敗しました',
   ERROR_PASSWORD_CHANGE: 'パスワードの変更に失敗しました',
+  PASSWORD_INVALID: '数字と小文字のアルファベットを1文字以上含めてください',
 };
 
 export const successMessages = {
@@ -37,7 +38,7 @@ export const successMessages = {
 export const validationErrors = {
   PASSWORD_TOO_SHORT: (limit: number) => `パスワードは${limit}文字以上で入力してください`,
   PASSWORD_TOO_LONG: (limit: number) => `パスワードは${limit}文字以下で入力してください`,
-  PASSWORD_INVALID: '数字とアルファベットを1文字以上含めてください',
+  PASSWORD_INVALID: '数字と小文字のアルファベットを1文字以上含めてください',
   STRING_TOO_SHORT: (limit: number) => `文字数は${limit}文字以上で入力してください`,
   STRING_TOO_LONG: (limit: number) => `文字数は${limit}文字以下で入力してください`,
   INVALID_STRING: '文字列を入力してください',

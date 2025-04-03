@@ -6,6 +6,7 @@ import {BasicInformation} from '@nodeblocks/frontend-basic-information-block';
 import React from 'react';
 
 import {ProgressBar} from '../../components/ProgressBar';
+import {prefectures} from '../../constants';
 import {routes, SignUpWizardRoutes} from '../../routes';
 import {UpdateUser, UserCustomFields} from '../../types/user';
 import {ExperienceInformation, SalaryInformation, SkillsInformation} from './blocks';
@@ -21,7 +22,7 @@ export type SignupWizardValues = {
     PhoneInput: string;
   };
   experience: {
-    [key: string]: string;
+    [key: string]: string | null;
   };
   skills: string[];
   salary: {
@@ -144,13 +145,20 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
             onInvalid={() => {}}
             onChange={() => {}}
             onSubmit={onSubmitBasicInfo}
-            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-            // @ts-expect-error
             inputs={{
               FuriganaInput: {
-                label: 'カタカナÍ',
+                label: 'フリガナ',
                 name: 'FuriganaInput',
                 required: true,
+              },
+              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+              // @ts-expect-error
+              PrefectureSelect: {
+                label: '都道府県',
+                name: 'PrefectureSelect',
+                isRequired: true,
+                selectOptionValues: prefectures,
+                placeholder: '都道府県を選択',
               },
             }}
             defaultValues={{
