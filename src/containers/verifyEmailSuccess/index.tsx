@@ -1,4 +1,4 @@
-import {LoadingScreen} from '../../components/LoadingScreen';
+import {VerifyEmailSuccess} from '../../pages/VerifyEmailSuccess';
 import {useVerifyEmailSuccessPage} from './hook';
 
 export const VerifyEmailSuccessPage = (toast: {success: (message: string) => void}) => {
@@ -6,6 +6,5 @@ export const VerifyEmailSuccessPage = (toast: {success: (message: string) => voi
     data: {onSuccess},
   } = useVerifyEmailSuccessPage(toast);
 
-  onSuccess();
-  return <LoadingScreen />;
+  return <VerifyEmailSuccess onSuccess={onSuccess} />;
 };
