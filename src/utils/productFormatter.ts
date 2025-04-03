@@ -27,7 +27,7 @@ export const formatProductsList = (
             product.customFields?.compensation_amount || '',
             product.customFields?.compensation_type || '',
           ),
-          location: product.organization?.addressLine1 || '-',
+          location: product?.addressLine1 || '-',
           skills: Array.isArray(product.attributes[0]?.value)
             ? [
                 ...new Set(
@@ -114,7 +114,7 @@ export const formatProduct = (product: api.ProductResponse<ProductCustomFields>)
         },
         {
           label: '勤務地',
-          value: `${product?.organization?.addressLine1 || ''} ${product?.organization?.addressLine2 || ''}`,
+          value: `${product?.addressLine1 || ''} ${product?.addressLine2 || ''} ${product?.addressLine3 || ''}`,
           className: 'nbb-description-detail-alt',
         },
         {
