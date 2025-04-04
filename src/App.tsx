@@ -246,7 +246,7 @@ function App() {
               onSuccessLogout={middleware.onSuccessLogout}
             />
             <main className={cx('main-container', invertNavBar.includes(state.currentPage) && 'main-container-invert')}>
-              {state.isLoading && <LoadingScreen />}
+              {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}
             </main>
             <Footer isHideLinks={emptyNavigationPaths.includes(state.currentPage)} />
