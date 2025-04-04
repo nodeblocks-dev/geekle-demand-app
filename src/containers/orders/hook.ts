@@ -10,12 +10,16 @@ export const useOrdersPage = (state: AppState, middleware: AppMiddleware): Resul
     await middleware.onGetMoreOrders(state.pagination?.orders?.nextToken, state.pageSize?.ordersList);
   };
 
+  const onFilter = async () => {
+    await middleware.onFilterOrders();
+  };
+
   return {
     type: 'render',
     data: {
       onGetMore,
       orders: state.ordersForUser || [],
-      onFilter: middleware.onFilterOrders,
+      onFilter: onFilter,
       onUpdateFilter: middleware.onChangeSearchFilter,
       searchText: state.searchFilter?.keyword || '',
       onRedirect: middleware.redirect,
