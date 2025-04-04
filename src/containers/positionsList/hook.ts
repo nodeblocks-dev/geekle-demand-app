@@ -10,6 +10,10 @@ export const usePositionsList = (state: AppState, middleware: AppMiddleware): Re
     await middleware.onGetMoreProducts(state.pagination?.products?.nextToken, state.pageSize?.productsList);
   };
 
+  const onFilter = async () => {
+    await middleware.onFilterProducts();
+  };
+
   return {
     type: 'render',
     data: {
@@ -19,7 +23,7 @@ export const usePositionsList = (state: AppState, middleware: AppMiddleware): Re
       searchText: state.searchFilter?.keyword || '',
       totalCount: state.pagination?.products?.total || 0,
       onRedirect: middleware.redirect,
-      onFilter: middleware.onFilterProducts,
+      onFilter: onFilter,
       onUpdateFilter: middleware.onChangeSearchFilter,
       onRemoveFilter: middleware.onRemoveSelectedFilter,
     },
