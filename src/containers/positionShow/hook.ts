@@ -33,6 +33,11 @@ export const usePositionShowPage = (
       toast.error(errorMessages.COMMON_ERROR);
       return;
     }
+    const yearsExperience = state.loggedInUser.customFields?.years_experience
+      ? Object.fromEntries(
+          Object.entries(state.loggedInUser.customFields.years_experience).filter(([, value]) => value !== null),
+        )
+      : {};
     await middleware.onCreateOrder(product.organizationId, {
       customer: {
         addressLine1: state.loggedInUser.addressLine1 || '-',
@@ -47,7 +52,7 @@ export const usePositionShowPage = (
         demand_user_info: {
           profession_category_names: state.loggedInUser.customFields?.profession_category_names || [],
           skills: state.loggedInUser.customFields?.skills || [],
-          years_experience: state.loggedInUser.customFields?.years_experience || {},
+          years_experience: yearsExperience,
           compensation_type: state.loggedInUser.customFields?.compensation_type || '',
           compensation_amount: state.loggedInUser.customFields?.compensation_amount || '',
         },
