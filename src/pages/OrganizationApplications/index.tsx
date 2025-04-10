@@ -5,13 +5,15 @@ import {type api} from '@basaldev/blocks-frontend-sdk';
 import * as ListProductsBlock from '@nodeblocks/frontend-list-products-block';
 
 import {OrganizationTabs} from '../../components/OrganizationTabs';
+import {fallbackImage} from '../../constants';
 import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
+import {CustomOrganization} from '../../types/organization';
 import {ProductCustomFields} from '../../types/product';
 import {formatProductsList} from '../../utils/productFormatter';
-
 export type OrganizationApplicationsProps = {
   organizationProductsCount: number;
+  organization: CustomOrganization;
   products: api.ProductResponse<ProductCustomFields>[];
   onRedirect: (url: string) => void;
   onGetMore: () => Promise<void>;
@@ -19,12 +21,12 @@ export type OrganizationApplicationsProps = {
 
 export const OrganiztionApplications = ({
   organizationProductsCount,
+  organization,
   products,
   onRedirect,
   onGetMore,
 }: OrganizationApplicationsProps) => {
   const {loadMoreRef} = useLoadMore({onGetMore});
-  const organization = products?.[0]?.organization;
   const data = formatProductsList(products, onRedirect);
 
   const handleRedirect = () => {
@@ -36,7 +38,7 @@ export const OrganiztionApplications = ({
     <div className="organization-applications-container">
       <OrganizationTabs activeTab="list" productsCount={organizationProductsCount} onRedirect={handleRedirect} />
       <div className="organization-applications-logo">
-        {organization?.logoImageUri && <img src={organization?.logoImageUri} alt={organization?.name} />}
+        <img src={organization?.logoImageUri || fallbackImage} alt={organization?.name} />
       </div>
       <div className="organization-applications-title">
         <Typography size="L" weight="bold">

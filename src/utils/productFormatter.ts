@@ -2,7 +2,7 @@ import {ProductCardProps} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {type ViewProductSections} from '@nodeblocks/frontend-view-product-block';
 
-import {fallbackImage} from '../constants';
+import {fallbackIcon, fallbackImage} from '../constants';
 import {routes} from '../routes';
 import {translations} from '../translations';
 import {ProductCustomFields} from '../types/product';
@@ -39,7 +39,7 @@ export const formatProductsList = (
             : [],
         },
       },
-      subtitleImageUrl: product.organization?.logoImageUri || '',
+      subtitleImageUrl: product.organization?.iconImageUri || fallbackIcon,
       href: routes.positionId(product.id),
       imageUrl: product?.images?.[0]?.url || fallbackImage,
       onNavigate: () => onRedirect(routes.positionId(product.id)),
@@ -54,7 +54,7 @@ export const formatProduct = (product: api.ProductResponse<ProductCustomFields>)
   return {
     organization: {
       organizationName: product?.organization?.name,
-      organizationLogoUrl: product?.organization?.pictureUrl,
+      organizationLogoUrl: product?.organization?.logoImageUri || fallbackImage,
       organizationBannerLink: routes.organizationById(product?.organizationId),
     },
     image: {

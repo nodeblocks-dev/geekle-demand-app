@@ -1,6 +1,10 @@
+import NoIcon from '../assets/no_icon.png';
 import NoImage from '../assets/no_image.png';
 import {AuditStatus} from '../types/organization';
+
 export const skills_name = 'skills';
+export const fallbackImage = NoImage;
+export const fallbackIcon = NoIcon;
 
 export const statuses: Record<AuditStatus, string> = {
   [AuditStatus.WAITING_FOR_REVIEW]: '審査中',
@@ -147,5 +151,3 @@ export const prefectures = [
   {label: '鹿児島県', value: '鹿児島県'}, // Kagoshima
   {label: '沖縄県', value: '沖縄県'}, // Okinawa
 ];
-
-export const fallbackImage = NoImage;

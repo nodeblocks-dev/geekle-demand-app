@@ -72,10 +72,6 @@ export const NavBar = ({
                 <span className="material-symbols-outlined">front_hand</span>
                 <Typography weight="bold">応募</Typography>
               </button>
-              {/* <button onClick={handleRedirect(routes.chat)} className="nav-right-item">
-                <span className="material-symbols-outlined">chat_bubble_outline</span>
-                <Typography weight="bold">メッセージ</Typography>
-              </button> */}
               <NavMenu
                 onToggleMenu={onToggleMenu}
                 isMenuOpen={isMenuOpen}

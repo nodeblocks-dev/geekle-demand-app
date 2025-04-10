@@ -26,7 +26,11 @@
         img {
             height: 100%;
             width: 100%;
-            object-fit: contain;
+            object-fit: cover;
+
+            @media screen and (min-width: 1280px) {
+                width: var(--page-width);
+            }
         }
 
         border-bottom: 1px solid var(--color-border-mid-emphasis);
@@ -41,7 +45,7 @@
             span {
                 display: block;
                 margin: 0 auto;
-                width: 920px;
+                width: var(--page-width);
             }
         }
     }
@@ -57,7 +61,7 @@
 
         @media screen and (min-width: 1280px) {
             margin: 0 auto;
-            width: 920px;
+            width: var(--page-width);
             padding-left: 0;
             padding-right: 0;
         }

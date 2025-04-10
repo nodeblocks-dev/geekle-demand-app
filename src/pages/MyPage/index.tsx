@@ -32,7 +32,7 @@ export const MyPage = ({products, onRedirect}: MyPageProps) => {
       </div>
       <div className="my-page-title">
         <Typography size="2XL" weight="bold">
-          新着求人1
+          新着求人
         </Typography>
       </div>
       <ListProductsBlock.Root>

@@ -22,6 +22,7 @@ export const useOrganizationProductsListPage = (
     data: {
       onGetMore,
       organizationProductsCount: state.organizationProductsCount,
+      organization: state.organization,
       products: state.organizationProducts || [],
       onRedirect: middleware.redirect,
     },

@@ -90,3 +90,7 @@ button {
     background-color: var(--color-surface-primary);
     z-index: 1000;
 }
+
+.nbb-order-card-logo {
+    margin-bottom: 0px !important;
+}

@@ -3,17 +3,15 @@ import './styles.css';
 import {Typography} from '@basaldev/blocks-frontend-framework';
 import {FilterSearchPanel} from '@nodeblocks/frontend-filter-search-panel-block';
 import {ListOrder} from '@nodeblocks/frontend-list-order-block';
-import {type CatalogFilter, type Order} from '@nodeblocks/matching-app-domain/dist/types';
+import {type CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
 
 import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
-import {OrganizationCustomFields} from '../../types/organization';
-import {ProductCustomFields} from '../../types/product';
-import {UserCustomFields} from '../../types/user';
-import {formatDateWithKangi} from '../../utils/dateFormatter';
+import {CustomOrder} from '../../types/order';
+import {formatOrders} from '../../utils/orderFormatter';
 
 export type AppliedPageProps = {
-  orders: Order<unknown, OrganizationCustomFields, UserCustomFields, ProductCustomFields>[];
+  orders: CustomOrder[];
   searchText: string;
   onFilter: () => Promise<void>;
   onUpdateFilter: (filter: CatalogFilter) => void;
@@ -31,17 +29,7 @@ export const AppliedPage = ({
 }: AppliedPageProps) => {
   const {loadMoreRef} = useLoadMore({onGetMore});
 
-  const data = orders?.map(order => ({
-    id:
-      typeof order?.lineItems?.[0]?.product === 'string'
-        ? order?.lineItems?.[0]?.product
-        : order?.lineItems?.[0]?.product?.id,
-    logoUrl: order.organization?.iconImageUri || '-',
-    title: order?.lineItems?.[0]?.productName || '-',
-    subtitle: order.organization?.name || '-',
-    date: formatDateWithKangi(order.createdAt),
-    status: order.status,
-  }));
+  const data = formatOrders(orders);
 
   const onSearchChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     onUpdateFilter({

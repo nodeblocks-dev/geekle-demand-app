@@ -1,11 +1,12 @@
 import {type api} from '@basaldev/blocks-frontend-sdk';
 
+import {fallbackImage} from '../constants';
 import {OrganizationCustomFields} from '../types/organization';
 
 export const formatOrganization = (organization: api.OrganizationResponse<OrganizationCustomFields>) => {
   return {
     companyName: organization?.name,
-    companyLogoUrl: organization?.logoImageUri,
+    companyLogoUrl: organization?.logoImageUri || fallbackImage,
 
     companyTags: [
       {key: 'industry', value: organization?.customFields?.industry || '-'},
