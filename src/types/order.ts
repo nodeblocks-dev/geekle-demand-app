@@ -4,4 +4,11 @@ import {OrganizationCustomFields} from './organization';
 import {ProductCustomFields} from './product';
 import {UserCustomFields} from './user';
 
-export type CustomOrder = Order<unknown, OrganizationCustomFields, UserCustomFields, ProductCustomFields>;
+export type CustomOrder = Order<
+  {
+    demand_user_info: object;
+  },
+  OrganizationCustomFields,
+  UserCustomFields,
+  ProductCustomFields
+>;

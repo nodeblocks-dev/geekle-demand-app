@@ -37,10 +37,20 @@ export const usePositionShowPage = (
       customer: {
         addressLine1: state.loggedInUser.addressLine1 || '-',
         addressLine2: state.loggedInUser.addressLine2 || '-',
+        addressLine3: state.loggedInUser.addressLine3 || '-',
         email: state.loggedInUser.email,
         name: state.loggedInUser.name || '-',
         nameKana: state.loggedInUser.customFields?.katakana_name || '-',
         phone: state.loggedInUser.phoneNumber || '-',
+      },
+      customFields: {
+        demand_user_info: {
+          profession_category_names: state.loggedInUser.customFields?.profession_category_names || [],
+          skills: state.loggedInUser.customFields?.skills || [],
+          years_experience: state.loggedInUser.customFields?.years_experience || {},
+          compensation_type: state.loggedInUser.customFields?.compensation_type || '',
+          compensation_amount: state.loggedInUser.customFields?.compensation_amount || '',
+        },
       },
       items: [
         {
