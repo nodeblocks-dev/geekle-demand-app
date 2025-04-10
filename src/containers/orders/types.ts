@@ -1,12 +1,9 @@
 import {CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
-import {Order} from '@nodeblocks/matching-app-domain/dist/types';
 
-import {OrganizationCustomFields} from '../../types/organization';
-import {ProductCustomFields} from '../../types/product';
-import {UserCustomFields} from '../../types/user';
+import {CustomOrder} from '../../types/order';
 
 export type OrdersResultData = {
-  orders: Order<unknown, OrganizationCustomFields, UserCustomFields, ProductCustomFields>[];
+  orders: CustomOrder[];
   onFilter: () => Promise<void>;
   onUpdateFilter: (filter: CatalogFilter) => void;
   searchText: string;

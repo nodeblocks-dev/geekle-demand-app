@@ -36,6 +36,7 @@ import {
   VerifyEmailSuccessPage,
 } from './containers';
 import {routes, SignUpWizardRoutes} from './routes';
+import {OrderCustomFields} from './types/order';
 import {OrganizationCustomFields} from './types/organization';
 import {ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
@@ -82,7 +83,7 @@ const emptyNavigationPaths = ['login', 'sign_up', 'sign_up_wizard'];
 
 function App() {
   return (
-    <MatchingAppDomain<unknown, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
+    <MatchingAppDomain<OrderCustomFields, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
       applicationType={['demand']}
       serviceEndpoints={serviceEndpoints}
       sessionType="local_storage"
