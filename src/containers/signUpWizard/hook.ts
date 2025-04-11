@@ -52,7 +52,7 @@ export const useSignUpWizardPage = (
       onRedirect: middleware.redirect,
       categories: state.categories || [],
       attributes: state.attributes || [],
-      user: state.loggedInUser,
+      user: state.loggedInUser || undefined,
     },
   };
 };
