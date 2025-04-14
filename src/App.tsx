@@ -235,7 +235,12 @@ function App() {
               limit={3}
               toastClassName="toast-container"
             />
-            <AsideBar isMenuOpen={state.isMenuOpen} setIsMenuOpen={onToggleMenu} isLoggedIn={isLoggedIn} />
+            <AsideBar
+              isMenuOpen={state.isMenuOpen}
+              setIsMenuOpen={onToggleMenu}
+              isLoggedIn={isLoggedIn}
+              userName={state.loggedInUser?.name || ''}
+            />
             <NavBar
               onToggleMenu={onToggleMenu}
               backButton={backButton}
