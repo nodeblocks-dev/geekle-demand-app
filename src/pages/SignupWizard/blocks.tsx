@@ -139,13 +139,14 @@ export const SkillsInformation = ({
   const [step, setStep] = useState(experienceKeys[0]);
   const [selectedSkills, setSelectedSkills] = useState<string[]>(skills);
 
-  const group = attributes
+  const groupKeys = attributes
     ?.find(attr => attr.name === skills_name)
-    ?.itemGroups?.find(group => group.categoryIds?.find(id => id === step));
+    ?.itemGroups?.filter(group => group.categoryIds?.find(id => id === step))
+    .map(group => group.key);
 
   const items = attributes
     ?.find(attr => attr.name === skills_name)
-    ?.items?.filter(item => item?.groupName === group?.key);
+    ?.items?.filter(item => groupKeys?.includes(item.groupName || ''));
 
   const onNext = () => {
     if (experienceKeys.indexOf(step) === experienceKeys.length - 1) {

@@ -5,6 +5,7 @@ import {toast, ToastContainer} from 'react-toastify';
 import {AsideBar} from './components/AsideBar';
 import {ClearStateErrors} from './components/ClearStateErrors';
 import {ConfirmEmailModal} from './components/ConfirmEmailModal';
+import {Effects} from './components/Effects';
 import {Footer} from './components/Footer';
 import {LoadingScreen} from './components/LoadingScreen';
 import {NavBar} from './components/NavBar';
@@ -214,6 +215,7 @@ function App() {
 
         return (
           <React.Fragment>
+            {window && <Effects toast={toast} />}
             <ClearStateErrors currentPage={state.currentPage} onClear={onClearErrors} />
             {state.sessionState?.userId && state.loggedInUser && !state.loggedInUser?.emailVerified && (
               <ConfirmEmailModal open={true} email={state.loggedInUser?.email || ''} />
@@ -233,7 +235,12 @@ function App() {
               limit={3}
               toastClassName="toast-container"
             />
-            <AsideBar isMenuOpen={state.isMenuOpen} setIsMenuOpen={onToggleMenu} isLoggedIn={isLoggedIn} />
+            <AsideBar
+              isMenuOpen={state.isMenuOpen}
+              setIsMenuOpen={onToggleMenu}
+              isLoggedIn={isLoggedIn}
+              userName={state.loggedInUser?.name || ''}
+            />
             <NavBar
               onToggleMenu={onToggleMenu}
               backButton={backButton}

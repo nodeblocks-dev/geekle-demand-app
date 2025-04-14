@@ -19,3 +19,8 @@ export type Pagination = {
 export type Category = api.CategoryResponse;
 export type Attribute = api.AttributeResponse;
 export type Topic = api.TopicResponse;
+
+export type Toast = {
+  success: (message: string) => void;
+  error: (message: string) => void;
+};
