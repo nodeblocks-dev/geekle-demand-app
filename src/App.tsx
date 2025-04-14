@@ -215,7 +215,7 @@ function App() {
 
         return (
           <React.Fragment>
-            {window && <Effects />}
+            {window && <Effects toast={toast} />}
             <ClearStateErrors currentPage={state.currentPage} onClear={onClearErrors} />
             {state.sessionState?.userId && state.loggedInUser && !state.loggedInUser?.emailVerified && (
               <ConfirmEmailModal open={true} email={state.loggedInUser?.email || ''} />

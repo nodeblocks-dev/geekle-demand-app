@@ -1,14 +1,20 @@
 import {useEffect} from 'react';
-import {toast} from 'react-toastify';
 
 import {successMessages} from '../../constants';
+import {Toast} from '../../types/common';
 
-export function Effects() {
+type EffectsProps = {
+  toast: Toast;
+};
+export function Effects({toast}: EffectsProps) {
+  const path = window?.location?.pathname || '';
+  const success = toast.success;
+
   useEffect(() => {
-    if (window && window.location.pathname.includes('settings/verify-change-email-success')) {
-      toast.success(successMessages.VERIFY_EMAIL_SUCCESS);
+    if (path.includes('settings/verify-change-email-success')) {
+      success(successMessages.VERIFY_EMAIL_SUCCESS);
     }
-  }, []);
+  }, [success, path]);
 
   return <></>;
 }
