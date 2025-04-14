@@ -28,7 +28,7 @@ export const useChangePasswordSettingsPage = (
       password,
       id: state.loggedInUser?.id,
     });
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.PASSWORD_CHANGED);
       middleware.redirect(routes.settings);
     } else {
