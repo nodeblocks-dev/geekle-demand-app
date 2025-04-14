@@ -10,7 +10,7 @@ export const useOrganizationProductsListPage = (
     if (!state.pagination?.organizationProducts?.nextToken || !state.pageSize?.organizationApplicationList) {
       return;
     }
-    
+
     await middleware.onGetMoreProducts(
       state.pagination?.organizationProducts?.nextToken,
       state.pageSize?.organizationApplicationList,
