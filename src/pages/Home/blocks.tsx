@@ -20,7 +20,7 @@ import MeritThird from '../../assets/merit_third.png';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
 import {ProductCustomFields} from '../../types/product';
-import {formatProductsList} from '../../utils/productFormatter';
+import {formatProductListForHomePage} from '../../utils/productFormatter';
 
 export type MeritsProps = {
   onRedirect: (path: string) => void;
@@ -112,7 +112,7 @@ export type ProductsProps = {
 };
 
 export const Products = ({data, onRedirect}: ProductsProps) => {
-  const products: ProductCardProps[] = formatProductsList(data, onRedirect);
+  const products: ProductCardProps[] = formatProductListForHomePage(data, onRedirect);
 
   return (
     <ProductListBlock.Root>

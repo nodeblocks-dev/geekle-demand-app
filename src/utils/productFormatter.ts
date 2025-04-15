@@ -50,6 +50,14 @@ export const formatProductsList = (
   });
 };
 
+export const formatProductListForHomePage = (
+  products: api.ProductResponse<ProductCustomFields>[],
+  onRedirect: (url: string) => void,
+): ProductCardProps[] => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  return formatProductsList(products, onRedirect).map(({summary: _, ...rest}) => rest);
+};
+
 export const formatProduct = (product: api.ProductResponse<ProductCustomFields>): ViewProductSections => {
   return {
     organization: {
