@@ -96,7 +96,7 @@ export const NavBar = ({
                 </a>
                 <a className="link" key="profile" href={'https://example-private-company.com'}>
                   <span className="material-symbols-outlined">privacy_tip</span>
-                  <span>プロフィール</span>
+                  <span>プライバシーポリシー</span>
                 </a>
               </div>
               <Button size="XS" onClick={handleRedirect(routes.login)}>
