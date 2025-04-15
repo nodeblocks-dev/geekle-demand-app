@@ -70,7 +70,7 @@ export function SigninPage({onLogin, isLoading, error, onRedirect}: LoginPagePro
               return (
                 <div>
                   <defaultBlocks.PasswordField label="パスワード" placeholder="パスワードを入力" />
-                  <div onClick={resetPasswordRedirect}>
+                  <div onClick={resetPasswordRedirect} className="cursor-pointer">
                     <Typography type="paragraph" color="link" size="S">
                       パスワードを忘れた方
                     </Typography>

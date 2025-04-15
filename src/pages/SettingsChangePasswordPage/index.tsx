@@ -57,7 +57,7 @@ export const SettingsChangePasswordPage = ({onSubmit}: SettingsChangePasswordPag
           placeholder="現在のパスワードを入力"
           inputType="password"
         />
-        <a href={routes.resetPasswordRequest}>
+        <a href={routes.resetPasswordRequest} className="cursor-pointer">
           <Typography color="link">パスワードを忘れた方</Typography>
         </a>
       </div>

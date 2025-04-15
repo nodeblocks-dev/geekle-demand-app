@@ -94,3 +94,7 @@ button {
 .nbb-order-card-logo {
     margin-bottom: 0px !important;
 }
+
+.cursor-pointer {
+  cursor: pointer;
+}
