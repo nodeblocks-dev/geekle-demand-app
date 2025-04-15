@@ -61,7 +61,7 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
             ),
           },
           RegisterButton: {
-            children: '送信',
+            children: '登録',
           },
           GotoSignIn: {
             content: (
