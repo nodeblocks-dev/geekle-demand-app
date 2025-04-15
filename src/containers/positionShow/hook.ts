@@ -20,6 +20,7 @@ export const usePositionShowPage = (
         isLoggedIn: false,
         onApply: async () => {},
         onRedirect: () => {},
+        productsCount: 0,
       },
     };
   }
@@ -74,6 +75,7 @@ export const usePositionShowPage = (
       onApply,
       isLoggedIn: middleware.isLoggedIn(),
       onRedirect: middleware.redirect,
+      productsCount: state.organizationProductsCount,
     },
   };
 };
