@@ -150,6 +150,7 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
                 label: 'フリガナ',
                 name: 'FuriganaInput',
                 required: true,
+                placeholder: 'フリガナを入力',
               },
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error
@@ -162,7 +163,7 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
               },
             }}
             defaultValues={{
-              NameInput: user?.name ?? '',
+              NameInput: '',
               FuriganaInput: user?.customFields?.katakana_name ?? '',
               PostalCodeInput: user?.postalCode ?? '',
               PrefectureSelect: user?.addressLine1 ?? '',
