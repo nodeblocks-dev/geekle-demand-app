@@ -1,5 +1,5 @@
 import {AppliedPage} from '../../pages/AppliedPage';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useOrdersPage} from './hook';
 
 export const OrdersPage = (state: AppState, middleware: AppMiddleware) => {

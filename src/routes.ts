@@ -22,7 +22,8 @@ export const routes = {
     `/sign-up-wizard/${page}` + (!update ? '' : '?update=true'),
   organizationById: (id: string) => `/organization/${id}`,
   organizationPositionsList: (id: string) => `/organization/${id}/positions`,
-
+  topicMessagesMobile: (topicId: string) => `/messages/topics/${topicId}`,
+  topicMessagesDesktop: (topicId: string) => `/messages/topics?topicId=${topicId}`,
   settingsChangeEmail: '/settings/change-email',
   settingsChangePassword: '/settings/change-password',
   settingsDeactivateAccount: '/settings/deactivate-account',

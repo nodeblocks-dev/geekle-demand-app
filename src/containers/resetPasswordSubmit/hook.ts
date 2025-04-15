@@ -1,6 +1,6 @@
 import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {PasswordValidator} from '../../utils/validation/passwordValidator';
 import {ResultRender} from '../types';

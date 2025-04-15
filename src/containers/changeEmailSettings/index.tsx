@@ -1,5 +1,5 @@
 import {SettingsChangeEmailPage} from '../../pages/SettingsChangeEmailPage';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useChangeEmailSettingsPage} from './hook';
 
 export const ChangeEmailSettingsPage = (

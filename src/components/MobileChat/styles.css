@@ -1,0 +1,13 @@
+.chat-view-block-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    .nbb-chat {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+    }
+}

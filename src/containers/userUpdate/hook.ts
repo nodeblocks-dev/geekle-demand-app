@@ -1,4 +1,4 @@
-import {AppMiddleware} from '../../types';
+import {AppMiddleware} from '../../types/common';
 import {ResultRender} from '../types';
 import {UserUpdateResultData} from './types';
 

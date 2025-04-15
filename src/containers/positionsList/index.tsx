@@ -1,5 +1,5 @@
 import ApplicationList from '../../pages/ApplicationList';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {usePositionsList} from './hook';
 
 export const PositionsListPage = (state: AppState, middleware: AppMiddleware) => {

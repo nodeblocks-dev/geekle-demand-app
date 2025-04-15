@@ -1,5 +1,5 @@
 import {SettingsChangePasswordPage} from '../../pages/SettingsChangePasswordPage';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useChangePasswordSettingsPage} from './hook';
 
 export const ChangePasswordSettingsPage = (

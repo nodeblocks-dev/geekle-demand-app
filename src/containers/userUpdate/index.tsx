@@ -1,5 +1,5 @@
 import {UserUpdatePage as UserUpdateBasePage} from '../../pages/UserUpdatePage';
-import {AppMiddleware} from '../../types';
+import {AppMiddleware} from '../../types/common';
 import {useUserUpdatePage} from './hook';
 
 export const UserUpdatePage = (middleware: AppMiddleware) => {

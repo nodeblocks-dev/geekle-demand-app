@@ -4,6 +4,20 @@
     .left-element {
         cursor: pointer;
     }
+
+    .center-element {
+        h6 {
+            text-align: center;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 400px;
+
+            @media screen and (min-width: 1280px) {
+                width: 1200px;
+            }
+        }
+    }
     
     .nav-menu-button-mobile {
         @media screen and (min-width: 1280px) {
@@ -46,7 +60,7 @@
             align-items: center;
             gap: 16px;
             @media screen and (max-width: 1280px) {
-                :nth-child(2) {
+                > :nth-child(2) {
                     display: none;
                 }
             }

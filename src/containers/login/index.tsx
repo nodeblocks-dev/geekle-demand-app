@@ -1,5 +1,5 @@
 import {SigninPage} from '../../pages/Signin';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useLoginPage} from './hook';
 
 export const LoginPage = (state: AppState, middleware: AppMiddleware) => {

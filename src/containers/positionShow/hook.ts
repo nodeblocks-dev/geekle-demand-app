@@ -2,7 +2,7 @@ import {toast} from 'react-toastify';
 
 import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {CustomProduct} from '../../types/product';
 import {ResultRender} from '../types';
 import {PositionShowResultData} from './types';

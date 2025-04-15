@@ -1,5 +1,5 @@
 import {SettingsDeactivateSuccessPage} from '../../pages/SettingsDeactivateSuccess';
-import {AppMiddleware} from '../../types';
+import {AppMiddleware} from '../../types/common';
 import {useDeactivateAccountSuccessPage} from './hook';
 
 export const DeactivateAccountSuccessPage = (middleware: AppMiddleware) => {

@@ -1,5 +1,5 @@
 import {SettingsDeactivatePage} from '../../pages/SettingsDeactivatePage';
-import {AppMiddleware} from '../../types';
+import {AppMiddleware} from '../../types/common';
 import {useDeactivateAccountPage} from './hook';
 
 export const DeactivateAccountPage = (middleware: AppMiddleware) => {

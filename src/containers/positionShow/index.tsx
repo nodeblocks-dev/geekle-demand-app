@@ -1,6 +1,6 @@
 import {LoadingScreen} from '../../components/LoadingScreen';
 import {ApplicationPage} from '../../pages/ApplicationPage';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {usePositionShowPage} from './hook';
 
 export const PositionShowPage = (state: AppState, middleware: AppMiddleware) => {

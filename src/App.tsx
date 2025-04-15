@@ -18,6 +18,7 @@ import {
   ErrorPage,
   HomePage,
   LoginPage,
+  MessagesPageContainer,
   MyPage,
   OrdersPage,
   OrganizationProductsListPage,
@@ -30,12 +31,13 @@ import {
   ResetPasswordSuccessPage,
   SignUpPage,
   SignUpWizardPage,
-  TopicsListPage,
+  TopicsPageContainer,
   UserSettingsPage,
   UserUpdatePage,
   VerifyEmailSuccessPage,
 } from './containers';
 import {routes, SignUpWizardRoutes} from './routes';
+import {AppState, TopicCustomFields} from './types/common';
 import {OrderCustomFields} from './types/order';
 import {OrganizationCustomFields} from './types/organization';
 import {ProductCustomFields} from './types/product';
@@ -48,10 +50,12 @@ const invertNavBar = [
   'reset_password_request',
   'deactivate_account',
   'deactivate_account_success',
+  'messages_list',
 ];
 
 const invertBackButtonData = (
   onRedirect: (path: string) => void,
+  state: AppState,
 ): Record<string, {title: string; onClick: () => void}> => ({
   change_email_settings: {
     title: 'メールアドレスを変更',
@@ -77,13 +81,25 @@ const invertBackButtonData = (
       onRedirect(routes.settings);
     },
   },
+  messages_list: {
+    title: state.topics.find(topic => topic.id === state.topicId)?.name || '-',
+    onClick: () => {
+      onRedirect(routes.chat);
+    },
+  },
 });
 
 const emptyNavigationPaths = ['login', 'sign_up', 'sign_up_wizard'];
 
 function App() {
   return (
-    <MatchingAppDomain<OrderCustomFields, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
+    <MatchingAppDomain<
+      OrderCustomFields,
+      OrganizationCustomFields,
+      ProductCustomFields,
+      TopicCustomFields,
+      UserCustomFields
+    >
       applicationType={['demand']}
       serviceEndpoints={serviceEndpoints}
       sessionType="local_storage"
@@ -113,7 +129,11 @@ function App() {
             break;
           }
           case 'topics_list': {
-            Page = TopicsListPage(state);
+            Page = <TopicsPageContainer state={state} middleware={middleware} updateState={updateState} />;
+            break;
+          }
+          case 'messages_list': {
+            Page = <MessagesPageContainer state={state} middleware={middleware} updateState={updateState} />;
             break;
           }
           case 'positions_list': {
@@ -192,6 +212,7 @@ function App() {
             Page = DeactivateAccountSuccessPage(middleware);
             break;
           }
+
           default: {
             Page = ErrorPage();
             break;
@@ -204,7 +225,9 @@ function App() {
 
         const backButton = invertNavBar.includes(state.currentPage)
           ? {
-              ...invertBackButtonData(middleware.redirect)[state.currentPage as keyof typeof invertBackButtonData],
+              ...invertBackButtonData(middleware.redirect, state)[
+                state.currentPage as keyof typeof invertBackButtonData
+              ],
             }
           : undefined;
 

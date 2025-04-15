@@ -1,5 +1,5 @@
 import {SignupWizard} from '../../pages/SignupWizard';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useSignUpWizardPage} from './hook';
 
 export const SignUpWizardPage = (

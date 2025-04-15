@@ -1,5 +1,5 @@
 import {ApplicationListFilter} from '../../pages/ApplicationListFilter';
-import {AppMiddleware, AppState, UpdateState} from '../../types';
+import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {usePositionsFilterPage} from './hook';
 
 export const PositionsFilterPage = (state: AppState, middleware: AppMiddleware, updateState: UpdateState) => {

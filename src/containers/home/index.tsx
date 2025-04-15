@@ -1,5 +1,5 @@
 import {HomePage as HomeBasePage} from '../../pages/Home';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useHomePage} from './hook';
 
 export const HomePage = (state: AppState, middleware: AppMiddleware) => {

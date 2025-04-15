@@ -1,6 +1,6 @@
 import {LoadingScreen} from '../../components/LoadingScreen';
 import {OrganiztionApplications} from '../../pages/OrganizationApplications';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useOrganizationProductsListPage} from './hook';
 
 export const OrganizationProductsListPage = (state: AppState, middleware: AppMiddleware) => {

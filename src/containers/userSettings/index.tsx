@@ -1,5 +1,5 @@
 import {SettingsPage} from '../../pages/SettingsPage';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useUserSettingsPage} from './hook';
 
 export const UserSettingsPage = (state: AppState, middleware: AppMiddleware) => {

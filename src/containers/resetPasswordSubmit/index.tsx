@@ -1,5 +1,5 @@
 import {ResetPasswordSubmitPage as ResetPasswordSubmitBasePage} from '../../pages/ResetPasswordSubmit';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useResetPasswordSubmitPage} from './hook';
 
 export const ResetPasswordSubmitPage = (
