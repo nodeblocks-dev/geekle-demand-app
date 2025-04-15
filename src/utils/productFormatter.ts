@@ -133,7 +133,7 @@ export const formatProduct = (product: api.ProductResponse<ProductCustomFields>)
         {
           label: '待遇・福利厚生',
           value: product?.customFields?.work_compensation,
-          className: 'nbb-description-detail-ghost',
+          className: 'nbb-description-detail-alt',
         },
       ],
     },
