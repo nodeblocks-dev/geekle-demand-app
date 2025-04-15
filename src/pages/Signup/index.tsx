@@ -6,6 +6,7 @@ import {CheckPrivacyAgreementProps} from '@nodeblocks/frontend-signup-block/dist
 import {CheckUserAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
 import {useState} from 'react';
 
+import {ConfirmEmailModal} from '../../components/ConfirmEmailModal';
 import {routes} from '../../routes';
 import {CheckPrivacyAgreement, CheckUserAgreement} from './blocks';
 
@@ -18,7 +19,12 @@ export type SignUpFormData = {
 
 export type SignUpPageProps = {
   onRedirect: (path: string) => void;
-  onSignUp: (email: string, password: string, privacyPolicy: boolean, termsOfUse: boolean) => Promise<boolean>;
+  onSignUp: (
+    email: string,
+    password: string,
+    privacyPolicy: boolean,
+    termsOfUse: boolean,
+  ) => Promise<{displayModal: boolean; email: string}>;
   error?: string;
 };
 
@@ -30,6 +36,13 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
     privacyPolicy: false,
     termsOfUse: false,
   });
+  const [modal, setModal] = useState<{
+    open: boolean;
+    email: string;
+  }>({
+    open: false,
+    email: '',
+  });
 
   const handleRedirect = (path: string) => () => {
     onRedirect(path);
@@ -37,7 +50,8 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
 
   const handleSignUp = async (data: SignUpFormData) => {
     const {email, password, agreesPrivacyPolicy, agreesUserAgreement} = data;
-    await onSignUp(email, password, agreesUserAgreement, agreesPrivacyPolicy);
+    const result = await onSignUp(email, password, agreesUserAgreement, agreesPrivacyPolicy);
+    setModal({open: result.displayModal, email: result.email});
   };
 
   const onUserAgreementChange = (checked: boolean) => {
@@ -50,6 +64,7 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
 
   return (
     <div className="nbb-signup-container">
+      <ConfirmEmailModal open={modal.open} email={modal.email} />
       <SignUpBlock<SignUpFormData>
         onSignUp={handleSignUp}
         fieldOrder={['EmailField', 'PasswordField', 'CheckUserAgreement', 'CheckPrivacyAgreement']}
