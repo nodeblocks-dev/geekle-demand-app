@@ -179,7 +179,7 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
               },
             }}
             defaultValues={{
-              NameInput: user?.name === 'サインアップ中のユーザー' ? '' : (user?.name ?? ''),
+              NameInput: user?.name === 'サインアップ中ユーザ' ? '' : (user?.name ?? ''),
               FuriganaInput: user?.customFields?.katakana_name ?? '',
               PostalCodeInput: user?.postalCode ?? '',
               PrefectureSelect: user?.addressLine1 ?? '',
