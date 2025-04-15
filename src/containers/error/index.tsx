@@ -1,9 +1,10 @@
 import {ErrorPage as ErrorBasePage} from '../../pages/Error';
+import {AppState} from '../../types';
 import {useErrorPage} from './hook';
 
-export const ErrorPage = () => {
+export const ErrorPage = (state: AppState) => {
   const {
-    data: {isBlocked},
-  } = useErrorPage();
-  return <ErrorBasePage isBlocked={isBlocked} />;
+    data: {isBlocked, redirectUrl},
+  } = useErrorPage(state);
+  return <ErrorBasePage isBlocked={isBlocked} redirectUrl={redirectUrl} />;
 };
