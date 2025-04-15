@@ -163,6 +163,17 @@ export const SearchByChips = ({attributes}: SearchByChipsProps) => {
   );
 };
 
+export const HowToUseBottomLink: React.FC<{href: string; children: React.ReactNode}> = ({href, children}) => {
+  return (
+    <div className="nbb-sign-up">
+      <span className="primary">１分で登録完了!</span>
+      <a href={href} className="nbb-sign-up-button" rel="noopener noreferrer">
+        {children}
+      </a>
+    </div>
+  );
+};
+
 export const HowToUse = () => {
   return (
     <HowToUseBlock
@@ -193,6 +204,7 @@ export const HowToUse = () => {
         return {
           blocks: {
             ...defaultBlocks,
+            HowToUseBottomLink,
           },
           settings: {
             showArrows: true,
