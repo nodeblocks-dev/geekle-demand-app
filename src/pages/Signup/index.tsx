@@ -2,8 +2,12 @@ import './styles.css';
 
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import SignUpBlock from '@nodeblocks/frontend-signup-block';
+import {CheckPrivacyAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
+import {CheckUserAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
+import {useState} from 'react';
 
 import {routes} from '../../routes';
+import {CheckPrivacyAgreement, CheckUserAgreement} from './blocks';
 
 export type SignUpFormData = {
   email: string;
@@ -19,6 +23,14 @@ export type SignUpPageProps = {
 };
 
 export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
+  const [agreement, setAgreement] = useState<{
+    privacyPolicy: boolean;
+    termsOfUse: boolean;
+  }>({
+    privacyPolicy: false,
+    termsOfUse: false,
+  });
+
   const handleRedirect = (path: string) => () => {
     onRedirect(path);
   };
@@ -26,6 +38,14 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
   const handleSignUp = async (data: SignUpFormData) => {
     const {email, password, agreesPrivacyPolicy, agreesUserAgreement} = data;
     await onSignUp(email, password, agreesUserAgreement, agreesPrivacyPolicy);
+  };
+
+  const onUserAgreementChange = (checked: boolean) => {
+    setAgreement({...agreement, termsOfUse: checked});
+  };
+
+  const onPrivacyPolicyChange = (checked: boolean) => {
+    setAgreement({...agreement, privacyPolicy: checked});
   };
 
   return (
@@ -52,6 +72,7 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
                 利用規約<Typography>に同意</Typography>
               </Typography>
             ),
+            name: 'agreesUserAgreement',
           },
           CheckPrivacyAgreement: {
             label: (
@@ -59,9 +80,11 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
                 プライバシーポリシー<Typography>に同意</Typography>
               </Typography>
             ),
+            name: 'agreesPrivacyPolicy',
           },
           RegisterButton: {
             children: '登録',
+            disable: !agreement.termsOfUse || !agreement.privacyPolicy,
           },
           GotoSignIn: {
             content: (
@@ -73,7 +96,22 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
             ),
           },
         }}
-      />
+      >
+        {({defaultBlocks, fieldOrder}) => {
+          return {
+            blocks: {
+              ...defaultBlocks,
+              CheckUserAgreement: (props: CheckUserAgreementProps) => (
+                <CheckUserAgreement {...props} checked={agreement.termsOfUse} onChange={onUserAgreementChange} />
+              ),
+              CheckPrivacyAgreement: (props: CheckPrivacyAgreementProps) => (
+                <CheckPrivacyAgreement {...props} checked={agreement.privacyPolicy} onChange={onPrivacyPolicyChange} />
+              ),
+            },
+            fieldOrder,
+          };
+        }}
+      </SignUpBlock>
       <Button className="go-home-button" fill="fill0" width="full" onClick={handleRedirect(routes.home)}>
         前の画面に戻る
       </Button>
