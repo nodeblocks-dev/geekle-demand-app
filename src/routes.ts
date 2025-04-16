@@ -22,6 +22,7 @@ export const routes = {
     `/sign-up-wizard/${page}` + (!update ? '' : '?update=true'),
   organizationById: (id: string) => `/organization/${id}`,
   organizationPositionsList: (id: string) => `/organization/${id}/positions`,
+  notFound: '/not-found',
 
   settingsChangeEmail: '/settings/change-email',
   settingsChangePassword: '/settings/change-password',

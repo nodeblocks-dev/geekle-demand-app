@@ -20,7 +20,7 @@ import MeritThird from '../../assets/merit_third.png';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
 import {ProductCustomFields} from '../../types/product';
-import {formatProductsList} from '../../utils/productFormatter';
+import {formatProductListForHomePage} from '../../utils/productFormatter';
 
 export type MeritsProps = {
   onRedirect: (path: string) => void;
@@ -112,7 +112,7 @@ export type ProductsProps = {
 };
 
 export const Products = ({data, onRedirect}: ProductsProps) => {
-  const products: ProductCardProps[] = formatProductsList(data, onRedirect);
+  const products: ProductCardProps[] = formatProductListForHomePage(data, onRedirect);
 
   return (
     <ProductListBlock.Root>
@@ -163,6 +163,17 @@ export const SearchByChips = ({attributes}: SearchByChipsProps) => {
   );
 };
 
+export const HowToUseBottomLink: React.FC<{href: string; children: React.ReactNode}> = ({href, children}) => {
+  return (
+    <div className="nbb-sign-up">
+      <span className="primary">１分で登録完了!</span>
+      <a href={href} className="nbb-sign-up-button" rel="noopener noreferrer">
+        {children}
+      </a>
+    </div>
+  );
+};
+
 export const HowToUse = () => {
   return (
     <HowToUseBlock
@@ -193,6 +204,7 @@ export const HowToUse = () => {
         return {
           blocks: {
             ...defaultBlocks,
+            HowToUseBottomLink,
           },
           settings: {
             showArrows: true,

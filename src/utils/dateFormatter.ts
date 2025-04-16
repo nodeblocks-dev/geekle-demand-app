@@ -36,3 +36,20 @@ export const isTheSameDay = (date1: string, date2: string): boolean => {
 
   return date1Obj.toDateString() === date2Obj.toDateString();
 };
+
+export const isWithinPreviousDays = (date: string, days: number): boolean => {
+  try {
+    const dateToCheck = new Date(date);
+    const today = new Date();
+
+    dateToCheck.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
+
+    const diffTime = today.getTime() - dateToCheck.getTime();
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    return diffDays >= 0 && diffDays <= days;
+  } catch {
+    return false;
+  }
+};

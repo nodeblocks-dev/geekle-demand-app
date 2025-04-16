@@ -5,4 +5,5 @@ export type PositionShowResultData = {
   onApply: (product: CustomProduct) => Promise<void>;
   onRedirect: (url: string) => void;
   product?: CustomProduct;
+  productsCount: number;
 };

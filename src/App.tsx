@@ -81,6 +81,7 @@ const invertBackButtonData = (
 });
 
 const emptyNavigationPaths = ['login', 'sign_up', 'sign_up_wizard'];
+const footerSpacerPaths = ['position_show'];
 
 function App() {
   return (
@@ -194,7 +195,7 @@ function App() {
             break;
           }
           default: {
-            Page = ErrorPage();
+            Page = ErrorPage(state);
             break;
           }
         }
@@ -215,7 +216,7 @@ function App() {
 
         return (
           <React.Fragment>
-            {window && <Effects toast={toast} />}
+            {window && <Effects toast={toast} state={state} middleware={middleware} />}
             <ClearStateErrors currentPage={state.currentPage} onClear={onClearErrors} />
             {state.sessionState?.userId && state.loggedInUser && !state.loggedInUser?.emailVerified && (
               <ConfirmEmailModal open={true} email={state.loggedInUser?.email || ''} />
@@ -257,7 +258,10 @@ function App() {
               {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}
             </main>
-            <Footer isHideLinks={emptyNavigationPaths.includes(state.currentPage)} />
+            <Footer
+              includeSpacer={footerSpacerPaths.includes(state.currentPage)}
+              isHideLinks={emptyNavigationPaths.includes(state.currentPage)}
+            />
           </React.Fragment>
         );
       }}
