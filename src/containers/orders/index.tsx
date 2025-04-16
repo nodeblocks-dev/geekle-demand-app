@@ -1,8 +1,13 @@
-import {AppliedPage} from '../../pages/AppliedPage';
+import {AppliedPage} from '../../components/AppliedPage';
 import {AppMiddleware, AppState} from '../../types/common';
 import {useOrdersPage} from './hook';
 
-export const OrdersPage = (state: AppState, middleware: AppMiddleware) => {
+export type OrdersPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const OrdersPage = ({state, middleware}: OrdersPageProps) => {
   const {
     data: {orders, onFilter, onUpdateFilter, searchText, onRedirect, onGetMore},
   } = useOrdersPage(state, middleware);

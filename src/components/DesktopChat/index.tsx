@@ -46,7 +46,7 @@ export const DesktopChatPage = ({
                 avatarColor: getAvatarColor(selectedTopic?.id || ''),
                 avatarSize: 'medium',
               },
-              buttonHref: '',
+              buttonHref: routes.organizationById(selectedTopic?.customFields?.organization_id || ''),
             },
             isLoading: isLoading.messages,
             onScrollTop: onLoadMoreMessages,

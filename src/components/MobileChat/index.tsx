@@ -1,14 +1,18 @@
 import './styles.css';
 
-import {MobileConversationView} from '@nodeblocks/frontend-chat-block';
+import {DesktopChat, MobileConversationView} from '@nodeblocks/frontend-chat-block';
+import React from 'react';
 
 import {fallbackIcon} from '../../constants';
-import {Message} from '../../types/common';
+import {routes} from '../../routes';
+import {Message, Topic} from '../../types/common';
 import {getAvatarColor} from '../../utils/common';
 
 export type MobileChatPageProps = {
   messages: Message[];
+  topics: Topic[];
   onSendMessage: (message: string) => Promise<void>;
+  selectedTopic?: Topic;
   onRedirect: (url: string) => void;
   onLoadMoreMessages: () => Promise<void>;
   onLoadMoreTopics: () => Promise<void>;
@@ -24,28 +28,83 @@ export const MobileChatPage = ({
   onRedirect,
   onLoadMoreMessages,
   isLoading,
+  onLoadMoreTopics,
+  selectedTopic,
+  topics,
 }: MobileChatPageProps) => {
   const handleSendMessage = async (message: string) => {
     await onSendMessage(message);
   };
 
   return (
-    <div className="chat-view-block-container">
-      <MobileConversationView
-        messages={messages?.map(message => ({
-          ...message,
-          avatarColor: getAvatarColor(message?.topicId),
-          avatarUrl: message?.organizationId ? fallbackIcon : undefined,
-          isOwnMessage: !message?.organizationId,
-        }))}
-        commentInput={{
-          onSubmit: handleSendMessage,
-          placeholder: 'メッセージを入力',
-        }}
-        isLoading={isLoading.messages}
-        onNavigate={onRedirect}
-        onScrollTop={onLoadMoreMessages}
-      />
-    </div>
+    <React.Fragment>
+      <div className="chat-block-container-desktop">
+        <DesktopChat
+          chatView={{
+            heading: {
+              avatar: {
+                avatarColor: getAvatarColor(selectedTopic?.id || ''),
+                avatarSize: 'medium',
+              },
+              buttonHref: routes.organizationById(selectedTopic?.customFields?.organization_id || ''),
+            },
+            isLoading: isLoading.messages,
+            onScrollTop: onLoadMoreMessages,
+          }}
+          onMessage={handleSendMessage}
+          messages={messages?.map(message => ({
+            ...message,
+            avatarColor: getAvatarColor(message?.topicId),
+            avatarUrl: message?.organizationId ? fallbackIcon : undefined,
+            isOwnMessage: !message?.organizationId,
+          }))}
+          labels={{
+            chatViewHeadingButtonText: '応募詳細',
+            chatViewHeadingText: selectedTopic?.name || '-',
+            noTopicsEmptyStateText: 'メッセージがありません',
+            pageTitleText: 'メッセージ',
+            selectTopicText: '読むアイテムを選択してください',
+          }}
+          selectedTopicId={selectedTopic?.id}
+          onNavigate={onRedirect}
+          placeholders={{
+            commentInput: 'メッセージを入力',
+          }}
+          topicsList={{
+            isLoading: isLoading.topics,
+            onScrollBottom: onLoadMoreTopics,
+          }}
+          topics={topics?.map(topic => ({
+            id: topic.id || '',
+            title: topic?.name || '-',
+            avatar: {
+              avatarColor: getAvatarColor(topic?.id || ''),
+              avatarSize: 'medium',
+            },
+            href: routes.topicMessagesDesktop(topic.id),
+            dateTime: new Date(topic?.lastMessage?.createdAt || topic?.createdAt || '').toLocaleString() || '-',
+            content: selectedTopic?.id === topic.id ? messages?.[0]?.content : topic?.lastMessage?.content,
+            unreadCount: topic?.unreadCount || 0,
+          }))}
+        />
+      </div>
+      <div className="chat-block-container-mobile">
+        <MobileConversationView
+          messages={messages?.map(message => ({
+            ...message,
+            avatarColor: getAvatarColor(message?.topicId),
+            avatarUrl: message?.organizationId ? fallbackIcon : undefined,
+            isOwnMessage: !message?.organizationId,
+          }))}
+          commentInput={{
+            onSubmit: handleSendMessage,
+            placeholder: 'メッセージを入力',
+          }}
+          isLoading={isLoading.messages}
+          onNavigate={onRedirect}
+          onScrollTop={onLoadMoreMessages}
+        />
+      </div>
+    </React.Fragment>
   );
 };
