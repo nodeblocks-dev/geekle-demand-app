@@ -32,7 +32,11 @@ const limits = {
 
 const getLimits = (groupName: string, selected: FilterChild[]) => {
   const name = groupName === 'remote' ? 'location' : groupName;
-  return selected?.filter(filter => filter.groupName === name)?.length >= limits[name as keyof typeof limits];
+  const groupNames = groupName === 'remote' || groupName === 'location' ? ['location', 'remote'] : [groupName];
+  return (
+    selected?.filter(filter => groupNames.includes(filter.groupName || ''))?.length >=
+    limits[name as keyof typeof limits]
+  );
 };
 
 const filterOptions = [
@@ -176,9 +180,7 @@ export const ApplicationListFilter = ({
 
   const isGroupLimitReached = (groupName?: string) => {
     if (!groupName) return false;
-
-    const selected = selectedFilters.filter(filter => filter.groupName === groupName);
-    return getLimits(groupName as keyof typeof limits, selected);
+    return getLimits(groupName as keyof typeof limits, selectedFilters);
   };
 
   return (
