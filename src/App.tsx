@@ -54,6 +54,8 @@ const invertNavBar = [
   'messages_list',
 ];
 
+const hideFooter = ['topics_list', 'messages_list'];
+
 const invertBackButtonData = (
   onRedirect: (path: string) => void,
   state: AppState,
@@ -280,10 +282,12 @@ function App() {
               {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}
             </main>
-            <Footer
-              includeSpacer={footerSpacerPaths.includes(state.currentPage)}
-              isHideLinks={emptyNavigationPaths.includes(state.currentPage)}
-            />
+            {!hideFooter.includes(state.currentPage) && (
+              <Footer
+                includeSpacer={footerSpacerPaths.includes(state.currentPage)}
+                isHideLinks={emptyNavigationPaths.includes(state.currentPage)}
+              />
+            )}
           </React.Fragment>
         );
       }}
