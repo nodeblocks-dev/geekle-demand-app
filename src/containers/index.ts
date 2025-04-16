@@ -1,10 +1,10 @@
 export {ChangeEmailSettingsPage} from './changeEmailSettings';
 export {ChangePasswordSettingsPage} from './changePasswordSettings';
 export {MessagesPageContainer, TopicsPageContainer} from './chat';
-export {ClearStateErrors} from './ClearStateErrors';
+export {ClearStateErrors} from './clearStateErrors';
 export {DeactivateAccountPage} from './deactivateAccount';
 export {DeactivateAccountSuccessPage} from './deactivateAccountSuccess';
-export {Effects} from './Effects';
+export {Effects} from './effects';
 export {ErrorPage} from './error';
 export {HomePage} from './home';
 export {LoginPage} from './login';
