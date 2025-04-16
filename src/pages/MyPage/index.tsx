@@ -6,7 +6,7 @@ import * as ListProductsBlock from '@nodeblocks/frontend-list-products-block';
 
 import {routes} from '../../routes';
 import {ProductCustomFields} from '../../types/product';
-import {formatProductsList} from '../../utils/productFormatter';
+import {formatProductListForHomePage} from '../../utils/productFormatter';
 
 export type MyPageProps = {
   products: api.ProductResponse<ProductCustomFields>[];
@@ -14,7 +14,7 @@ export type MyPageProps = {
 };
 
 export const MyPage = ({products, onRedirect}: MyPageProps) => {
-  const data = formatProductsList(products, onRedirect);
+  const data = formatProductListForHomePage(products, onRedirect);
 
   return (
     <div className="my-page-container">
