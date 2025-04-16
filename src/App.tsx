@@ -1,5 +1,5 @@
 import {MatchingAppDomain} from '@nodeblocks/matching-app-domain';
-import React, {useState} from 'react';
+import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
 import {AsideBar} from './components/AsideBar';
@@ -81,10 +81,9 @@ const invertBackButtonData = (
 });
 
 const emptyNavigationPaths = ['login', 'sign_up', 'sign_up_wizard'];
+const footerSpacerPaths = ['position_show'];
 
 function App() {
-  const [liftFooter, setLiftFooter] = useState(false);
-
   return (
     <MatchingAppDomain<OrderCustomFields, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
       applicationType={['demand']}
@@ -105,8 +104,6 @@ function App() {
         }
         let Page = null;
         const isLoggedIn = middleware.isLoggedIn();
-
-        setLiftFooter(false);
 
         switch (state.currentPage) {
           case 'home': {
@@ -130,7 +127,6 @@ function App() {
             break;
           }
           case 'position_show': {
-            setLiftFooter(true);
             Page = PositionShowPage(state, middleware);
             break;
           }
@@ -262,7 +258,10 @@ function App() {
               {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}
             </main>
-            <Footer includeSpacer={liftFooter} isHideLinks={emptyNavigationPaths.includes(state.currentPage)} />
+            <Footer
+              includeSpacer={footerSpacerPaths.includes(state.currentPage)}
+              isHideLinks={emptyNavigationPaths.includes(state.currentPage)}
+            />
           </React.Fragment>
         );
       }}
