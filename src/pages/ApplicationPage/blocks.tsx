@@ -1,4 +1,5 @@
 import {Button, Modal, Typography} from '@basaldev/blocks-frontend-framework';
+import {ProductDescriptionDetailBlockProps} from '@nodeblocks/frontend-view-product-block/dist/types';
 
 type JobApplyModalProps = {
   open: boolean;
@@ -121,5 +122,42 @@ export const JobLoginModal = ({open, onClose, onSignUpRedirect, onLoginRedirect}
         </div>
       }
     />
+  );
+};
+
+export const ProductDescriptionDetailBlock: React.FC<ProductDescriptionDetailBlockProps & {extraValue?: string}> = ({
+  className,
+  value,
+  extraValue,
+}) => {
+  return (
+    <div className={`nbb-description-detail-block ${className}`}>
+      <Typography type="div" className={'nbb-description-detail-value'}>
+        {value}
+      </Typography>
+      {extraValue && (
+        <Typography type="div" className={'nbb-description-detail-value'}>
+          {extraValue}
+        </Typography>
+      )}
+    </div>
+  );
+};
+
+export type CompanyBannerProps = {
+  companyName: string;
+  link: string;
+  productsCount?: number;
+};
+
+export const CompanyBanner: React.FC<CompanyBannerProps> = ({companyName, link, productsCount}) => {
+  return (
+    <a className="nbb-company-banner" href={link}>
+      <ProductDescriptionDetailBlock
+        className="nbb-description-detail-border nbb-description-detail-rounded nbb-description-detail-padding-x nbb-description-detail-padding-y"
+        value={companyName}
+        extraValue={productsCount ? `募集中 : ${productsCount}件` : undefined}
+      />
+    </a>
   );
 };

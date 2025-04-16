@@ -6,7 +6,7 @@ import {fallbackIcon, fallbackImage} from '../constants';
 import {routes} from '../routes';
 import {translations} from '../translations';
 import {ProductCustomFields} from '../types/product';
-import {isTheSameDay} from './dateFormatter';
+import {isTheSameDay, isWithinPreviousDays} from './dateFormatter';
 import {formatCompensation} from './textFormatter';
 
 export const formatProductsList = (
@@ -17,7 +17,7 @@ export const formatProductsList = (
     return {
       labels: {
         chips: {
-          ...(isTheSameDay(product?.createdAt, new Date().toISOString()) ? {newProduct: '新着'} : {}),
+          ...(isWithinPreviousDays(product?.createdAt, 14) ? {newProduct: '新着'} : {}),
           ...(product.customFields?.supports_remote_work ? {remoteWork: 'リモートワーク'} : {}),
         },
         tags: {
@@ -48,6 +48,14 @@ export const formatProductsList = (
       summary: product.description,
     };
   });
+};
+
+export const formatProductListForHomePage = (
+  products: api.ProductResponse<ProductCustomFields>[],
+  onRedirect: (url: string) => void,
+): ProductCardProps[] => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  return formatProductsList(products, onRedirect).map(({summary: _, ...rest}) => rest);
 };
 
 export const formatProduct = (product: api.ProductResponse<ProductCustomFields>): ViewProductSections => {
@@ -125,7 +133,7 @@ export const formatProduct = (product: api.ProductResponse<ProductCustomFields>)
         {
           label: '待遇・福利厚生',
           value: product?.customFields?.work_compensation,
-          className: 'nbb-description-detail-ghost',
+          className: 'nbb-description-detail-alt',
         },
       ],
     },

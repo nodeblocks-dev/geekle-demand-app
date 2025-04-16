@@ -87,3 +87,7 @@ button {
     background-color: var(--color-surface-primary);
     z-index: 1000;
 }
+
+.cursor-pointer {
+    cursor: pointer;
+}

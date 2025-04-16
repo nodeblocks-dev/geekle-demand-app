@@ -12,3 +12,8 @@
         display: none !important;
     }
 }
+.profile-icon-container {
+    .profile-icon {
+        color: var(--color-object-accent-primary) !important;
+    }
+}

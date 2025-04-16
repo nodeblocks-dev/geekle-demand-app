@@ -18,7 +18,7 @@ export const useOrdersPage = (state: AppState, middleware: AppMiddleware): Resul
     type: 'render',
     data: {
       onGetMore,
-      orders: state.ordersForUser || [],
+      orders: state.ordersList || [],
       onFilter: onFilter,
       onUpdateFilter: middleware.onChangeSearchFilter,
       searchText: state.searchFilter?.keyword || '',

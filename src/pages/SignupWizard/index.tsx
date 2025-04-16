@@ -3,7 +3,7 @@ import './styles.css';
 import {Button} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {BasicInformation} from '@nodeblocks/frontend-basic-information-block';
-import React from 'react';
+import React, {useState} from 'react';
 
 import {ProgressBar} from '../../components/ProgressBar';
 import {prefectures} from '../../constants';
@@ -55,6 +55,15 @@ const stepsMapUpdate: Partial<Record<SignUpWizardRoutes, number>> = {
 };
 
 export function SignupWizard({onUpdate, user, page, onRedirect, categories, attributes, isUpdate}: SignupWizardProps) {
+  const [inputValues, setInputValues] = useState<SignupWizardValues['basic']>({
+    NameInput: '',
+    FuriganaInput: '',
+    PostalCodeInput: '',
+    PrefectureSelect: '',
+    CityInput: '',
+    AddressInput: '',
+    PhoneInput: '',
+  });
   const onSubmitBasicInfo = async (data: unknown) => {
     const values = data as SignupWizardValues['basic'];
     const res = await onUpdate({
@@ -127,6 +136,8 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
 
   const isShowProgressBar = !isUpdate || (isUpdate && page === 'skills') || page === 'experience';
 
+  const isBaseInfoNextButtonDisabled = page === 'base-info' && Object.values(inputValues).some(value => value === '');
+
   return (
     <div className="signup-wizard-container">
       {isShowProgressBar && (
@@ -143,13 +154,19 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
           <BasicInformation
             title="基本情報"
             onInvalid={() => {}}
-            onChange={() => {}}
+            onChange={(_, getValues) => {
+              // todo: fix type error
+              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+              // @ts-expect-error
+              setInputValues(getValues());
+            }}
             onSubmit={onSubmitBasicInfo}
             inputs={{
               FuriganaInput: {
                 label: 'フリガナ',
                 name: 'FuriganaInput',
                 required: true,
+                placeholder: 'フリガナを入力',
               },
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error
@@ -162,7 +179,7 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
               },
             }}
             defaultValues={{
-              NameInput: user?.name ?? '',
+              NameInput: user?.name === 'サインアップ中ユーザ' ? '' : (user?.name ?? ''),
               FuriganaInput: user?.customFields?.katakana_name ?? '',
               PostalCodeInput: user?.postalCode ?? '',
               PrefectureSelect: user?.addressLine1 ?? '',
@@ -178,7 +195,7 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
                   ...defaultBlocks.blocks,
                   SubmitButton: () => (
                     <div className="signup-wizard-button-container">
-                      <Button type="submit" width="full" fill="fill">
+                      <Button type="submit" width="full" fill="fill" isDisabled={isBaseInfoNextButtonDisabled}>
                         {isUpdate ? '保存' : '次へ'}
                       </Button>
                       {isUpdate && (

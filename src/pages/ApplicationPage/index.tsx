@@ -8,16 +8,17 @@ import {useState} from 'react';
 import {routes} from '../../routes';
 import {ProductCustomFields} from '../../types/product';
 import {formatProduct} from '../../utils/productFormatter';
-import {JobApplyModal, JobApplySuccessModal, JobLoginModal} from './blocks';
+import {CompanyBanner, CompanyBannerProps, JobApplyModal, JobApplySuccessModal, JobLoginModal} from './blocks';
 
 export type ApplicationPageProps = {
   product: api.ProductResponse<ProductCustomFields>;
   isLoggedIn: boolean;
   onApply: (product: api.ProductResponse<ProductCustomFields>) => Promise<void>;
   onRedirect: (url: string) => void;
+  productsCount: number;
 };
 
-export const ApplicationPage = ({product, onApply, isLoggedIn, onRedirect}: ApplicationPageProps) => {
+export const ApplicationPage = ({product, onApply, isLoggedIn, onRedirect, productsCount}: ApplicationPageProps) => {
   const [modal, setModal] = useState<'apply' | 'login' | 'success' | undefined>(undefined);
   const productSections = formatProduct(product);
 
@@ -56,7 +57,29 @@ export const ApplicationPage = ({product, onApply, isLoggedIn, onRedirect}: Appl
 
   return (
     <div className="application-page-container">
-      <ViewProduct sections={productSections} />
+      <ViewProduct sections={productSections}>
+        {({defaultBlocks: {Content, ...defaultBlocksRest}}) => {
+          return {
+            blocks: {
+              ...defaultBlocksRest,
+              // eslint-disable-next-line @typescript-eslint/no-unused-vars
+              Content: ({defaultBlocks: {CompanyBanner: _, ...contentBlocksRest}, ...rest}) => {
+                return (
+                  <Content
+                    {...rest}
+                    defaultBlocks={{
+                      ...contentBlocksRest,
+                      CompanyBanner: (props: CompanyBannerProps) => (
+                        <CompanyBanner {...props} productsCount={productsCount} />
+                      ),
+                    }}
+                  />
+                );
+              },
+            },
+          };
+        }}
+      </ViewProduct>
       <div className="application-page-footer">
         {/* <Button size="S" width="full" onClick={handleInterested}>
           興味あり

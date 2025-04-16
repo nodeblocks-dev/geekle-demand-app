@@ -1,5 +1,6 @@
 import './styles.css';
 
+import {Icon} from '@basaldev/blocks-frontend-framework';
 import {SideNavigation} from '@nodeblocks/frontend-side-navigation-block';
 import React from 'react';
 
@@ -9,9 +10,10 @@ export type MatchingAppSideNavigationProps = {
   isMenuOpen: boolean;
   isLoggedIn: boolean;
   setIsMenuOpen: (isOpen: boolean) => void;
+  userName?: string;
 };
 
-export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn}: MatchingAppSideNavigationProps) => {
+export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn, userName}: MatchingAppSideNavigationProps) => {
   return (
     <SideNavigation isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen}>
       <SideNavigation.Items>
@@ -33,6 +35,10 @@ export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn}: MatchingAppSid
         )}
         {isLoggedIn && (
           <>
+            <span className="profile-icon-container">
+              <Icon icon="mood" iconSize="medium" className="profile-icon" />
+              <span>{userName + 'さん'}</span>
+            </span>
             <a key="positions" href={routes.positions}>
               <span className="material-symbols-outlined">search</span>
               <span>求人検索</span>

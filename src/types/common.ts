@@ -43,3 +43,8 @@ export type AppState = State<
 >;
 
 export type UpdateState = (key: keyof AppState, value: AppState[typeof key]) => void;
+
+export type Toast = {
+  success: (message: string) => void;
+  error: (message: string) => void;
+};

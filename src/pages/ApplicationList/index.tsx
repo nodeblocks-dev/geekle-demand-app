@@ -59,11 +59,18 @@ export default function ApplicationList({
     await onFilter();
   };
 
+  const onKeyPressUp = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      onFilter();
+    }
+  };
+
   return (
     <div className="application-list-container">
       <FilterSearchPanel
         defaultSearchValue={searchText}
         onClickSearchIcon={onFilter}
+        onKeyPressUp={onKeyPressUp}
         onClickFilterButton={handleRedirect(routes.positionsFilter)}
         onSearchChange={onSearchChange}
         onClickRemoveFilter={handleRemoveFilter}

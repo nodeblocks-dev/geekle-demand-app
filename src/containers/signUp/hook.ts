@@ -19,7 +19,7 @@ export const useSignUpPage = (
           message: errorMessages.ALL_FIELDS_REQUIRED,
         },
       ]);
-      return false;
+      return {displayModal: false, email: ''};
     }
     if (!privacyPolicy || !termsOfUse) {
       updateState('errors', [
@@ -29,7 +29,7 @@ export const useSignUpPage = (
           message: errorMessages.TERMS_AND_PRIVACY_POLICY_REQUIRED,
         },
       ]);
-      return false;
+      return {displayModal: false, email: ''};
     }
     const passwordValidationResult = new PasswordValidator().validate(password);
     if (!passwordValidationResult.isValid) {
@@ -40,11 +40,22 @@ export const useSignUpPage = (
           message: passwordValidationResult.errors[0],
         },
       ]);
-      return false;
+      return {displayModal: false, email: ''};
     }
     updateState('errors', []);
-    await middleware.onActionSignUp({email, password, privacyPolicy: true, termsOfUse: true});
-    return true;
+    const result = await middleware.onActionSignUp({email, password, privacyPolicy: true, termsOfUse: true});
+
+    if (result.ok) {
+      return {displayModal: true, email: result.value.email || ''};
+    }
+    updateState('errors', [
+      {
+        code: 'SIGN_UP_FAILED',
+        error: new Error(result.error.message),
+        message: result.error.message,
+      },
+    ]);
+    return {displayModal: false, email: ''};
   };
 
   return {

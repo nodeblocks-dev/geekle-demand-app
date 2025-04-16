@@ -46,7 +46,7 @@ export const NavBar = ({
             <span className="material-symbols-outlined">arrow_back</span>
           </div>
         ) : (
-          <div onClick={isLoggedIn ? handleRedirect(routes.home) : handleRedirect(routes.login)}>
+          <div onClick={handleRedirect(routes.home)}>
             <Typography className="text-bold-700" color="brand" type="heading" size="3XL">
               Geekle
             </Typography>
@@ -100,7 +100,7 @@ export const NavBar = ({
                 </a>
                 <a className="link" key="profile" href={'https://example-private-company.com'}>
                   <span className="material-symbols-outlined">privacy_tip</span>
-                  <span>プロフィール</span>
+                  <span>プライバシーポリシー</span>
                 </a>
               </div>
               <Button size="XS" onClick={handleRedirect(routes.login)}>

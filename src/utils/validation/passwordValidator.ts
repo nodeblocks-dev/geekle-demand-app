@@ -17,7 +17,7 @@ export class PasswordValidator extends StringValidator {
         message: validationErrors.PASSWORD_INVALID,
       },
     });
-    if (repeatPassword) {
+    if (typeof repeatPassword !== 'undefined') {
       this.addRule({
         validate: value => value === repeatPassword,
         message: errorMessages.PASSWORD_NOT_MATCH,

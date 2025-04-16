@@ -24,6 +24,7 @@ export const routes = {
   organizationPositionsList: (id: string) => `/organization/${id}/positions`,
   topicMessagesMobile: (topicId: string) => `/messages/topics/${topicId}`,
   topicMessagesDesktop: (topicId: string) => `/messages/topics?topicId=${topicId}`,
+  notFound: '/not-found',
   settingsChangeEmail: '/settings/change-email',
   settingsChangePassword: '/settings/change-password',
   settingsDeactivateAccount: '/settings/deactivate-account',
