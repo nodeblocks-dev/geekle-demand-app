@@ -25,9 +25,13 @@ export function Effects({toast, state, middleware}: EffectsProps) {
     if (errors.length > 0) {
       //todo: fix type error
       //@ts-expect-error bad response typing
-      const notFoundError = errors.find(({error}) => error?.response?.data?.code === 'not_found');
+      const notFoundError = errors.find(({error}) => error?.response?.data?.code?.toLowerCase() === 'not_found');
       if (notFoundError) {
-        middleware.redirect(routes.notFound);
+        middleware.redirect(routes.errorPage('notFound'));
+      }
+      const unexpectedError = errors.find(({code}) => code?.toLowerCase() === 'api_error');
+      if (unexpectedError) {
+        middleware.redirect(routes.errorPage('unexpected'));
       }
     }
   }, [errors, middleware]);

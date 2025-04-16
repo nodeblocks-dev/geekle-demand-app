@@ -15,7 +15,7 @@ export const useLoginPage = (state: AppState, middleware: AppMiddleware): Result
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     //@ts-ignore
     if (result?.error?.response?.data?.innerError?.code === 'user_is_locked') {
-      middleware.redirect(routes.blocked);
+      middleware.redirect(routes.errorPage('blocked'));
       return;
     }
   };
