@@ -40,6 +40,8 @@ button {
     width: 100%;
     display: flex;
     flex-direction: column;
+    align-items: center;
+
     background-color: var(--color-surface-primary);
     @media screen and (min-width: 1280px) {
         background-color: var(--color-surface-secondary);
