@@ -8,6 +8,7 @@ import {useMemo} from 'react';
 import {prefectures, skills_name} from '../../constants';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
+import {Checkbox} from './blocks';
 
 const filterFields = {
   location: 'addressLine1',
@@ -94,7 +95,6 @@ export const ApplicationListFilter = ({
   const handleRedirect = (url: string) => () => {
     onRedirect(url);
   };
-
   const options = useMemo(() => {
     const skills = attributes?.find(attribute => attribute.name === skills_name);
 
@@ -174,6 +174,13 @@ export const ApplicationListFilter = ({
     });
   };
 
+  const isGroupLimitReached = (groupName?: string) => {
+    if (!groupName) return false;
+
+    const selected = selectedFilters.filter(filter => filter.groupName === groupName);
+    return getLimits(groupName as keyof typeof limits, selected);
+  };
+
   return (
     <div className="filter-search-modal">
       <div className="filter-header">
@@ -194,7 +201,19 @@ export const ApplicationListFilter = ({
         onResetFilters={onResetFilter}
         onApplyFilters={handleRedirect(routes.positions)}
         onCheckboxSelected={onCheckboxSelected}
-      />
+      >
+        {/* eslint-disable-next-line @typescript-eslint/no-unused-vars */}
+        {({defaultBlocks: {Checkbox: _, ...defaultBlocksRest}}) => {
+          return {
+            blocks: {
+              ...defaultBlocksRest,
+              Checkbox: props => (
+                <Checkbox {...props} disabled={!props.checked && isGroupLimitReached(props.child.groupName)} />
+              ),
+            },
+          };
+        }}
+      </FilterList>
     </div>
   );
 };
