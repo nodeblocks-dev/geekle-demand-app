@@ -1,8 +1,13 @@
-import {SigninPage} from '../../pages/Signin';
+import {SigninPage} from '../../components/Signin';
 import {AppMiddleware, AppState} from '../../types/common';
 import {useLoginPage} from './hook';
 
-export const LoginPage = (state: AppState, middleware: AppMiddleware) => {
+export type LoginPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const LoginPage = ({state, middleware}: LoginPageProps) => {
   const {
     data: {error, isLoading, onLogin, intendedUrl, onRedirect},
   } = useLoginPage(state, middleware);

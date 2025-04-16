@@ -1,8 +1,12 @@
-import {ResetPasswordSuccessPage as ResetPasswordSuccessBasePage} from '../../pages/ResetPasswordSuccess';
+import {ResetPasswordSuccessPage as ResetPasswordSuccessBasePage} from '../../components/ResetPasswordSuccess';
 import {AppMiddleware} from '../../types/common';
 import {useResetPasswordSuccessPage} from './hook';
 
-export const ResetPasswordSuccessPage = (middleware: AppMiddleware) => {
+export type ResetPasswordSuccessPageProps = {
+  middleware: AppMiddleware;
+};
+
+export const ResetPasswordSuccessPage = ({middleware}: ResetPasswordSuccessPageProps) => {
   const {
     data: {onRedirect},
   } = useResetPasswordSuccessPage(middleware);

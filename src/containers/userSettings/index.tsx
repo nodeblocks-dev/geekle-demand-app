@@ -1,8 +1,13 @@
-import {SettingsPage} from '../../pages/SettingsPage';
+import {SettingsPage} from '../../components/SettingsPage';
 import {AppMiddleware, AppState} from '../../types/common';
 import {useUserSettingsPage} from './hook';
 
-export const UserSettingsPage = (state: AppState, middleware: AppMiddleware) => {
+export type UserSettingsPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const UserSettingsPage = ({state, middleware}: UserSettingsPageProps) => {
   const {
     data: {onRedirect, email},
   } = useUserSettingsPage(state, middleware);

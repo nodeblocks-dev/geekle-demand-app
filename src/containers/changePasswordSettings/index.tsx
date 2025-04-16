@@ -1,12 +1,14 @@
-import {SettingsChangePasswordPage} from '../../pages/SettingsChangePasswordPage';
-import {AppMiddleware, AppState} from '../../types/common';
+import {SettingsChangePasswordPage} from '../../components/SettingsChangePasswordPage';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useChangePasswordSettingsPage} from './hook';
 
-export const ChangePasswordSettingsPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-  toast: {success: (message: string) => void; error: (message: string) => void},
-) => {
+export type ChangePasswordSettingsPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  toast: Toast;
+};
+
+export const ChangePasswordSettingsPage = ({state, middleware, toast}: ChangePasswordSettingsPageProps) => {
   const {
     data: {onSubmit},
   } = useChangePasswordSettingsPage(state, middleware, toast);

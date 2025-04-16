@@ -18,7 +18,7 @@ export type TopicCustomFields = {
 
 export type Category = api.CategoryResponse;
 export type Attribute = api.AttributeResponse;
-export type Topic = api.TopicResponse;
+export type Topic = api.TopicResponse<TopicCustomFields>;
 export type Message = api.MessageResponse;
 
 export type Pagination = {

@@ -1,12 +1,14 @@
-import {SignupWizard} from '../../pages/SignupWizard';
-import {AppMiddleware, AppState} from '../../types/common';
+import {SignupWizard} from '../../components/SignupWizard';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useSignUpWizardPage} from './hook';
 
-export const SignUpWizardPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-  toast: {success: (message: string) => void; error: (message: string) => void},
-) => {
+export type SignUpWizardPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  toast: Toast;
+};
+
+export const SignUpWizardPage = ({state, middleware, toast}: SignUpWizardPageProps) => {
   const {
     data: {onUpdate, onRedirect, categories, attributes, user, page, isUpdate},
   } = useSignUpWizardPage(state, middleware, toast);

@@ -5,10 +5,10 @@ import {type api} from '@basaldev/blocks-frontend-sdk';
 import {BasicInformation} from '@nodeblocks/frontend-basic-information-block';
 import React, {useState} from 'react';
 
-import {ProgressBar} from '../../components/ProgressBar';
 import {prefectures} from '../../constants';
 import {routes, SignUpWizardRoutes} from '../../routes';
 import {UpdateUser, UserCustomFields} from '../../types/user';
+import {ProgressBar} from '../../ui-kit/ProgressBar';
 import {ExperienceInformation, SalaryInformation, SkillsInformation} from './blocks';
 
 export type SignupWizardValues = {

@@ -6,8 +6,8 @@ import {CheckPrivacyAgreementProps} from '@nodeblocks/frontend-signup-block/dist
 import {CheckUserAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
 import {useState} from 'react';
 
-import {ConfirmEmailModal} from '../../components/ConfirmEmailModal';
 import {routes} from '../../routes';
+import {ConfirmEmailModal} from '../../ui-kit/ConfirmEmailModal';
 import {CheckPrivacyAgreement, CheckUserAgreement} from './blocks';
 
 export type SignUpFormData = {

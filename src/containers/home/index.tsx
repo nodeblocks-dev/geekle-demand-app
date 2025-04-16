@@ -1,8 +1,13 @@
-import {HomePage as HomeBasePage} from '../../pages/Home';
+import {HomePage as HomeBasePage} from '../../components/Home';
 import {AppMiddleware, AppState} from '../../types/common';
 import {useHomePage} from './hook';
 
-export const HomePage = (state: AppState, middleware: AppMiddleware) => {
+export type HomePageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const HomePage = ({state, middleware}: HomePageProps) => {
   const {
     data: {attributes, products, onRedirect},
   } = useHomePage(state, middleware);

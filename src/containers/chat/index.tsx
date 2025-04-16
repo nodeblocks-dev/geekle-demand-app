@@ -45,6 +45,8 @@ export const MessagesPageContainer: React.FC<MessagesPageContainerProps> = ({sta
         onLoadMoreMessages={messagesPage.data.onLoadMoreMessages}
         onLoadMoreTopics={messagesPage.data.onLoadMoreTopics}
         isLoading={messagesPage.data.isLoading}
+        topics={messagesPage.data.topics}
+        selectedTopic={messagesPage.data.selectedTopic}
       />
     );
   }

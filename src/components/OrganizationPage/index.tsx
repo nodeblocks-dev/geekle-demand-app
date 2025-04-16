@@ -3,9 +3,9 @@ import './styles.css';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 
-import {OrganizationTabs} from '../../components/OrganizationTabs';
 import {routes} from '../../routes';
 import {OrganizationCustomFields} from '../../types/organization';
+import {OrganizationTabs} from '../../ui-kit/OrganizationTabs';
 import {formatOrganization} from '../../utils/organizationFormatter';
 
 export type OrganizationPageProps = {

@@ -1,8 +1,12 @@
-import {ErrorPage as ErrorBasePage} from '../../pages/Error';
+import {ErrorPage as ErrorBasePage} from '../../components/Error';
 import {AppState} from '../../types/common';
 import {useErrorPage} from './hook';
 
-export const ErrorPage = (state: AppState) => {
+export type ErrorPageProps = {
+  state: AppState;
+};
+
+export const ErrorPage = ({state}: ErrorPageProps) => {
   const {
     data: {isBlocked, redirectUrl},
   } = useErrorPage(state);

@@ -1,8 +1,14 @@
-import {ApplicationListFilter} from '../../pages/ApplicationListFilter';
+import {ApplicationListFilter} from '../../components/ApplicationListFilter';
 import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {usePositionsFilterPage} from './hook';
 
-export const PositionsFilterPage = (state: AppState, middleware: AppMiddleware, updateState: UpdateState) => {
+export type PositionsFilterPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  updateState: UpdateState;
+};
+
+export const PositionsFilterPage = ({state, middleware, updateState}: PositionsFilterPageProps) => {
   const {
     data: {onSelectFilter, onRemoveFilter, selectedFilters, onResetFilter, onRedirect, categories, attributes},
   } = usePositionsFilterPage(state, middleware, updateState);

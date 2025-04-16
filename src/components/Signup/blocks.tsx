@@ -1,6 +1,6 @@
 import {CheckPrivacyAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
 
-import {Checkbox} from '../../ui-kit/checkbox';
+import {Checkbox} from '../../ui-kit/Checkbox';
 
 type CheckboxProps = {
   checked: boolean;

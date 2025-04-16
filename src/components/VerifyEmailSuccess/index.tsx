@@ -1,6 +1,6 @@
 import {useEffect, useRef} from 'react';
 
-import {LoadingScreen} from '../../components/LoadingScreen';
+import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 
 type VerifyEmailSuccessProps = {
   onSuccess: () => void;

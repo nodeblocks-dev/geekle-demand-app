@@ -1,8 +1,13 @@
-import ApplicationList from '../../pages/ApplicationList';
+import ApplicationList from '../../components/ApplicationList';
 import {AppMiddleware, AppState} from '../../types/common';
 import {usePositionsList} from './hook';
 
-export const PositionsListPage = (state: AppState, middleware: AppMiddleware) => {
+export type PositionsListPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const PositionsListPage = ({state, middleware}: PositionsListPageProps) => {
   const {
     data: {
       products,
