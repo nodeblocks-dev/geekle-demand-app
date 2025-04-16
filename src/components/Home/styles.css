@@ -114,6 +114,16 @@
 
 .nbb-list-product-items-container {
     width: 100%;
+
+    > div > div:nth-child(2) > a > div > div > div > div > div > div > div > :nth-child(2) {
+        img {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    }
+
     @media screen and (min-width: 1280px) {
 
         > div > :nth-child(1) {
