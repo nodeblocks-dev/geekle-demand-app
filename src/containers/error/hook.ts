@@ -1,5 +1,5 @@
 import {routes} from '../../routes';
-import {AppState} from '../../types';
+import {AppState} from '../../types/common';
 import {ResultRender} from '../types';
 import {ErrorPageResultData} from './type';
 

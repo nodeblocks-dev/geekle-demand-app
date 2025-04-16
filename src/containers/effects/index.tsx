@@ -2,7 +2,7 @@ import {useEffect} from 'react';
 
 import {successMessages} from '../../constants';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {Toast} from '../../types/common';
 
 type EffectsProps = {

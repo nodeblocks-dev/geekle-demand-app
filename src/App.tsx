@@ -2,23 +2,19 @@ import {MatchingAppDomain} from '@nodeblocks/matching-app-domain';
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
-import {AsideBar} from './components/AsideBar';
-import {ClearStateErrors} from './components/ClearStateErrors';
-import {ConfirmEmailModal} from './components/ConfirmEmailModal';
-import {Effects} from './components/Effects';
-import {Footer} from './components/Footer';
-import {LoadingScreen} from './components/LoadingScreen';
-import {NavBar} from './components/NavBar';
 import {pageSize, skills_name} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {
   ChangeEmailSettingsPage,
   ChangePasswordSettingsPage,
+  ClearStateErrors,
   DeactivateAccountPage,
   DeactivateAccountSuccessPage,
+  Effects,
   ErrorPage,
   HomePage,
   LoginPage,
+  MessagesPageContainer,
   MyPage,
   OrdersPage,
   OrganizationProductsListPage,
@@ -31,16 +27,22 @@ import {
   ResetPasswordSuccessPage,
   SignUpPage,
   SignUpWizardPage,
-  TopicsListPage,
+  TopicsPageContainer,
   UserSettingsPage,
   UserUpdatePage,
   VerifyEmailSuccessPage,
 } from './containers';
 import {routes, SignUpWizardRoutes} from './routes';
+import {AppState, TopicCustomFields} from './types/common';
 import {OrderCustomFields} from './types/order';
 import {OrganizationCustomFields} from './types/organization';
 import {ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
+import {AsideBar} from './ui-kit/AsideBar';
+import {ConfirmEmailModal} from './ui-kit/ConfirmEmailModal';
+import {Footer} from './ui-kit/Footer';
+import {LoadingScreen} from './ui-kit/LoadingScreen';
+import {NavBar} from './ui-kit/NavBar';
 import cx from './utils/cx';
 
 const invertNavBar = [
@@ -49,10 +51,12 @@ const invertNavBar = [
   'reset_password_request',
   'deactivate_account',
   'deactivate_account_success',
+  'messages_list',
 ];
 
 const invertBackButtonData = (
   onRedirect: (path: string) => void,
+  state: AppState,
 ): Record<string, {title: string; onClick: () => void}> => ({
   change_email_settings: {
     title: 'メールアドレスを変更',
@@ -78,6 +82,12 @@ const invertBackButtonData = (
       onRedirect(routes.settings);
     },
   },
+  messages_list: {
+    title: state.topics.find(topic => topic.id === state.topicId)?.name || '-',
+    onClick: () => {
+      onRedirect(routes.chat);
+    },
+  },
 });
 
 const emptyNavigationPaths = ['login', 'sign_up', 'sign_up_wizard'];
@@ -85,7 +95,13 @@ const footerSpacerPaths = ['position_show'];
 
 function App() {
   return (
-    <MatchingAppDomain<OrderCustomFields, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
+    <MatchingAppDomain<
+      OrderCustomFields,
+      OrganizationCustomFields,
+      ProductCustomFields,
+      TopicCustomFields,
+      UserCustomFields
+    >
       applicationType={['demand']}
       serviceEndpoints={serviceEndpoints}
       sessionType="local_storage"
@@ -107,95 +123,99 @@ function App() {
 
         switch (state.currentPage) {
           case 'home': {
-            Page = HomePage(state, middleware);
+            Page = <HomePage state={state} middleware={middleware} />;
             break;
           }
           case 'my_page': {
-            Page = MyPage(state, middleware);
+            Page = <MyPage state={state} middleware={middleware} />;
             break;
           }
           case 'topics_list': {
-            Page = TopicsListPage(state);
+            Page = <TopicsPageContainer state={state} middleware={middleware} updateState={updateState} />;
+            break;
+          }
+          case 'messages_list': {
+            Page = <MessagesPageContainer state={state} middleware={middleware} updateState={updateState} />;
             break;
           }
           case 'positions_list': {
-            Page = PositionsListPage(state, middleware);
+            Page = <PositionsListPage state={state} middleware={middleware} />;
             break;
           }
           case 'positions_filter': {
-            Page = PositionsFilterPage(state, middleware, updateState);
+            Page = <PositionsFilterPage state={state} middleware={middleware} updateState={updateState} />;
             break;
           }
           case 'position_show': {
-            Page = PositionShowPage(state, middleware);
+            Page = <PositionShowPage state={state} middleware={middleware} />;
             break;
           }
           case 'organization_show': {
-            Page = OrganizationShowPage(state, middleware);
+            Page = <OrganizationShowPage state={state} middleware={middleware} />;
             break;
           }
           case 'organization_products_list': {
-            Page = OrganizationProductsListPage(state, middleware);
+            Page = <OrganizationProductsListPage state={state} middleware={middleware} />;
             break;
           }
           case 'orders': {
-            Page = OrdersPage(state, middleware);
+            Page = <OrdersPage state={state} middleware={middleware} />;
             break;
           }
           case 'login': {
-            Page = LoginPage(state, middleware);
+            Page = <LoginPage state={state} middleware={middleware} />;
             break;
           }
           case 'sign_up': {
-            Page = SignUpPage(state, middleware, updateState);
+            Page = <SignUpPage state={state} middleware={middleware} updateState={updateState} />;
             break;
           }
           case 'verify_email_success': {
-            Page = VerifyEmailSuccessPage(toast);
+            Page = <VerifyEmailSuccessPage toast={toast} />;
             break;
           }
           case 'sign_up_wizard': {
-            Page = SignUpWizardPage(state, middleware, toast);
+            Page = <SignUpWizardPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_request': {
-            Page = ResetPasswordRequestPage(state, middleware, toast);
+            Page = <ResetPasswordRequestPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_submit': {
-            Page = ResetPasswordSubmitPage(state, middleware, toast);
+            Page = <ResetPasswordSubmitPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_success': {
-            Page = ResetPasswordSuccessPage(middleware);
+            Page = <ResetPasswordSuccessPage middleware={middleware} />;
             break;
           }
           case 'user_update': {
-            Page = UserUpdatePage(middleware);
+            Page = <UserUpdatePage middleware={middleware} />;
             break;
           }
           case 'user_settings': {
-            Page = UserSettingsPage(state, middleware);
+            Page = <UserSettingsPage state={state} middleware={middleware} />;
             break;
           }
           case 'change_email_settings': {
-            Page = ChangeEmailSettingsPage(state, middleware, toast);
+            Page = <ChangeEmailSettingsPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'change_password_settings': {
-            Page = ChangePasswordSettingsPage(state, middleware, toast);
+            Page = <ChangePasswordSettingsPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'deactivate_account': {
-            Page = DeactivateAccountPage(middleware);
+            Page = <DeactivateAccountPage middleware={middleware} />;
             break;
           }
           case 'deactivate_account_success': {
-            Page = DeactivateAccountSuccessPage(middleware);
+            Page = <DeactivateAccountSuccessPage middleware={middleware} />;
             break;
           }
           default: {
-            Page = ErrorPage(state);
+            Page = <ErrorPage state={state} />;
             break;
           }
         }
@@ -206,7 +226,9 @@ function App() {
 
         const backButton = invertNavBar.includes(state.currentPage)
           ? {
-              ...invertBackButtonData(middleware.redirect)[state.currentPage as keyof typeof invertBackButtonData],
+              ...invertBackButtonData(middleware.redirect, state)[
+                state.currentPage as keyof typeof invertBackButtonData
+              ],
             }
           : undefined;
 

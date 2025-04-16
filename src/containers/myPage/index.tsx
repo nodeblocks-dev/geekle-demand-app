@@ -1,8 +1,13 @@
-import {MyPage as MyBasePage} from '../../pages/MyPage';
-import {AppMiddleware, AppState} from '../../types';
+import {MyPage as MyBasePage} from '../../components/MyPage';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useMyPage} from './hook';
 
-export const MyPage = (state: AppState, middleware: AppMiddleware) => {
+export type MyPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const MyPage = ({state, middleware}: MyPageProps) => {
   const {
     data: {products, onRedirect},
   } = useMyPage(state, middleware);

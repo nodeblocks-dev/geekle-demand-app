@@ -1,7 +1,12 @@
-import {VerifyEmailSuccess} from '../../pages/VerifyEmailSuccess';
+import {VerifyEmailSuccess} from '../../components/VerifyEmailSuccess';
+import {Toast} from '../../types/common';
 import {useVerifyEmailSuccessPage} from './hook';
 
-export const VerifyEmailSuccessPage = (toast: {success: (message: string) => void}) => {
+export type VerifyEmailSuccessPageProps = {
+  toast: Toast;
+};
+
+export const VerifyEmailSuccessPage = ({toast}: VerifyEmailSuccessPageProps) => {
   const {
     data: {onSuccess},
   } = useVerifyEmailSuccessPage(toast);

@@ -1,4 +1,4 @@
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {ResultRender} from '../types';
 import {OrganizationProductsListResultData} from './types';
 

@@ -1,4 +1,4 @@
-import {AppMiddleware, AppState, UpdateState} from '../../types';
+import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {ResultRender} from '../types';
 import {PositionsFilterResultData} from './types';
 

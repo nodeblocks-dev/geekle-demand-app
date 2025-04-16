@@ -1,8 +1,12 @@
-import {SettingsDeactivatePage} from '../../pages/SettingsDeactivatePage';
-import {AppMiddleware} from '../../types';
+import {SettingsDeactivatePage} from '../../components/SettingsDeactivatePage';
+import {AppMiddleware} from '../../types/common';
 import {useDeactivateAccountPage} from './hook';
 
-export const DeactivateAccountPage = (middleware: AppMiddleware) => {
+export type DeactivateAccountPageProps = {
+  middleware: AppMiddleware;
+};
+
+export const DeactivateAccountPage = ({middleware}: DeactivateAccountPageProps) => {
   const {
     data: {onSubmit},
   } = useDeactivateAccountPage(middleware);

@@ -4,12 +4,12 @@ import {ProductCard, Typography} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import * as ListProductsBlock from '@nodeblocks/frontend-list-products-block';
 
-import {OrganizationTabs} from '../../components/OrganizationTabs';
 import {fallbackImage} from '../../constants';
 import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
 import {CustomOrganization} from '../../types/organization';
 import {ProductCustomFields} from '../../types/product';
+import {OrganizationTabs} from '../../ui-kit/OrganizationTabs';
 import {formatProductsList} from '../../utils/productFormatter';
 export type OrganizationApplicationsProps = {
   organizationProductsCount: number;

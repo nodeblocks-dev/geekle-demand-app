@@ -1,0 +1,28 @@
+.chat-block-container-desktop {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    .nbb-chat {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+    }
+    
+    @media screen and (max-width: 1280px) {
+        display: none;
+    }
+}
+
+.chat-block-container-mobile {
+    display: none;
+
+    @media screen and (max-width: 1280px) {
+        display: block;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+    }
+}

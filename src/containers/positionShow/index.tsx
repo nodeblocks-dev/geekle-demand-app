@@ -1,9 +1,14 @@
-import {LoadingScreen} from '../../components/LoadingScreen';
-import {ApplicationPage} from '../../pages/ApplicationPage';
-import {AppMiddleware, AppState} from '../../types';
+import {ApplicationPage} from '../../components/ApplicationPage';
+import {AppMiddleware, AppState} from '../../types/common';
+import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 import {usePositionShowPage} from './hook';
 
-export const PositionShowPage = (state: AppState, middleware: AppMiddleware) => {
+export type PositionShowPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const PositionShowPage = ({state, middleware}: PositionShowPageProps) => {
   const {
     data: {product, isLoggedIn, onApply, onRedirect, productsCount},
   } = usePositionShowPage(state, middleware);

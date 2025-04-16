@@ -1,9 +1,14 @@
-import {LoadingScreen} from '../../components/LoadingScreen';
-import {OrganiztionApplications} from '../../pages/OrganizationApplications';
-import {AppMiddleware, AppState} from '../../types';
+import {OrganiztionApplications} from '../../components/OrganizationApplications';
+import {AppMiddleware, AppState} from '../../types/common';
+import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 import {useOrganizationProductsListPage} from './hook';
 
-export const OrganizationProductsListPage = (state: AppState, middleware: AppMiddleware) => {
+export type OrganizationProductsListPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const OrganizationProductsListPage = ({state, middleware}: OrganizationProductsListPageProps) => {
   const {
     data: {organizationProductsCount, organization, products, onRedirect, onGetMore},
   } = useOrganizationProductsListPage(state, middleware);

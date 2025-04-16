@@ -5,7 +5,7 @@
 }
 
 .nbb-side-navigation {
-    
+    min-height: calc(100dvh - var(--navbar-height));
     min-width: 200px !important;
 
     @media screen and (min-width: 1280px) {

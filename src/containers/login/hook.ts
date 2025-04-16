@@ -1,5 +1,5 @@
 import {routes} from '../../routes';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {ResultRender} from '../types';
 import {LoginResultData} from './types';

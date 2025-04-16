@@ -1,5 +1,5 @@
 import {errorMessages} from '../../constants';
-import {AppMiddleware, AppState, UpdateState} from '../../types';
+import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {PasswordValidator} from '../../utils/validation/passwordValidator';
 import {ResultRender} from '../types';

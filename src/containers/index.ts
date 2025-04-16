@@ -1,7 +1,10 @@
 export {ChangeEmailSettingsPage} from './changeEmailSettings';
 export {ChangePasswordSettingsPage} from './changePasswordSettings';
+export {MessagesPageContainer, TopicsPageContainer} from './chat';
+export {ClearStateErrors} from './clearStateErrors';
 export {DeactivateAccountPage} from './deactivateAccount';
 export {DeactivateAccountSuccessPage} from './deactivateAccountSuccess';
+export {Effects} from './effects';
 export {ErrorPage} from './error';
 export {HomePage} from './home';
 export {LoginPage} from './login';
@@ -17,7 +20,6 @@ export {ResetPasswordSubmitPage} from './resetPasswordSubmit';
 export {ResetPasswordSuccessPage} from './resetPasswordSuccess';
 export {SignUpPage} from './signUp';
 export {SignUpWizardPage} from './signUpWizard';
-export {TopicsListPage} from './topicsList';
 export {UserSettingsPage} from './userSettings';
 export {UserUpdatePage} from './userUpdate';
 export {VerifyEmailSuccessPage} from './verifyEmailSuccess';

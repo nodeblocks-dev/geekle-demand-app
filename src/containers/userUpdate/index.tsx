@@ -1,8 +1,12 @@
-import {UserUpdatePage as UserUpdateBasePage} from '../../pages/UserUpdatePage';
-import {AppMiddleware} from '../../types';
+import {UserUpdatePage as UserUpdateBasePage} from '../../components/UserUpdatePage';
+import {AppMiddleware} from '../../types/common';
 import {useUserUpdatePage} from './hook';
 
-export const UserUpdatePage = (middleware: AppMiddleware) => {
+export type UserUpdatePageProps = {
+  middleware: AppMiddleware;
+};
+
+export const UserUpdatePage = ({middleware}: UserUpdatePageProps) => {
   const {
     data: {onRedirect},
   } = useUserUpdatePage(middleware);

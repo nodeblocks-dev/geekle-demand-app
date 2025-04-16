@@ -1,12 +1,14 @@
-import {SettingsChangeEmailPage} from '../../pages/SettingsChangeEmailPage';
-import {AppMiddleware, AppState} from '../../types';
+import {SettingsChangeEmailPage} from '../../components/SettingsChangeEmailPage';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useChangeEmailSettingsPage} from './hook';
 
-export const ChangeEmailSettingsPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-  toast: {success: (message: string) => void; error: (message: string) => void},
-) => {
+export type ChangeEmailSettingsPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  toast: Toast;
+};
+
+export const ChangeEmailSettingsPage = ({state, middleware, toast}: ChangeEmailSettingsPageProps) => {
   const {
     data: {onSubmit, email},
   } = useChangeEmailSettingsPage(state, middleware, toast);

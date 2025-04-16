@@ -1,5 +1,5 @@
 import {successMessages} from '../../constants';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {UpdateUser} from '../../types/user';
 import {getErrorMessage} from '../../utils/common';
 import {ResultRender} from '../types';
