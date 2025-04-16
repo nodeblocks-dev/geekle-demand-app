@@ -21,6 +21,7 @@ export const usePositionShowPage = (
         onApply: async () => {},
         onRedirect: () => {},
         productsCount: 0,
+        isUserApplied: false,
       },
     };
   }
@@ -68,11 +69,16 @@ export const usePositionShowPage = (
     });
   };
 
+  const isUserApplied = !!state.order?.lineItems.some(item =>
+    typeof item.product === 'string' ? false : item.product.id === state.product?.id,
+  );
+
   return {
     type: 'render',
     data: {
       product,
       onApply,
+      isUserApplied,
       isLoggedIn: middleware.isLoggedIn(),
       onRedirect: middleware.redirect,
       productsCount: state.organizationProductsCount,

@@ -11,10 +11,12 @@ export const useOrganizationProductsListPage = (
       return;
     }
 
-    await middleware.onGetMoreProducts(
-      state.pagination?.organizationProducts?.nextToken,
-      state.pageSize?.organizationApplicationList,
-    );
+    if (state.organization?.id)
+      await middleware.onGetMoreOrganizationProducts(
+        state.organization.id,
+        state.pagination?.organizationProducts?.nextToken,
+        state.pageSize?.organizationApplicationList,
+      );
   };
 
   return {

@@ -3,7 +3,7 @@ import './styles.css';
 import {Button} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ViewProduct} from '@nodeblocks/frontend-view-product-block';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 
 import {routes} from '../../routes';
 import {ProductCustomFields} from '../../types/product';
@@ -16,10 +16,24 @@ export type ApplicationPageProps = {
   onApply: (product: api.ProductResponse<ProductCustomFields>) => Promise<void>;
   onRedirect: (url: string) => void;
   productsCount: number;
+  isUserApplied: boolean;
 };
 
-export const ApplicationPage = ({product, onApply, isLoggedIn, onRedirect, productsCount}: ApplicationPageProps) => {
+export const ApplicationPage = ({
+  product,
+  onApply,
+  isLoggedIn,
+  onRedirect,
+  productsCount,
+  isUserApplied,
+}: ApplicationPageProps) => {
   const [modal, setModal] = useState<'apply' | 'login' | 'success' | undefined>(undefined);
+  const [isApplied, setIsApplied] = useState(isUserApplied);
+
+  useEffect(() => {
+    setIsApplied(isUserApplied);
+  }, [isUserApplied]);
+
   const productSections = formatProduct(product);
 
   const handleModalClose = () => {
@@ -31,12 +45,16 @@ export const ApplicationPage = ({product, onApply, isLoggedIn, onRedirect, produ
       setModal('login');
       return;
     }
+    if (isApplied) {
+      return;
+    }
     setModal('apply');
   };
 
   const handleApply = async () => {
     await onApply(product);
     setModal('success');
+    setIsApplied(true);
   };
 
   //   const handleInterested = () => {
@@ -84,8 +102,8 @@ export const ApplicationPage = ({product, onApply, isLoggedIn, onRedirect, produ
         {/* <Button size="S" width="full" onClick={handleInterested}>
           興味あり
         </Button> */}
-        <Button size="S" width="full" fill="fill" onClick={handleModalApply}>
-          応募する
+        <Button size="S" width="full" fill="fill" onClick={handleModalApply} isDisabled={isApplied}>
+          {isApplied ? '応募済み' : '応募する'}
         </Button>
       </div>
       <JobApplyModal name={product?.name} open={modal === 'apply'} onApply={handleApply} onClose={handleModalClose} />

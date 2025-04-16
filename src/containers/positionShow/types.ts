@@ -6,4 +6,5 @@ export type PositionShowResultData = {
   onRedirect: (url: string) => void;
   product?: CustomProduct;
   productsCount: number;
+  isUserApplied: boolean;
 };

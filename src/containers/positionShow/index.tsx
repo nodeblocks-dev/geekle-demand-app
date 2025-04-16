@@ -10,7 +10,7 @@ export type PositionShowPageProps = {
 
 export const PositionShowPage = ({state, middleware}: PositionShowPageProps) => {
   const {
-    data: {product, isLoggedIn, onApply, onRedirect, productsCount},
+    data: {product, isLoggedIn, onApply, onRedirect, productsCount, isUserApplied},
   } = usePositionShowPage(state, middleware);
 
   if (!product) {
@@ -24,6 +24,7 @@ export const PositionShowPage = ({state, middleware}: PositionShowPageProps) => 
       onApply={onApply}
       onRedirect={onRedirect}
       productsCount={productsCount}
+      isUserApplied={isUserApplied}
     />
   );
 };
