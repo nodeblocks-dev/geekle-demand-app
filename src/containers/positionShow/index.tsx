@@ -5,7 +5,7 @@ import {usePositionShowPage} from './hook';
 
 export const PositionShowPage = (state: AppState, middleware: AppMiddleware) => {
   const {
-    data: {product, isLoggedIn, onApply, onRedirect, productsCount},
+    data: {product, isLoggedIn, onApply, onRedirect, productsCount, isUserApplied},
   } = usePositionShowPage(state, middleware);
 
   if (!product) {
@@ -19,6 +19,7 @@ export const PositionShowPage = (state: AppState, middleware: AppMiddleware) => 
       onApply={onApply}
       onRedirect={onRedirect}
       productsCount={productsCount}
+      isUserApplied={isUserApplied}
     />
   );
 };
