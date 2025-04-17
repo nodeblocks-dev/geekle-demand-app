@@ -6,7 +6,7 @@ import {fallbackIcon, fallbackImage} from '../constants';
 import {routes} from '../routes';
 import {translations} from '../translations';
 import {ProductCustomFields} from '../types/product';
-import {isTheSameDay, isWithinPreviousDays} from './dateFormatter';
+import {isWithinPreviousDays} from './dateFormatter';
 import {formatCompensation} from './textFormatter';
 
 export const formatProductsList = (
@@ -70,9 +70,7 @@ export const formatProduct = (product: api.ProductResponse<ProductCustomFields>)
     },
     header: {
       chips: [
-        ...(isTheSameDay(product?.createdAt, new Date().toISOString())
-          ? [{color: 'accent' as const, label: '新着'}]
-          : []),
+        ...(isWithinPreviousDays(product?.createdAt, 14) ? [{color: 'accent' as const, label: '新着'}] : []),
         ...(product?.customFields?.supports_remote_work ? [{fill: 'outline' as const, label: 'リモートワーク'}] : []),
       ],
       title: product?.name,

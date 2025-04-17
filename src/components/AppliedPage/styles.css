@@ -6,6 +6,14 @@
     display: flex;
     flex-direction: column;
 
+    .nbb-order-status-canceled {
+        background-color: var(--color-grey-75) !important;
+
+        .nbb-chip {
+            background-color: var( --color-disabled-chip-surface) !important;
+        }
+    }
+
     .applied-orders-header {
         padding: 10px 16px;
         background-color: var(--color-surface-primary);

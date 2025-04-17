@@ -12,6 +12,12 @@ export const formatOrders = (orders: CustomOrder[]) => {
     title: order?.lineItems?.[0]?.productName || '-',
     subtitle: order.organization?.name || '-',
     date: formatDateWithKangi(order.createdAt),
-    status: order.status,
+    status: order.status?.toLowerCase(),
+    statusLabel:
+      order.status?.toLowerCase() === 'canceled'
+        ? '公開は終了しました'
+        : order.status?.toLowerCase() === 'accepted'
+          ? '応募完了'
+          : '',
   }));
 };
