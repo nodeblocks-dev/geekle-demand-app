@@ -7,10 +7,7 @@ export const useOrganizationProductsListPage = (
   middleware: AppMiddleware,
 ): ResultRender<OrganizationProductsListResultData> => {
   const onGetMore = async () => {
-    if (!state.pagination?.organizationProducts?.nextToken || !state.pageSize?.organizationApplicationList) {
-      return;
-    }
-
+    if (!state.pagination?.organizationProducts?.nextToken) return;
     if (state.organization?.id)
       await middleware.onGetMoreOrganizationProducts(
         state.organization.id,
@@ -27,6 +24,7 @@ export const useOrganizationProductsListPage = (
       organization: state.organization,
       products: state.organizationProducts || [],
       onRedirect: middleware.redirect,
+      isLoading: state.isLoading,
     },
   };
 };

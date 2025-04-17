@@ -8,6 +8,7 @@ import {type CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
 import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
 import {CustomOrder} from '../../types/order';
+import {Loader} from '../../ui-kit/Loader';
 import {formatOrders} from '../../utils/orderFormatter';
 
 export type AppliedPageProps = {
@@ -17,6 +18,7 @@ export type AppliedPageProps = {
   onUpdateFilter: (filter: CatalogFilter) => void;
   onRedirect: (url: string) => void;
   onGetMore: () => Promise<void>;
+  isLoading: boolean;
 };
 
 export const AppliedPage = ({
@@ -26,6 +28,7 @@ export const AppliedPage = ({
   onUpdateFilter,
   onRedirect,
   onGetMore,
+  isLoading,
 }: AppliedPageProps) => {
   const {loadMoreRef} = useLoadMore({onGetMore});
 
@@ -54,6 +57,7 @@ export const AppliedPage = ({
       />
       <ListOrder orders={data} hasMore={false} onClickOrder={data => onRedirect(routes.positionId(data.id))} />
       <div ref={loadMoreRef} className="fetch-more-block" />
+      {isLoading && <Loader className="loader-container" />}
     </div>
   );
 };

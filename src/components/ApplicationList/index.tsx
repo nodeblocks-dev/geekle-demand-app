@@ -10,6 +10,7 @@ import {type CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
 import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
 import {ProductCustomFields} from '../../types/product';
+import {Loader} from '../../ui-kit/Loader';
 import {formatProductsList} from '../../utils/productFormatter';
 
 type ApplicationListProps = {
@@ -22,6 +23,7 @@ type ApplicationListProps = {
   onUpdateFilter: (filter: CatalogFilter) => void;
   onRemoveFilter: (filter: CatalogFilter) => void;
   onGetMore: () => Promise<void>;
+  isLoading: boolean;
 };
 
 export default function ApplicationList({
@@ -34,6 +36,7 @@ export default function ApplicationList({
   onGetMore,
   searchText,
   totalCount,
+  isLoading,
 }: ApplicationListProps) {
   const {loadMoreRef} = useLoadMore({onGetMore});
 
@@ -64,6 +67,8 @@ export default function ApplicationList({
       onFilter();
     }
   };
+
+  console.log(searchText);
 
   return (
     <div className="application-list-container">
@@ -107,6 +112,7 @@ export default function ApplicationList({
         </ListProductsBlock.GridLayout>
       </ListProductsBlock.Root>
       <div ref={loadMoreRef} className="fetch-more-block" />
+      {isLoading && <Loader className="loader-container" />}
     </div>
   );
 }

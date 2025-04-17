@@ -3,6 +3,8 @@
     flex: 1;
     background-color: var(--color-surface-secondary);
     width: 100%;
+    display: flex;
+    flex-direction: column;
 
     .applied-orders-header {
         padding: 10px 16px;
@@ -56,5 +58,9 @@
             border-radius: 50%;
             object-fit: cover;
         }
+    }
+
+    .loader-container {
+        margin-bottom: 32px;
     }
 }
