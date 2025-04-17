@@ -176,7 +176,7 @@ export const SkillsInformation = ({
       </Typography>
       <div className="skills-information-form">
         <CheckboxField
-          label="バックエンド技術"
+          label={translations.categories[step as keyof typeof translations.categories]}
           cols={2}
           fill={'fill'}
           onChange={setSelectedSkills}
