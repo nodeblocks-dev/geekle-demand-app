@@ -57,6 +57,8 @@ const invertNavBar = [
 
 const hideFooter = ['topics_list', 'messages_list'];
 
+const disableGlobalLoader = ['positions_list', 'orders', 'organization_products_list'];
+
 const invertBackButtonData = (
   onRedirect: (path: string) => void,
   state: AppState,
@@ -142,7 +144,7 @@ function App() {
             break;
           }
           case 'positions_list': {
-            Page = <PositionsListPage state={state} middleware={middleware} />;
+            Page = <PositionsListPage state={state} middleware={middleware} updateState={updateState} />;
             break;
           }
           case 'positions_filter': {
@@ -162,7 +164,7 @@ function App() {
             break;
           }
           case 'orders': {
-            Page = <OrdersPage state={state} middleware={middleware} />;
+            Page = <OrdersPage state={state} middleware={middleware} updateState={updateState} />;
             break;
           }
           case 'login': {
@@ -280,7 +282,8 @@ function App() {
               onSuccessLogout={middleware.onSuccessLogout}
             />
             <main className={cx('main-container', invertNavBar.includes(state.currentPage) && 'main-container-invert')}>
-              {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
+              {(state.isLoading || state.currentPage === 'launch_screen') &&
+                !disableGlobalLoader.includes(state.currentPage) && <LoadingScreen />}
               {Page}
             </main>
             {!hideFooter.includes(state.currentPage) && (

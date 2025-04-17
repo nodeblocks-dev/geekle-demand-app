@@ -23,11 +23,11 @@ export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn, userName}: Matc
               <span className="material-symbols-outlined">search</span>
               <span>求人検索</span>
             </a>
-            <a key="job-applications" href={routes.applications}>
+            <a key="job-applications" href="https://example-private-company.com">
               <span className="material-symbols-outlined">maps_home_work</span>
               <span>求人掲載したい企業の方</span>
             </a>
-            <a key="profile" href="https://nodeblocks.com/privacy-policy">
+            <a key="profile" href="https://example-private-company.com">
               <span className="material-symbols-outlined">privacy_tip</span>
               <span>プライバシーポリシー</span>
             </a>

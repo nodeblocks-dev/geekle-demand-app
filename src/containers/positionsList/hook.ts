@@ -1,22 +1,25 @@
 import {useCallback, useEffect, useState} from 'react';
 
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {ResultRender} from '../types';
 import {PositionsListResultData} from './types';
 
 type ScrollDirection = 'down' | 'up' | 'none';
 
-export const usePositionsList = (state: AppState, middleware: AppMiddleware): ResultRender<PositionsListResultData> => {
+export const usePositionsList = (
+  state: AppState,
+  middleware: AppMiddleware,
+  updateState: UpdateState,
+): ResultRender<PositionsListResultData> => {
   const [lastScrollPosition, setLastScrollPosition] = useState<number>(0);
 
   const onGetMore = async () => {
-    if (!state.pagination?.products?.nextToken || !state.pageSize?.productsList) {
-      return;
-    }
+    if (!state.pagination?.products?.nextToken) return;
     await middleware.onGetMoreProducts(state.pagination?.products?.nextToken, state.pageSize?.productsList);
   };
 
   const onFilter = async () => {
+    updateState('products', []);
     await middleware.onFilterProducts();
   };
 
@@ -94,11 +97,12 @@ export const usePositionsList = (state: AppState, middleware: AppMiddleware): Re
       products: state.products || [],
       selectedFilters: state.searchFilter?.selectedFilters || [],
       searchText: state.searchFilter?.keyword || '',
-      totalCount: state.pagination?.products?.total || 0,
+      totalCount: state.pagination?.products?.total || state?.products?.length || 0,
       onRedirect: middleware.redirect,
       onFilter: onFilter,
       onUpdateFilter: middleware.onChangeSearchFilter,
       onRemoveFilter: middleware.onRemoveSelectedFilter,
+      isLoading: state.isLoading,
     },
   };
 };
