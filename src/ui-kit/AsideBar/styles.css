@@ -13,7 +13,12 @@
     }
 }
 .profile-icon-container {
+    display: flex;
+    align-items: center;
+
     .profile-icon {
         color: var(--color-object-accent-primary) !important;
-    }
+    };
+
+    border-bottom: 1px solid var(--color-border-low-emphasis);
 }
