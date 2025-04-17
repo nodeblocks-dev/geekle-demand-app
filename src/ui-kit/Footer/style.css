@@ -22,3 +22,14 @@
         }
     }
 }
+
+.nbb-breadcrumb-item {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 70px;
+
+    @media screen and (min-width: 1280px) {
+        max-width: 250px;
+    }
+}
