@@ -68,8 +68,6 @@ export default function ApplicationList({
     }
   };
 
-  console.log(searchText);
-
   return (
     <div className="application-list-container">
       <FilterSearchPanel
