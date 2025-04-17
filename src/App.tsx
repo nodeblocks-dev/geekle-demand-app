@@ -43,6 +43,7 @@ import {ConfirmEmailModal} from './ui-kit/ConfirmEmailModal';
 import {Footer} from './ui-kit/Footer';
 import {LoadingScreen} from './ui-kit/LoadingScreen';
 import {NavBar} from './ui-kit/NavBar';
+import {getBreadcrumbs} from './utils/breadcrumbs';
 import cx from './utils/cx';
 
 const invertNavBar = [
@@ -289,6 +290,7 @@ function App() {
               <Footer
                 includeSpacer={footerSpacerPaths.includes(state.currentPage)}
                 isHideLinks={emptyNavigationPaths.includes(state.currentPage)}
+                breadcrumbs={getBreadcrumbs(window.location.pathname, state)}
               />
             )}
           </React.Fragment>
