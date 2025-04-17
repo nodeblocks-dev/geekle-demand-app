@@ -10,7 +10,7 @@ export type PositionsFilterPageProps = {
 
 export const PositionsFilterPage = ({state, middleware, updateState}: PositionsFilterPageProps) => {
   const {
-    data: {onSelectFilter, onRemoveFilter, selectedFilters, onResetFilter, onRedirect, categories, attributes},
+    data: {onSelectFilter, onRemoveFilter, selectedFilters, onResetFilter, categories, attributes, onFilter},
   } = usePositionsFilterPage(state, middleware, updateState);
 
   return (
@@ -19,9 +19,9 @@ export const PositionsFilterPage = ({state, middleware, updateState}: PositionsF
       onRemoveFilter={onRemoveFilter}
       selectedFilters={selectedFilters}
       onResetFilter={onResetFilter}
-      onRedirect={onRedirect}
       categories={categories}
       attributes={attributes}
+      onFilter={onFilter}
     />
   );
 };

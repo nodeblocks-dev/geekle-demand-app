@@ -9,5 +9,5 @@ export type PositionsFilterResultData = {
   onSelectFilter: (filter: CatalogFilter) => void;
   onRemoveFilter: (filter: CatalogFilter) => void;
   onResetFilter: () => void;
-  onRedirect: (url: string) => void;
+  onFilter: () => void;
 };
