@@ -59,6 +59,7 @@ export const formatProductListForHomePage = (
 };
 
 export const formatProduct = (product: api.ProductResponse<ProductCustomFields>): ViewProductSections => {
+  console.log(product?.organization);
   return {
     organization: {
       organizationName: product?.organization?.name,

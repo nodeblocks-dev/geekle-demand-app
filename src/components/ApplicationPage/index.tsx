@@ -88,7 +88,12 @@ export const ApplicationPage = ({
                     defaultBlocks={{
                       ...contentBlocksRest,
                       CompanyBanner: (props: CompanyBannerProps) => (
-                        <CompanyBanner {...props} productsCount={productsCount} />
+                        <CompanyBanner
+                          {...props}
+                          productsCount={productsCount}
+                          companyName={product?.organization?.name || ''}
+                          logo={product?.organization?.logoImageUri || ''}
+                        />
                       ),
                     }}
                   />
