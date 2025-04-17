@@ -1,13 +1,14 @@
 import ApplicationList from '../../components/ApplicationList';
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {usePositionsList} from './hook';
 
 export type PositionsListPageProps = {
   state: AppState;
   middleware: AppMiddleware;
+  updateState: UpdateState;
 };
 
-export const PositionsListPage = ({state, middleware}: PositionsListPageProps) => {
+export const PositionsListPage = ({state, middleware, updateState}: PositionsListPageProps) => {
   const {
     data: {
       products,
@@ -19,8 +20,9 @@ export const PositionsListPage = ({state, middleware}: PositionsListPageProps) =
       onUpdateFilter,
       onRemoveFilter,
       onGetMore,
+      isLoading,
     },
-  } = usePositionsList(state, middleware);
+  } = usePositionsList(state, middleware, updateState);
 
   return (
     <ApplicationList
@@ -33,6 +35,7 @@ export const PositionsListPage = ({state, middleware}: PositionsListPageProps) =
       onUpdateFilter={onUpdateFilter}
       onRemoveFilter={onRemoveFilter}
       onGetMore={onGetMore}
+      isLoading={isLoading}
     />
   );
 };

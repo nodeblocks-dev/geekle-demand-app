@@ -1,16 +1,19 @@
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {ResultRender} from '../types';
 import {OrdersResultData} from './types';
 
-export const useOrdersPage = (state: AppState, middleware: AppMiddleware): ResultRender<OrdersResultData> => {
+export const useOrdersPage = (
+  state: AppState,
+  middleware: AppMiddleware,
+  updateState: UpdateState,
+): ResultRender<OrdersResultData> => {
   const onGetMore = async () => {
-    if (!state.pagination?.orders?.nextToken || !state.pageSize?.ordersList) {
-      return;
-    }
+    if (!state.pagination?.orders?.nextToken) return;
     await middleware.onGetMoreOrders(state.pagination?.orders?.nextToken, state.pageSize?.ordersList);
   };
 
   const onFilter = async () => {
+    updateState('ordersList', []);
     await middleware.onFilterOrders();
   };
 
@@ -23,6 +26,7 @@ export const useOrdersPage = (state: AppState, middleware: AppMiddleware): Resul
       onUpdateFilter: middleware.onChangeSearchFilter,
       searchText: state.searchFilter?.keyword || '',
       onRedirect: middleware.redirect,
+      isLoading: state.isLoading,
     },
   };
 };

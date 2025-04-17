@@ -9,14 +9,17 @@ import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
 import {CustomOrganization} from '../../types/organization';
 import {ProductCustomFields} from '../../types/product';
+import {Loader} from '../../ui-kit/Loader';
 import {OrganizationTabs} from '../../ui-kit/OrganizationTabs';
 import {formatProductsList} from '../../utils/productFormatter';
+
 export type OrganizationApplicationsProps = {
   organizationProductsCount: number;
   organization: CustomOrganization;
   products: api.ProductResponse<ProductCustomFields>[];
   onRedirect: (url: string) => void;
   onGetMore: () => Promise<void>;
+  isLoading: boolean;
 };
 
 export const OrganiztionApplications = ({
@@ -25,6 +28,7 @@ export const OrganiztionApplications = ({
   products,
   onRedirect,
   onGetMore,
+  isLoading,
 }: OrganizationApplicationsProps) => {
   const {loadMoreRef} = useLoadMore({onGetMore});
   const data = formatProductsList(products, onRedirect);
@@ -74,6 +78,7 @@ export const OrganiztionApplications = ({
         </ListProductsBlock.GridLayout>
       </ListProductsBlock.Root>
       <div ref={loadMoreRef} className="fetch-more-block" />
+      {isLoading && <Loader className="loader-container" />}
     </div>
   );
 };

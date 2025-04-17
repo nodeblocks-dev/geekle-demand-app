@@ -12,4 +12,5 @@ export type PositionsListResultData = {
   onUpdateFilter: (filter: CatalogFilter) => void;
   onRemoveFilter: (filter: CatalogFilter) => void;
   onGetMore: () => Promise<void>;
+  isLoading: boolean;
 };

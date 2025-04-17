@@ -9,4 +9,5 @@ export type OrdersResultData = {
   searchText: string;
   onRedirect: (url: string) => void;
   onGetMore: () => Promise<void>;
+  isLoading: boolean;
 };

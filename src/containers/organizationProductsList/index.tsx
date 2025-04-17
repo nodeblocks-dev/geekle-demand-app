@@ -10,7 +10,7 @@ export type OrganizationProductsListPageProps = {
 
 export const OrganizationProductsListPage = ({state, middleware}: OrganizationProductsListPageProps) => {
   const {
-    data: {organizationProductsCount, organization, products, onRedirect, onGetMore},
+    data: {organizationProductsCount, organization, products, onRedirect, onGetMore, isLoading},
   } = useOrganizationProductsListPage(state, middleware);
 
   if (!organization) {
@@ -24,6 +24,7 @@ export const OrganizationProductsListPage = ({state, middleware}: OrganizationPr
       products={products}
       onRedirect={onRedirect}
       onGetMore={onGetMore}
+      isLoading={isLoading}
     />
   );
 };

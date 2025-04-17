@@ -7,4 +7,5 @@ export type OrganizationProductsListResultData = {
   products: CustomProduct[];
   onRedirect: (url: string) => void;
   onGetMore: () => Promise<void>;
+  isLoading: boolean;
 };
