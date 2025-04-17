@@ -129,17 +129,21 @@ export const ProductDescriptionDetailBlock: React.FC<ProductDescriptionDetailBlo
   className,
   value,
   extraValue,
+  logo,
 }) => {
   return (
     <div className={`nbb-description-detail-block ${className}`}>
-      <Typography type="div" className={'nbb-description-detail-value'}>
-        {value}
-      </Typography>
-      {extraValue && (
+      <img src={logo} alt="logo" />
+      <div>
         <Typography type="div" className={'nbb-description-detail-value'}>
-          {extraValue}
+          {value}
         </Typography>
-      )}
+        {extraValue && (
+          <Typography type="div" className={'nbb-description-detail-value'}>
+            {extraValue}
+          </Typography>
+        )}
+      </div>
     </div>
   );
 };
@@ -148,15 +152,17 @@ export type CompanyBannerProps = {
   companyName: string;
   link: string;
   productsCount?: number;
+  logo?: string;
 };
 
-export const CompanyBanner: React.FC<CompanyBannerProps> = ({companyName, link, productsCount}) => {
+export const CompanyBanner: React.FC<CompanyBannerProps> = ({companyName, link, productsCount, logo}) => {
   return (
     <a className="nbb-company-banner" href={link}>
       <ProductDescriptionDetailBlock
         className="nbb-description-detail-border nbb-description-detail-rounded nbb-description-detail-padding-x nbb-description-detail-padding-y"
         value={companyName}
         extraValue={productsCount ? `募集中 : ${productsCount}件` : undefined}
+        logo={logo}
       />
     </a>
   );

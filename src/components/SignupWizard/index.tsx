@@ -1,6 +1,6 @@
 import './styles.css';
 
-import {Button} from '@basaldev/blocks-frontend-framework';
+import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {BasicInformation} from '@nodeblocks/frontend-basic-information-block';
 import React, {useState} from 'react';
@@ -9,6 +9,13 @@ import {prefectures} from '../../constants';
 import {routes, SignUpWizardRoutes} from '../../routes';
 import {UpdateUser, UserCustomFields} from '../../types/user';
 import {ProgressBar} from '../../ui-kit/ProgressBar';
+import {
+  validateAddress,
+  validateName,
+  validatePhoneNumber,
+  validatePostalCode,
+  ValidationResult,
+} from '../../utils/validation/common';
 import {ExperienceInformation, SalaryInformation, SkillsInformation} from './blocks';
 
 export type SignupWizardValues = {
@@ -54,7 +61,22 @@ const stepsMapUpdate: Partial<Record<SignUpWizardRoutes, number>> = {
   salary: 3,
 };
 
+const validateMap: Record<keyof SignupWizardValues['basic'], (value: string) => ValidationResult> = {
+  FuriganaInput: validateName,
+  NameInput: validateName,
+  PostalCodeInput: validatePostalCode,
+  PrefectureSelect: validateAddress,
+  CityInput: validateAddress,
+  AddressInput: validateAddress,
+  PhoneInput: validatePhoneNumber,
+};
+
 export function SignupWizard({onUpdate, user, page, onRedirect, categories, attributes, isUpdate}: SignupWizardProps) {
+  const [error, setError] = useState<{key: string; message: string}>({
+    key: '',
+    message: '',
+  });
+
   const [inputValues, setInputValues] = useState<SignupWizardValues['basic']>({
     NameInput: '',
     FuriganaInput: '',
@@ -64,8 +86,24 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
     AddressInput: '',
     PhoneInput: '',
   });
+
   const onSubmitBasicInfo = async (data: unknown) => {
     const values = data as SignupWizardValues['basic'];
+
+    let error = {key: '', message: ''};
+    const validationResults = Object.entries(validateMap).some(([key, validator]) => {
+      const result = validator(values[key as keyof SignupWizardValues['basic']]);
+      if (!result.isValid) {
+        error = {key, message: result.errorMessage ?? ''};
+      }
+      return !result.isValid;
+    });
+
+    if (validationResults) {
+      setError(error);
+      return;
+    }
+
     const res = await onUpdate({
       name: values.NameInput,
       postalCode: values.PostalCodeInput,
@@ -195,6 +233,7 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
                   ...defaultBlocks.blocks,
                   SubmitButton: () => (
                     <div className="signup-wizard-button-container">
+                      {error.message && <Typography color="error">{error.message}</Typography>}
                       <Button type="submit" width="full" fill="fill" isDisabled={isBaseInfoNextButtonDisabled}>
                         {isUpdate ? '保存' : '次へ'}
                       </Button>

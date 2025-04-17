@@ -55,7 +55,13 @@ export const AppliedPage = ({
         onSearchChange={onSearchChange}
         searchPlaceholder="社名など、フリーワードで検索"
       />
-      <ListOrder orders={data} hasMore={false} onClickOrder={data => onRedirect(routes.positionId(data.id))} />
+      <ListOrder
+        orders={data}
+        hasMore={false}
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        //@ts-ignore
+        onClickOrder={data => (!data.isActive ? undefined : onRedirect(routes.positionId(data.id)))}
+      />
       <div ref={loadMoreRef} className="fetch-more-block" />
       {isLoading && <Loader className="loader-container" />}
     </div>

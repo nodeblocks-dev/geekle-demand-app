@@ -84,7 +84,7 @@ export type ApplicationListFilterProps = {
   onSelectFilter: (filter: CatalogFilter) => void;
   onRemoveFilter: (filter: CatalogFilter) => void;
   onResetFilter: () => void;
-  onRedirect: (url: string) => void;
+  onFilter: () => void;
 };
 
 export const ApplicationListFilter = ({
@@ -92,13 +92,10 @@ export const ApplicationListFilter = ({
   onRemoveFilter,
   selectedFilters,
   onResetFilter,
-  onRedirect,
   categories,
   attributes,
+  onFilter,
 }: ApplicationListFilterProps) => {
-  const handleRedirect = (url: string) => () => {
-    onRedirect(url);
-  };
   const options = useMemo(() => {
     const skills = attributes?.find(attribute => attribute.name === skills_name);
 
@@ -201,7 +198,7 @@ export const ApplicationListFilter = ({
         resetButtonLabel="条件解除"
         submitButtonLabel="検索"
         onResetFilters={onResetFilter}
-        onApplyFilters={handleRedirect(routes.positions)}
+        onApplyFilters={onFilter}
         onCheckboxSelected={onCheckboxSelected}
       >
         {/* eslint-disable-next-line @typescript-eslint/no-unused-vars */}

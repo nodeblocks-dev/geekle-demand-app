@@ -1,3 +1,4 @@
+import {routes} from '../../routes';
 import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {ResultRender} from '../types';
 import {PositionsFilterResultData} from './types';
@@ -16,6 +17,11 @@ export const usePositionsFilterPage = (
     });
   };
 
+  const onFilter = () => {
+    updateState('products', []);
+    middleware.redirect(routes.positions);
+  };
+
   return {
     type: 'render',
     data: {
@@ -25,7 +31,7 @@ export const usePositionsFilterPage = (
       attributes: state.attributes || [],
       onSelectFilter: middleware.onSelectFilter,
       onRemoveFilter: middleware.onRemoveSelectedFilter,
-      onRedirect: middleware.redirect,
+      onFilter,
     },
   };
 };
