@@ -56,7 +56,7 @@ export const OrganiztionApplications = ({
         </Typography>
       </div>
       <ListProductsBlock.Root>
-        <ListProductsBlock.GridLayout data={data}>
+        <ListProductsBlock.GridLayout data={[...data]?.slice(0, 1)}>
           {({defaultBlocks}) => {
             return {
               blocks: {
