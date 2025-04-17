@@ -169,7 +169,7 @@ export const SkillsInformation = ({
   return (
     <div className="skills-information-container">
       <Typography className="experience-information-title" weight="bold" size="2XL">
-        {translations.categories[step as keyof typeof translations.categories]}
+        スキル ({translations.categories[step as keyof typeof translations.categories]})
       </Typography>
       <Typography className="experience-information-subtitle" weight="bold" size="S">
         お持ちのスキルを選択してください
