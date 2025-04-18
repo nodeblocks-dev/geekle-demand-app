@@ -7,7 +7,6 @@ import {serviceEndpoints} from './constants/env';
 import {
   ChangeEmailSettingsPage,
   ChangePasswordSettingsPage,
-  ClearStateErrors,
   DeactivateAccountPage,
   DeactivateAccountSuccessPage,
   Effects,
@@ -237,14 +236,9 @@ function App() {
             }
           : undefined;
 
-        const onClearErrors = () => {
-          updateState('errors', []);
-        };
-
         return (
           <React.Fragment>
-            {window && <Effects toast={toast} state={state} middleware={middleware} />}
-            <ClearStateErrors currentPage={state.currentPage} onClear={onClearErrors} />
+            {window && <Effects toast={toast} state={state} middleware={middleware} updateState={updateState} />}
             {state.sessionState?.userId && state.loggedInUser && !state.loggedInUser?.emailVerified && (
               <ConfirmEmailModal open={true} email={state.loggedInUser?.email || ''} />
             )}

@@ -1,14 +1,15 @@
-import {useEffect} from 'react';
+import {useEffect, useRef, useState} from 'react';
 
 import {successMessages} from '../../constants';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {Toast} from '../../types/common';
 
 type EffectsProps = {
   state: AppState;
   middleware: AppMiddleware;
   toast: Toast;
+  updateState: UpdateState;
 };
 
 const ignoreErrorPaths = [
@@ -25,19 +26,30 @@ const ignoreErrorPaths = [
   'deactivate_account_success',
 ];
 
-export function Effects({toast, state, middleware}: EffectsProps) {
-  const path = window?.location?.pathname || '';
+export function Effects({toast, state, middleware, updateState}: EffectsProps) {
+  const updateStateRef = useRef(updateState);
+  const [page, setPage] = useState(state.currentPage);
   const success = toast.success;
   const errors = state.errors;
 
   useEffect(() => {
+    const path = window?.location?.pathname || '';
     if (path.includes('settings/verify-change-email-success')) {
       success(successMessages.VERIFY_EMAIL_SUCCESS);
     }
-  }, [success, path]);
+  }, [success]);
 
   useEffect(() => {
-    if (errors.length > 0 && !ignoreErrorPaths.includes(state.currentPage)) {
+    if (errors?.length) {
+      updateStateRef.current('errors', []);
+    }
+    if (!errors?.length) {
+      setPage(state.currentPage);
+    }
+  }, [state.currentPage, errors]);
+
+  useEffect(() => {
+    if (errors.length > 0 && !ignoreErrorPaths.includes(page)) {
       //todo: fix type error
       //@ts-expect-error bad response typing
       const notFoundError = errors.find(({error}) => error?.response?.data?.code?.toLowerCase() === 'not_found');
@@ -48,8 +60,9 @@ export function Effects({toast, state, middleware}: EffectsProps) {
       if (unexpectedError) {
         middleware.redirect(routes.errorPage('unexpected'));
       }
+      updateStateRef.current('errors', []);
     }
-  }, [errors, middleware, state.currentPage]);
+  }, [errors, middleware, page]);
 
   return <></>;
 }
