@@ -8,7 +8,7 @@ export const useOrdersPage = (
   updateState: UpdateState,
 ): ResultRender<OrdersResultData> => {
   const onGetMore = async () => {
-    if (!state.pagination?.orders?.nextToken) return;
+    if (!state.pagination?.orders?.nextToken || state.isLoading) return;
     await middleware.onGetMoreOrders(state.pagination?.orders?.nextToken, state.pageSize?.ordersList);
   };
 
