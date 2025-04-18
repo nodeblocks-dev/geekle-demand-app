@@ -5,6 +5,7 @@ import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ViewProduct} from '@nodeblocks/frontend-view-product-block';
 import {useEffect, useState} from 'react';
 
+import {fallbackImage} from '../../constants';
 import {routes} from '../../routes';
 import {ProductCustomFields} from '../../types/product';
 import {formatProduct} from '../../utils/productFormatter';
@@ -35,6 +36,8 @@ export const ApplicationPage = ({
   }, [isUserApplied]);
 
   const productSections = formatProduct(product);
+
+  console.log('productSections', productSections);
 
   const handleModalClose = () => {
     setModal(undefined);
@@ -92,7 +95,7 @@ export const ApplicationPage = ({
                           {...props}
                           productsCount={productsCount}
                           companyName={product?.organization?.name || ''}
-                          logo={product?.organization?.logoImageUri || ''}
+                          logo={product?.organization?.logoImageUri || fallbackImage}
                         />
                       ),
                     }}
