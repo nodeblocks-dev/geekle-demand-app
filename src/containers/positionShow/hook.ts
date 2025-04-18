@@ -63,7 +63,7 @@ export const usePositionShowPage = (
         {
           productId: product.id,
           quantity: 1,
-          variantId: product.id,
+          variantId: product.variants?.[0]?.id || '',
         },
       ],
     });
