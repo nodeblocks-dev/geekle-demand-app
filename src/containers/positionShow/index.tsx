@@ -14,12 +14,13 @@ export const PositionShowPage = ({state, middleware}: PositionShowPageProps) => 
     data: {product, isLoggedIn, onApply, onRedirect, productsCount, isUserApplied},
   } = usePositionShowPage(state, middleware);
 
+  if (!product) {
+    return <LoadingScreen />;
+  }
+
   if (product?.publication?.status !== 'ACTIVE') {
     middleware.redirect(routes.errorPage('notFound'));
     return null;
-  }
-  if (!product) {
-    return <LoadingScreen />;
   }
 
   return (
