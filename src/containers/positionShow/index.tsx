@@ -1,4 +1,5 @@
 import {ApplicationPage} from '../../components/ApplicationPage';
+import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 import {usePositionShowPage} from './hook';
@@ -13,6 +14,10 @@ export const PositionShowPage = ({state, middleware}: PositionShowPageProps) => 
     data: {product, isLoggedIn, onApply, onRedirect, productsCount, isUserApplied},
   } = usePositionShowPage(state, middleware);
 
+  if (product?.publication?.status !== 'ACTIVE') {
+    middleware.redirect(routes.errorPage('notFound'));
+    return null;
+  }
   if (!product) {
     return <LoadingScreen />;
   }
