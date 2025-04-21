@@ -37,8 +37,6 @@ export const ApplicationPage = ({
 
   const productSections = formatProduct(product);
 
-  console.log('productSections', productSections);
-
   const handleModalClose = () => {
     setModal(undefined);
   };
