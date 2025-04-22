@@ -23,7 +23,7 @@ export const translations = {
   },
   skills: {
     backend_engineer: 'バックエンド技術',
-    data_scientist: 'データサイエンティスト技術',
+    data_scientist: 'データサイエンス技術',
     database_engineer: 'データベース技術',
     devops_engineer: 'DevOps技術',
     frontend_engineer: 'フロントエンド技術',
