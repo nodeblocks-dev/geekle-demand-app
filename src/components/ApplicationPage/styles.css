@@ -58,6 +58,12 @@
 
     .nbb-description-detail-block {
         display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nbb-description-detail-block-banner {
+        display: flex;
         flex-direction: row;
         gap: 16px;
     }

@@ -132,7 +132,7 @@ export const ProductDescriptionDetailBlock: React.FC<ProductDescriptionDetailBlo
   logo,
 }) => {
   return (
-    <div className={`nbb-description-detail-block ${className}`}>
+    <div className={`nbb-description-detail-block ${className} nbb-description-detail-block-banner`}>
       <img src={logo} alt="logo" />
       <div>
         <Typography type="div" className={'nbb-description-detail-value'}>
