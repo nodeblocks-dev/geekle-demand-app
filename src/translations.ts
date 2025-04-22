@@ -21,4 +21,15 @@ export const translations = {
     mobile_app: 'モバイルアプリ',
     data_science: 'データサイエンス',
   },
+  skills: {
+    backend_engineer: 'バックエンド技術',
+    data_scientist: 'データサイエンティスト技術',
+    database_engineer: 'データベース技術',
+    devops_engineer: 'DevOps技術',
+    frontend_engineer: 'フロントエンド技術',
+    full_stack_engineer: 'フルスタック技術',
+    mobile_engineer: 'モバイル技術',
+    qa_engineer: 'QA技術',
+    security_engineer: 'セキュリティ技術',
+  },
 };
