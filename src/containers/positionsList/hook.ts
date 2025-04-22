@@ -14,7 +14,8 @@ export const usePositionsList = (
   const [lastScrollPosition, setLastScrollPosition] = useState<number>(0);
 
   const onGetMore = async () => {
-    if (!state.pagination?.products?.nextToken || state.isLoading) return;
+    if (!state.pagination?.products?.nextToken || state.isLoading || !state?.products?.length) return;
+    console.log('onGetMore --------------');
     await middleware.onGetMoreProducts(state.pagination?.products?.nextToken, state.pageSize?.productsList);
   };
 
