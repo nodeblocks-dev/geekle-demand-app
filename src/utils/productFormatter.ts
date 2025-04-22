@@ -17,7 +17,7 @@ export const formatProductsList = (
     return {
       labels: {
         chips: {
-          ...(isWithinPreviousDays(product?.createdAt, 14) ? {newProduct: '新着'} : {}),
+          ...(isWithinPreviousDays(product?.publication?.since || product?.createdAt, 14) ? {newProduct: '新着'} : {}),
           ...(product.customFields?.supports_remote_work ? {remoteWork: 'リモートワーク'} : {}),
         },
         tags: {
@@ -70,7 +70,9 @@ export const formatProduct = (product: api.ProductResponse<ProductCustomFields>)
     },
     header: {
       chips: [
-        ...(isWithinPreviousDays(product?.createdAt, 14) ? [{color: 'accent' as const, label: '新着'}] : []),
+        ...(isWithinPreviousDays(product?.publication?.since || product?.createdAt, 14)
+          ? [{color: 'accent' as const, label: '新着'}]
+          : []),
         ...(product?.customFields?.supports_remote_work ? [{fill: 'outline' as const, label: 'リモートワーク'}] : []),
       ],
       title: product?.name,
