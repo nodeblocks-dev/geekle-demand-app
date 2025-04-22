@@ -15,8 +15,8 @@ export type OrganizationPageProps = {
 };
 
 const labels = {
-  companyAbout: '企業について',
-  companyActivities: '事業内容',
+  companyAbout: '事業内容',
+  companyActivities: '企業について',
   companyRegisteredInformation: '企業情報',
 };
 
@@ -37,7 +37,18 @@ export const OrganizationPage = ({organizationProductsCount, organization, onRed
           onRedirect={handleRedirect}
         />
       )}
-      <ViewOrganization data={data} labels={labels} />
+      <ViewOrganization
+        data={data}
+        labels={labels}
+        blockOrder={[
+          'companyBanner',
+          'companyName',
+          'tags',
+          'businessActivities',
+          'aboutCompany',
+          'corporateInformation',
+        ]}
+      />
     </div>
   );
 };
