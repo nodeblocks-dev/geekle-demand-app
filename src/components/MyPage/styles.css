@@ -4,12 +4,12 @@
     background-color: var(--color-surface-secondary);
 
     .my-page-header-title {
-        display: none;
+        margin-bottom: 16px;
+
         @media screen and (min-width: 1280px) {
             display: block;
             width: var(--page-width);
             margin: 0 auto;
-            margin-bottom: 16px;
         }
     }
     
