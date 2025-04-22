@@ -20,8 +20,8 @@ export const SettingsDeactivatePage = ({onSubmit}: SettingsDeactivatePageProps) 
         </Typography>
         <Typography size="M">
           退会すると、ご登録いただいたプロフィール情報、応募情報、企業とのメッセージのやりとりなど、Geekleに保存されている全てのデータが削除されます。
-          一度削除されたデータは復旧できませんので、ご注意ください。
         </Typography>
+        <Typography size="M">一度削除されたデータは復旧できませんので、ご注意ください。</Typography>
       </div>
       <Button type="submit" fill="fill" width="full">
         退会する
