@@ -58,7 +58,8 @@
 
     .nbb-description-detail-block {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
+        gap: 16px;
     }
 
     .application-page-footer {
