@@ -36,7 +36,7 @@ export const successMessages = {
   ACCOUNT_CREATED: 'アカウント作成が完了しました',
   NAME_CHANGED: 'プロフィール名の変更が完了しました。',
   EMAIL_CHANGED_REQUESTED: '確認メールを送信しました。',
-  PASSWORD_CHANGED: 'パスワードの変更が完了しました。',
+  PASSWORD_CHANGED: 'パスワードを変更しました。',
   PASSWORD_RESET_REQUESTED: '再設定用のURLを記載したメールを送信しました',
 };
 
