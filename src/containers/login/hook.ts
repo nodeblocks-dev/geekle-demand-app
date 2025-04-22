@@ -8,7 +8,7 @@ export const useLoginPage = (state: AppState, middleware: AppMiddleware): Result
   const onLogin = async (email: string, password: string) => {
     const result = await middleware.onActionLogin({email, password});
     if (result?.ok) {
-      middleware.onSuccessLogin(state.intendedUrl || routes.applications);
+      middleware.onSuccessLogin(state.intendedUrl || routes.page);
       return;
     }
     //todo: fix types
