@@ -27,7 +27,7 @@ export const SettingsChangeEmailPage = ({email, onSubmit}: SettingsChangeEmailPa
         <Typography size="S" weight="bold">
           新しいメールアドレス
         </Typography>
-        <InputText name="email" placeholder="新しいメールアドレスを入力してください" />
+        <InputText name="email" placeholder="新しいメールアドレスを入力" />
       </div>
       <Button fill="fill" width="full" type="submit">
         メールアドレスを変更
