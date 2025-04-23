@@ -104,7 +104,7 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
           GotoSignIn: {
             content: (
               <div onClick={handleRedirect(routes.signIn)}>
-                <Typography>
+                <Typography color="mid-emphasis">
                   すでに会員の方はこちらから<Typography color="brand">ログイン</Typography>
                 </Typography>
               </div>
