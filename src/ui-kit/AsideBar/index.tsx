@@ -9,11 +9,18 @@ import {routes} from '../../routes';
 export type MatchingAppSideNavigationProps = {
   isMenuOpen: boolean;
   isLoggedIn: boolean;
-  setIsMenuOpen: (isOpen: boolean) => void;
   userName?: string;
+  setIsMenuOpen: (isOpen: boolean) => void;
+  onLogout: () => void;
 };
 
-export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn, userName}: MatchingAppSideNavigationProps) => {
+export const AsideBar = ({
+  isMenuOpen,
+  setIsMenuOpen,
+  isLoggedIn,
+  userName,
+  onLogout,
+}: MatchingAppSideNavigationProps) => {
   return (
     <SideNavigation isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen}>
       <SideNavigation.Items>
@@ -55,7 +62,7 @@ export const AsideBar = ({isMenuOpen, setIsMenuOpen, isLoggedIn, userName}: Matc
               <span className="material-symbols-outlined">settings</span>
               <span>設定</span>
             </a>
-            <a key="logout" href={routes.logout}>
+            <a key="logout" onClick={onLogout} href={'#'}>
               <span className="material-symbols-outlined">logout</span>
               <span>ログアウト</span>
             </a>

@@ -1,7 +1,7 @@
 import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
-import {PasswordValidator} from '../../utils/validation/passwordValidator';
+import {validatePassword} from '../../utils/validation/common';
 import {ResultRender} from '../types';
 import {ChangePasswordSettingsResultData} from './types';
 
@@ -17,9 +17,14 @@ export const useChangePasswordSettingsPage = (
       return;
     }
 
-    const passwordValidationResult = new PasswordValidator(repeatPassword).validate(newPassword);
-    if (!passwordValidationResult.isValid) {
-      toast.error(passwordValidationResult.errors[0]);
+    if (!password) {
+      toast.error(errorMessages.PASSWORD_INVALID);
+      return;
+    }
+
+    const {isValid: isValidNew, errorMessage: errorMessageNew} = validatePassword(newPassword, repeatPassword);
+    if (!isValidNew) {
+      toast.error(errorMessageNew || errorMessages.PASSWORD_INVALID);
       return;
     }
 

@@ -46,6 +46,8 @@ export const SettingsChangePasswordPage = ({onSubmit}: SettingsChangePasswordPag
     onSubmit(value.oldPassword, value.newPassword, value.repeatPassword);
   };
 
+  const isDisabled = !value.oldPassword || !value.newPassword || !value.repeatPassword;
+
   return (
     <form className="settings-change-password-page" onSubmit={handleSubmit}>
       <div className="settings-change-password-page-old-password">
@@ -78,7 +80,7 @@ export const SettingsChangePasswordPage = ({onSubmit}: SettingsChangePasswordPag
         placeholder="新しいパスワードを再入力"
         inputType="password"
       />
-      <Button type="submit" fill="fill" width="full">
+      <Button type="submit" fill="fill" width="full" isDisabled={isDisabled}>
         パスワードを変更
       </Button>
     </form>

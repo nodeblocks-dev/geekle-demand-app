@@ -13,7 +13,7 @@ export class PasswordValidator extends StringValidator {
         message: validationErrors.PASSWORD_TOO_LONG(24),
       },
       regex: {
-        value: /^(?=.*[0-9])(?=.*[a-z]).+$/,
+        value: /^[a-zA-Z0-9!@#$%^&*()_+\-=]+$/,
         message: validationErrors.PASSWORD_INVALID,
       },
     });

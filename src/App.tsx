@@ -236,6 +236,14 @@ function App() {
             }
           : undefined;
 
+        const onLogOut = async () => {
+          await middleware.onActionLogout();
+          middleware.redirect(routes.logout);
+          updateState('loggedInUser', undefined);
+          updateState('sessionState', undefined);
+          updateState('pagination', undefined);
+        };
+
         return (
           <React.Fragment>
             {window && <Effects toast={toast} state={state} middleware={middleware} updateState={updateState} />}
@@ -262,6 +270,7 @@ function App() {
               setIsMenuOpen={onToggleMenu}
               isLoggedIn={isLoggedIn}
               userName={state.loggedInUser?.name || ''}
+              onLogout={onLogOut}
             />
             <NavBar
               onToggleMenu={onToggleMenu}
@@ -271,7 +280,7 @@ function App() {
               isLoggedIn={isLoggedIn}
               email={state.loggedInUser?.email || ''}
               name={state.loggedInUser?.name || ''}
-              onLogout={middleware.onActionLogout}
+              onLogout={onLogOut}
               onRedirect={middleware.redirect}
               onSuccessLogout={middleware.onSuccessLogout}
             />
