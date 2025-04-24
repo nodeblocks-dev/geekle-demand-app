@@ -40,7 +40,7 @@
     "@nodeblocks/frontend-signup-block": "0.0.3",
     "@nodeblocks/frontend-view-organization-block": "0.0.4",
     "@nodeblocks/frontend-view-product-block": "0.0.4",
-    "@nodeblocks/matching-app-domain": "0.0.21",
+    "@nodeblocks/matching-app-domain": "0.0.22",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-toastify": "^11.0.5"
