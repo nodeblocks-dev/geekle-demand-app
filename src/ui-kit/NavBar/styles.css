@@ -1,4 +1,4 @@
-.nbb-navbar {
+#root .nbb-navbar {
     border-bottom: 1px solid var(--color-border-low-emphasis);
 
     .left-element {

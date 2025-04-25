@@ -2,7 +2,7 @@
     padding-top: 80px;
 }
 
-.nbb-footer {
+#root .nbb-footer {
     flex-shrink: 0;
     width: 100%;
     @media screen and (min-width: 1280px) {
@@ -13,12 +13,12 @@
         gap: 12px;
 
         p {
-            margin: 0px !important;
+            margin: 0px;
             vertical-align: bottom;
         }
 
         > :nth-child(2) {
-            margin-left: auto !important;
+            margin-left: auto;
         }
     }
 }
