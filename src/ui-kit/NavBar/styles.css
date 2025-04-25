@@ -18,10 +18,20 @@
             }
         }
     }
+
+    .nav-bar-button {
+        padding: 9px 10px;
+
+        @media screen and (min-width: 1280px) {
+            padding: 9px 24px;
+        }
+    }
     
     .nav-menu-button-mobile {
+        margin-left: 16px;
         @media screen and (min-width: 1280px) {
-           display: none;
+            display: none;
+            margin-left: 0px;
         }
     }
     .popover-nav-menu-user-avatar {
@@ -72,7 +82,7 @@
     .nav-right-item-container-logged-out {
         display: flex;
         align-items: center;
-        gap: 24px;
+        gap: 8px;
         flex-direction: row;
         .link-container {
             display: none;

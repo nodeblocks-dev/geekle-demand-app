@@ -103,10 +103,16 @@ export const NavBar = ({
                   <span>プライバシーポリシー</span>
                 </a>
               </div>
-              <Button size="XS" onClick={handleRedirect(routes.login)}>
+              <Button className="nav-bar-button" size="XS" onClick={handleRedirect(routes.login)}>
                 ログイン
               </Button>
-              <Button size="XS" fill="fill" onClick={handleRedirect(routes.signUp)}>
+              <Button
+                className="nav-bar-button"
+                textEmphasis
+                size="XS"
+                fill="fill"
+                onClick={handleRedirect(routes.signUp)}
+              >
                 無料登録
               </Button>
               <NavMenu
