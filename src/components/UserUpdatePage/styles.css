@@ -1,4 +1,4 @@
-.user-update-page-container {
+#root .user-update-page-container {
     --page-width: 684px;
     background-color: var(--color-surface-secondary);
     display: flex;
@@ -35,10 +35,10 @@
     }
 
     .nbb-settings-text {
-        font-size: 16px !important;
+        font-size: 16px;
     }
 
     .material-symbols-outlined {
-        font-size: 24px !important;
+        font-size: 24px;
     }
 }

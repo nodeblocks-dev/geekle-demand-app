@@ -1,4 +1,4 @@
-.applied-orders-container {
+#root .applied-orders-container {
     --page-width: 1050px;
     flex: 1;
     background-color: var(--color-surface-secondary);
@@ -7,10 +7,10 @@
     flex-direction: column;
 
     .nbb-order-status-canceled {
-        background-color: var(--color-grey-75) !important;
+        background-color: var(--color-grey-75);
 
         .nbb-chip {
-            background-color: var( --color-disabled-chip-surface) !important;
+            background-color: var( --color-disabled-chip-surface);
         }
     }
 
@@ -53,14 +53,14 @@
     }
 
     .nbb-button-group {
-        display: none !important;
+        display: none;
     }
 
     .nbb-order-card {
         width: 100%;
         
         .nbb-order-card-logo {
-            margin-bottom: 0px !important;
+            margin-bottom: 0px;
             width: 16px;
             height: 16px;
             border-radius: 50%;
