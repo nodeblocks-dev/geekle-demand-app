@@ -1,8 +1,8 @@
-.settings-deactivate-success {
+#root .settings-deactivate-success {
     margin-top: 35px;
     background-color: var(--color-surface-primary);
     border-radius: 12px;
-    padding: 48px 40px !important;
+    padding: 48px 40px;
     display: flex;
     flex-direction: column;
     align-items: center;

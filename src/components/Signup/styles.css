@@ -1,18 +1,18 @@
-.nbb-signup {
+#root .nbb-signup {
   min-width: 375px;
-  padding: 0 !important;
+  padding: 0;
 
   .nbb-signin-link {
     justify-content: center;
   }
 
   .MuiInput-root {
-    border-color: var(--color-border-mid-emphasis) !important;
-    background-color: var(--color-background-primary) !important;
+    border-color: var(--color-border-mid-emphasis);
+    background-color: var(--color-background-primary);
 
     input {
-      border-color: var(--color-border-mid-emphasis) !important;
-      background-color: var(--color-background-primary) !important;
+      border-color: var(--color-border-mid-emphasis);
+      background-color: var(--color-background-primary);
     }
   }
 }

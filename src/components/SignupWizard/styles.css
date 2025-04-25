@@ -44,10 +44,12 @@
   .signup-wizard-progress-bar-container {
     padding: 24px;
     padding-top: 48px;
+    margin-top: 16px;
 
     @media screen and (min-width: 1280px) {
       width: var(--page-width);
       margin: 0 auto;
+      margin-top: 16px;
     }
   }
   

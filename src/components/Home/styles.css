@@ -1,301 +1,323 @@
-.sub-text {
-    text-align: start;
-}
-
-.sub-title {
-    font-weight: 700 !important;
-}
-
-.blue-text {
-    color: var(--color-text-accent-primary)
-}
-
-.nbb-hero-block {
-    padding-top: 42px;
-    justify-content: end !important;
-    width: 100%;
-    img {
-        margin-top: 4px;
+#root {
+    .sub-text {
+        text-align: start;
     }
-
-    .text-content {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        align-items: center;
-        div {
+    
+    .sub-title {
+        font-weight: 700;
+    }
+    
+    .blue-text {
+        color: var(--color-text-accent-primary)
+    }
+    
+    .nbb-hero-block {
+        padding-top: 42px;
+        justify-content: end;
+        width: 100%;
+        img {
+            margin-top: 4px;
+        }
+    
+        .text-content {
             display: flex;
             flex-direction: column;
-        }
-        
-        * {
-            margin: 0;
-            word-spacing: 0px;
-        }
-    
-        h6 {
-            font-size: 18px;
-            text-align: center;
-            font-weight: 700;
-            color: var(--color-text-accent-primary);
-        }
-    
-        h3 {
-            font-size: 30px;
-            font-weight: 700;
-            white-space: pre-line;
-            text-align: center;
-        }
-    
-        button {
-            background-color: var(--color-object-accent-primary);
-            color: var(--color-text-on-primary);
-            width: fit-content;
-            padding: 12px 32px;
-            border-radius: 8px;
-        }
-    
-        span {
-            font-size: 14px;
-            font-weight: 700;
-            margin-top: 8px;
-            color: var(--color-text-accent-primary);
-            text-align: center;
-        }
-
-        .nbb-typography {
-            font-size: 22px;
-        }
-
-        button {
-            font-size: 22px;
-        }
-    }
-
-    @media screen and (min-width: 1280px) {
-
-        img {
-            width: 65% !important;
-        }
-
-        .text-content {
-            margin-right: -150px;
-            h6 {
-                text-align: center;
-                font-size: 36px;
-                color: initial;
-            }
-
-            h3 {
-                font-size: 60px;
-            }
-        }
-    }
-}
-
-.merit-root {
-    @media screen and (min-width: 1280px) {
-       h6 {
-        font-size: 25px !important;
-       }
-
-       h4 {
-        font-size: 45px !important;
-       }
-
-       .merit-content {
-        max-width: 80%;
-        h5 {
-            font-size: 25px !important;
-        }
-       }
-    }
-}
-
-.nbb-list-product-items-container {
-    width: 100%;
-
-    > div > div:nth-child(2) > a > div > div > div > div > div > div > div > :nth-child(2) {
-        img {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-    }
-
-    @media screen and (min-width: 1280px) {
-
-        > div > :nth-child(1) {
-            span:nth-child(1) {
-                font-size: 25px !important;
-            }
-
-            span:nth-child(2) {
-                font-size: 45px !important;
-            }
-        }
-
-        > div > :nth-child(2) {
-            grid-template-columns: repeat(3, auto);
-            display: grid;
-            align-items: stretch;
-            justify-content: center;
-            > a > div {
-                height: 100%;
-                max-width: 370px;
-            }
-            column-gap: 22px;
-            row-gap: 32px;
-        }
-    }
-}
-
-.search-by-chips {
-    h6 {
-        text-align: center;
-    }
-
-    h4 {
-        text-align: center;
-    }
-
-    @media screen and (min-width: 1280px) {
-        h6 {
-            font-size: 25px !important;
-        }
-
-        h4 {
-            font-size: 45px !important;
-        }
-
-        .nbb-search-by-chip-items {
-            justify-content: start;
-        }
-
-        .nbb-search-by-chip-section {
-            max-width: 80%;
-            margin: 0 auto;
-            margin-bottom: 32px;
-        }
-
-        .nbb-search-by-chip-section-title {
-            text-align: left;
-            border-bottom: 1px solid var(--color-border-low-emphasis);
-            padding-bottom: 12px;
-        }
-    }
-}
-
-.how-to-use {
-    width: 100%;
-
-    .nbb-arrow {
-        width: 100%;
-        text-align: center;
-    }
-
-    .nbb-sign-up {
-        a {
-            display: block;
-            width: 100%;
-            text-align: center;
-            padding: 13px 24px;
-        }
-        span {
-            color: var(--color-text-accent-primary);
-            font-weight: 700;
-            margin-bottom: 12px;
-            display: inline-block;
-        }
-    }
-
-    @media screen and (min-width: 1280px) {
-        h6 {
-            font-size: 25px !important;
-        }
-
-        h4 {
-            font-size: 45px !important;
-        }
-
-        .nbb-arrow {
-            width: auto;
-            transform: rotate(-90deg);
-        }
-        
-        .nbb-sign-up  {
-            margin-top: 40px;
-            
-            > a {
-                margin: 0 auto;
-                width: 360px;
-            }
-        }
-
-        .nbb-how-to-use-steps{
-           gap: 0px;
-           flex-direction: row !important;
-           justify-content: center;
-           width: 100%;
-
-            > div {
+            gap: 16px;
+            align-items: center;
+            div {
                 display: flex;
-                flex-direction: row;
-                align-items: center;
+                flex-direction: column;
             }
-
-            > :last-child {
-                .nbb-arrow {
-                    display: none;
+            
+            * {
+                margin: 0;
+                word-spacing: 0px;
+            }
+        
+            h6 {
+                font-size: 18px;
+                text-align: center;
+                font-weight: 700;
+                color: var(--color-text-accent-primary);
+            }
+        
+            h3 {
+                font-size: 30px;
+                font-weight: 700;
+                white-space: pre-line;
+                text-align: center;
+            }
+        
+            button {
+                background-color: var(--color-object-accent-primary);
+                color: var(--color-text-on-primary);
+                width: fit-content;
+                padding: 12px 32px;
+                border-radius: 8px;
+            }
+        
+            span {
+                font-size: 14px;
+                font-weight: 700;
+                margin-top: 8px;
+                color: var(--color-text-accent-primary);
+                text-align: center;
+            }
+    
+            .nbb-typography {
+                font-size: 22px;
+            }
+    
+            button {
+                font-size: 22px;
+            }
+        }
+    
+        @media screen and (min-width: 1280px) {
+    
+            img {
+                width: 65%;
+            }
+    
+            .text-content {
+                margin-right: -150px;
+                h6 {
+                    text-align: center;
+                    font-size: 36px;
+                    color: initial;
+                }
+    
+                h3 {
+                    font-size: 60px;
                 }
             }
         }
-
-        .nbb-how-to-use-section {
-            max-width: 100%;
+    }
+    
+    .merit-root {
+        padding: 40px 16px;
+    
+        button {
+            padding: 12px 32px;
         }
-
+    
+    
+        @media screen and (min-width: 1280px) {
+           padding: 80px 16px;
+    
+           h6 {
+            font-size: 25px;
+           }
+    
+           h4 {
+            font-size: 45px;
+           }
+    
+           .merit-content {
+            max-width: 80%;
+            h5 {
+                font-size: 25px;
+            }
+           }
+        }
+    }
+    
+    .nbb-list-product-items-container {
+        padding: 40px 16px;
+        width: 100%;
+        
+        > div > div:nth-child(2) > a > div > div > div > div > div > div > div > :nth-child(2) {
+            img {
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+        }
+    
+        @media screen and (min-width: 1280px) {
+            > div {
+                gap: 48px;
+            }
+            padding: 80px 16px;
+    
+            > div > :nth-child(1) {
+                span:nth-child(1) {
+                    font-size: 25px;
+                }
+    
+                span:nth-child(2) {
+                    font-size: 45px;
+                }
+            }
+    
+            > div > :nth-child(2) {
+                grid-template-columns: repeat(3, auto);
+                display: grid;
+                align-items: stretch;
+                justify-content: center;
+                > a > div {
+                    height: 100%;
+                    max-width: 370px;
+                }
+                column-gap: 22px;
+                row-gap: 32px;
+            }
+        }
+    }
+    
+    .search-by-chips {
+        padding: 40px 16px;
         h6 {
-            font-size: 25px !important;
-            margin: 0px !important;
+            text-align: center;
         }
-
-        .nbb-step-card {
-            max-width: 360px;
-            min-height: 242px;
-            padding: 24px 20px;
+    
+        h4 {
+            text-align: center;
         }
-        
-        .nbb-step-text {
-            p {
-                font-size: 16px !important;
+    
+        @media screen and (min-width: 1280px) {
+            padding: 80px 16px;
+    
+            h6 {
+                font-size: 25px;
+            }
+    
+            h4 {
+                font-size: 45px;
+            }
+    
+            .nbb-search-by-chip-items {
+                justify-content: start;
+            }
+    
+            .nbb-search-by-chip-section {
+                max-width: 80%;
+                margin: 0 auto;
+                margin-bottom: 32px;
+            }
+    
+            .nbb-search-by-chip-section-title {
+                text-align: left;
+                border-bottom: 1px solid var(--color-border-low-emphasis);
+                padding-bottom: 12px;
             }
         }
-        
-        header {
-            flex-direction: column;
-            gap: 12px;
-
+    }
+    
+    .how-to-use {
+        padding: 40px 16px;
+        width: 100%;
+    
+        .nbb-arrow {
+            width: 100%;
+            text-align: center;
+        }
+    
+        .nbb-sign-up {
+            a {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 13px 24px;
+            }
             span {
-                font-size: 42px !important;
+                color: var(--color-text-accent-primary);
+                font-weight: 700;
+                margin-bottom: 12px;
+                display: inline-block;
             }
         }
-    }
- }
-
- .nbb-faq-accordion {
-    width: 100%;
-
-    @media screen and (min-width: 1280px) {
-        max-width: 80% !important;
-        h3 {
-            font-size: 25px !important;
+    
+        @media screen and (min-width: 1280px) {
+            padding: 80px 16px;
+            h6 {
+                font-size: 25px;
+            }
+    
+            h4 {
+                font-size: 45px;
+            }
+    
+            .nbb-arrow {
+                width: auto;
+                transform: rotate(-90deg);
+            }
+            
+            .nbb-sign-up  {
+                margin-top: 40px;
+                
+                > a {
+                    margin: 0 auto;
+                    width: 360px;
+                }
+            }
+    
+            .nbb-how-to-use-steps{
+               gap: 0px;
+               flex-direction: row;
+               justify-content: center;
+               width: 100%;
+    
+                > div {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                }
+    
+                > :last-child {
+                    .nbb-arrow {
+                        display: none;
+                    }
+                }
+            }
+    
+            .nbb-how-to-use-section {
+                max-width: 100%;
+            }
+    
+            h6 {
+                font-size: 25px;
+                margin: 0px;
+            }
+    
+            .nbb-step-card {
+                max-width: 360px;
+                min-height: 242px;
+                padding: 24px 20px;
+            }
+            
+            .nbb-step-text {
+                p {
+                    font-size: 16px;
+                }
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 12px;
+    
+                span {
+                    font-size: 42px;
+                }
+            }
         }
-
-        h2 {
-            font-size: 45px !important;
+     }
+    
+     .nbb-faq-accordion {
+        padding: 40px 16px;
+        width: 100%;
+    
+        @media screen and (min-width: 1280px) {
+            padding: 80px 16px;
+            max-width: 80%;
+            h3 {
+                font-size: 25px;
+            }
+    
+            h2 {
+                font-size: 45px;
+            }
         }
-    }
- }
-
+     }    
+}

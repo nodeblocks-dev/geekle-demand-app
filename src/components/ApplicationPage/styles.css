@@ -1,4 +1,4 @@
-.application-page-container {
+#root .application-page-container {
     --page-width: 684px;
     
     width: 100%;
@@ -9,7 +9,7 @@
     }
 
     .nbb-product-image {
-        object-position: center !important;
+        object-position: center;
     }
 
     @media screen and (min-width: 1280px) {
@@ -23,27 +23,27 @@
         }
 
         .nbb-product-header-pills {
-            margin-left: 0px !important;
-            margin-right: 0px !important;
+            margin-left: 0px;
+            margin-right: 0px;
         }
 
         .nbb-product-title {
-            margin-left: 0px !important;
-            margin-right: 0px !important;
+            margin-left: 0px;
+            margin-right: 0px;
         }
 
         .nbb-view-product-content {
-            margin-left: 0px !important;
-            margin-right: 0px !important;
+            margin-left: 0px;
+            margin-right: 0px;
         }
     }
 
     .nbb-view-product-header {
-        gap: 0px !important;
+        gap: 0px;
     }
 
     .nbb-product-header-pills {
-        margin-top: 16px !important;
+        margin-top: 16px;
     }
 
     .nbb-description-section {
@@ -53,7 +53,7 @@
     }
 
     .nbb-product-content-tags {
-        gap: 16px !important;
+        gap: 16px;
     }
 
     .nbb-description-detail-block {
