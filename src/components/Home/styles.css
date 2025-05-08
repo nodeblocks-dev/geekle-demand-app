@@ -245,6 +245,7 @@
         }
     
         .nbb-sign-up {
+            margin-top: 40px;
             a {
                 display: block;
                 width: 100%;
@@ -258,9 +259,18 @@
                 display: inline-block;
             }
         }
+
+        .nbb-section-header {
+            margin-bottom: 40px;
+        }
     
         @media screen and (min-width: 1280px) {
             padding: 80px 16px;
+
+            .nbb-section-header {
+                margin-bottom: 48px;
+            }
+
             h6 {
                 font-size: 25px;
             }
@@ -276,7 +286,7 @@
             }
             
             .nbb-sign-up  {
-                margin-top: 40px;
+                margin-top: 48px;
                 
                 > a {
                     margin: 0 auto;
