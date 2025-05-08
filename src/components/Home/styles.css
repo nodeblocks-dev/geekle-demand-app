@@ -98,42 +98,40 @@
     .merit-root {
         padding: 40px 16px;
     
-        button {
-            padding: 12px 32px;
-        }
-
         .merit-container {
             padding: 0;
         }
-
-        .merit-action-bar {
-            width: 100%;
-
-            button {
-                width: 100%;
-            }
-        }
-    
     
         @media screen and (min-width: 1280px) {
-           padding: 80px 16px;
-    
-           h6 {
+            padding: 80px 16px;
+            h6 {
             font-size: 25px;
-           }
+            }
     
-           h4 {
+            h4 {
             font-size: 45px;
-           }
+            }
     
-           .merit-content {
+            .merit-content {
                 max-width: 80%;
                 h5 {
                     font-size: 25px;
                 }
-           }
+            }
+        }
+    
+        .merit-action-bar {
+            width: 100%;
+        }
+    
+        .merit-button {
+            height: 60px;
+            max-width: 360px;
+            width: 100%;
+            display: inline-block;
         }
     }
+    
     
     .nbb-list-product-items-container {
         padding: 40px 16px;
