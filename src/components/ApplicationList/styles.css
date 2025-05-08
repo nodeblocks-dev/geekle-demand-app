@@ -1,4 +1,4 @@
-.application-list-container {
+#root .application-list-container {
     /* background-color: var(--color-surface-primary); */
     --page-width: 1050px;
     flex: 1;
@@ -125,6 +125,10 @@
                            border-top: 1px solid var(--color-border-mid-emphasis);
                            padding-top: 20px;
                            width: 100%;
+
+                           div > div {
+                                font-size: 14px !important;
+                           }
                         }
                     }
                 }
