@@ -1,5 +1,5 @@
 
-.filter-search-modal {
+#root .filter-search-modal {
     --page-width: 684px;
 
     width: 100%;
@@ -27,6 +27,8 @@
         flex: 1;
         padding-bottom: 76px;
 
+       
+
         .nbb-action-buttons {
             height: 76px;
             position: fixed;
@@ -34,8 +36,18 @@
             left: 0;
             right: 0;
             padding: 16px;
-            background-color: var(--color-surface-secondary);
-            
+            background-color: #737D904D;
+
+            :nth-child(1) {
+                max-width: 120px;
+                flex: 1;
+            }
+
+            :nth-child(2) {
+                max-width: 548px;
+                flex: 1;
+                background-color: var(--color-object-accent-primary-emphasis);
+            }
         }
 
         @media screen and (min-width: 1280px) {
@@ -45,13 +57,18 @@
                 margin: 0 auto;
                 padding-left: 0;
                 padding-right: 0;
+
+                border-top: 1px solid #E2E4E7;
+            }
+
+            .nbb-selected-filters  {
+                margin-bottom: 40px;
             }
 
             .nbb-action-buttons {
                 display: flex;
                 justify-content: center;
                 button {
-                    width: 334px;
                     padding-left: 0;
                     padding-right: 0;
                     flex: none;
