@@ -41,14 +41,17 @@
             right: 0;
             padding: 16px;
             background-color: #737D904D;
+            backdrop-filter: blur(20px);
 
             :nth-child(1) {
                 max-width: 120px;
+                height: 52px;
                 flex: 1;
             }
 
             :nth-child(2) {
                 max-width: 548px;
+                height: 52px;
                 flex: 1;
                 background-color: var(--color-object-accent-primary-emphasis);
             }
