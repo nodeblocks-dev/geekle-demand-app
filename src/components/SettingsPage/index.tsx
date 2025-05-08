@@ -14,7 +14,7 @@ export const SettingsPage = ({onRedirect, email}: SettingsPageProps) => {
   return (
     <div className="settings-page-container">
       <div className="settings-page-title">
-        <Typography size="2XL" weight="bold">
+        <Typography size="M" weight="bold">
           設定
         </Typography>
       </div>

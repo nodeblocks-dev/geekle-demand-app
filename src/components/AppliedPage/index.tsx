@@ -47,7 +47,9 @@ export const AppliedPage = ({
   return (
     <div className="applied-orders-container">
       <div className="applied-orders-header">
-        <Typography weight="bold">応募</Typography>
+        <Typography size="M" weight="bold">
+          応募
+        </Typography>
       </div>
       <FilterSearchPanel
         defaultSearchValue={searchText}
