@@ -15,7 +15,7 @@ export const formatOrganization = (organization: api.OrganizationResponse<Organi
     companyAbout: organization?.description,
     companyActivities: organization?.customFields?.organization_summary,
     companyRegisteredInformation: [
-      {key: '会社名', value: '任天堂株式会社'},
+      {key: '会社名', value: organization?.name},
       {
         key: '本社所在地',
         value: `${organization?.addressLine3} ${organization?.addressLine2} ${organization?.addressLine1}`,

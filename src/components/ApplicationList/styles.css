@@ -1,6 +1,5 @@
 #root .application-list-container {
-    /* background-color: var(--color-surface-primary); */
-    --page-width: 1050px;
+    --page-width: 920px;
     flex: 1;
     width: 100%;
     display: flex;
