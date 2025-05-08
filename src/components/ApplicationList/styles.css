@@ -22,6 +22,21 @@
             padding: 0 16px;
         }
 
+        .nbb-search-input {
+            padding: 0 12px;
+            input {
+                padding: 0;
+                &::placeholder {
+                    color: var(--color-grey-300);
+                }
+            }
+
+            .nbb-search-icon {
+                padding-right: 0;
+                margin-bottom: -3px;
+            }
+        }
+
         @media screen and (min-width: 1280px) {
             width: var(--page-width);
             margin: 0 auto;
