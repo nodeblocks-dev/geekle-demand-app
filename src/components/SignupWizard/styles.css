@@ -33,8 +33,10 @@
 
   .nbb-basic-info-form  {
     flex: 1;
+    padding-bottom: 56px;
 
     @media screen and (min-width: 1280px) {
+      padding-bottom: 120px;
       width: var(--page-width);
       margin: 0 auto;
       box-shadow: none;

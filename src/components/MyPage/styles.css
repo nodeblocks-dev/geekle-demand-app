@@ -1,4 +1,4 @@
-.my-page-container {
+#root .my-page-container {
     --page-width: 1150px;
     width: 100%;
     background-color: var(--color-surface-secondary);
@@ -66,6 +66,7 @@
     
     .nbb-list-product-items-container {
         padding-top: 16px;
+        padding-bottom: 56px;
 
         > div > div:nth-child(1) {
             display: none;
@@ -83,6 +84,7 @@
         @media screen and (min-width: 1280px) {
             width: var(--page-width);
             margin: 0 auto;
+            margin-bottom: 120px;
             padding-left: 0;
             padding-right: 0;
         }

@@ -8,6 +8,7 @@
   width: 100%;
   background-color: var(--color-surface-primary);
   padding: 16px;
+  padding-bottom: 56px;
   gap: 32px;
 
   @media screen and (min-width: 1280px) {
@@ -15,6 +16,7 @@
     margin: 0 auto;
     padding-left: 0;
     padding-right: 0;
+    padding-bottom: 120px;
   }
 
   .settings-change-email-page-item {
