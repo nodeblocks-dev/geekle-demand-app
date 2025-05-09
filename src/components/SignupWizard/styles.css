@@ -31,6 +31,11 @@
     }
   }
 
+  .prefecture-custom-select {
+    width: 100%;
+    padding: 8px;
+  }
+
   .nbb-basic-info-form  {
     flex: 1;
     padding-bottom: 56px;

@@ -1,6 +1,6 @@
 import './styles.css';
 
-import {Button, Typography} from '@basaldev/blocks-frontend-framework';
+import {Button, Select, Typography} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {BasicInformation} from '@nodeblocks/frontend-basic-information-block';
 import React, {useState} from 'react';
@@ -77,15 +77,17 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
     message: '',
   });
 
-  const [inputValues, setInputValues] = useState<SignupWizardValues['basic']>({
-    NameInput: '',
-    FuriganaInput: '',
-    PostalCodeInput: '',
-    PrefectureSelect: '',
-    CityInput: '',
-    AddressInput: '',
-    PhoneInput: '',
-  });
+  const defaultValues = {
+    NameInput: user?.name === 'サインアップ中ユーザ' ? '' : (user?.name ?? ''),
+    FuriganaInput: user?.customFields?.katakana_name ?? '',
+    PostalCodeInput: user?.postalCode ?? '',
+    PrefectureSelect: user?.addressLine1 ?? '',
+    CityInput: user?.addressLine2 ?? '',
+    AddressInput: user?.addressLine3 ?? '',
+    PhoneInput: user?.phoneNumber ?? '',
+  };
+
+  const [inputValues, setInputValues] = useState<SignupWizardValues['basic']>(defaultValues);
 
   const onSubmitBasicInfo = async (data: unknown) => {
     const values = data as SignupWizardValues['basic'];
@@ -174,7 +176,13 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
 
   const isShowProgressBar = !isUpdate || (isUpdate && page === 'skills') || page === 'experience';
 
-  const isBaseInfoNextButtonDisabled = page === 'base-info' && Object.values(inputValues).some(value => value === '');
+  const isBaseInfoNextButtonDisabled =
+    page === 'base-info' &&
+    (Object.values(inputValues).some(value => value === '') ||
+      (isUpdate &&
+        Object.entries(inputValues).every(
+          ([key, value]) => value === defaultValues[key as keyof SignupWizardValues['basic']],
+        )));
 
   return (
     <div className="signup-wizard-container">
@@ -199,6 +207,8 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
               setInputValues(getValues());
             }}
             onSubmit={onSubmitBasicInfo}
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-expect-error
             inputs={{
               FuriganaInput: {
                 label: 'フリガナ',
@@ -206,25 +216,8 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
                 required: true,
                 placeholder: 'フリガナを入力',
               },
-              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-              // @ts-expect-error
-              PrefectureSelect: {
-                label: '都道府県',
-                name: 'PrefectureSelect',
-                isRequired: true,
-                selectOptionValues: prefectures,
-                placeholder: '都道府県を選択',
-              },
             }}
-            defaultValues={{
-              NameInput: user?.name === 'サインアップ中ユーザ' ? '' : (user?.name ?? ''),
-              FuriganaInput: user?.customFields?.katakana_name ?? '',
-              PostalCodeInput: user?.postalCode ?? '',
-              PrefectureSelect: user?.addressLine1 ?? '',
-              CityInput: user?.addressLine2 ?? '',
-              AddressInput: user?.addressLine3 ?? '',
-              PhoneInput: user?.phoneNumber ?? '',
-            }}
+            defaultValues={defaultValues}
             submitLabel={isUpdate ? '保存' : '次へ'}
           >
             {({defaultBlocks, control}) => {
@@ -244,9 +237,30 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
                       )}
                     </div>
                   ),
+                  PrefectureCustomSelect: () => (
+                    <div className="prefecture-custom-select">
+                      <Select
+                        label="都道府県"
+                        name="PrefectureSelect"
+                        isRequired={true}
+                        selectOptionValues={prefectures}
+                        defaultValue={inputValues.PrefectureSelect}
+                        placeholder="都道府県を選択"
+                        onChange={value => setInputValues(prev => ({...prev, PrefectureSelect: value ?? ''}))}
+                      />
+                    </div>
+                  ),
                 },
                 control,
-                inputOrder: defaultBlocks.inputOrder,
+                inputOrder: [
+                  'NameInput',
+                  'FuriganaInput',
+                  'PostalCodeInput',
+                  'PrefectureCustomSelect',
+                  'CityInput',
+                  'AddressInput',
+                  'PhoneInput',
+                ],
               };
             }}
           </BasicInformation>
