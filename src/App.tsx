@@ -54,8 +54,6 @@ const invertNavBar = [
   'messages_list',
 ];
 
-const hideFooter = ['topics_list', 'messages_list'];
-
 const disableGlobalLoader = ['positions_list', 'orders', 'organization_products_list'];
 
 const invertBackButtonData = (
@@ -289,13 +287,11 @@ function App() {
                 !disableGlobalLoader.includes(state.currentPage) && <LoadingScreen />}
               {Page}
             </main>
-            {!hideFooter.includes(state.currentPage) && (
-              <Footer
-                includeSpacer={footerSpacerPaths.includes(state.currentPage)}
-                isHideLinks={emptyNavigationPaths.includes(state.currentPage)}
-                breadcrumbs={getBreadcrumbs(window.location.pathname, state)}
-              />
-            )}
+            <Footer
+              includeSpacer={footerSpacerPaths.includes(state.currentPage)}
+              isHideLinks={emptyNavigationPaths.includes(state.currentPage)}
+              breadcrumbs={getBreadcrumbs(window.location.pathname, state)}
+            />
           </React.Fragment>
         );
       }}
