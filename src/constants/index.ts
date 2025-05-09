@@ -1,11 +1,12 @@
 import NoIcon from '../assets/no_icon.png';
 import NoImage from '../assets/no_image.png';
+import NoImageNoBackground from '../assets/no_image-no-background.png';
 import {AuditStatus} from '../types/organization';
 
 export const skills_name = 'skills';
 export const fallbackImage = NoImage;
 export const fallbackIcon = NoIcon;
-
+export const fallbackImageNoBackground = NoImageNoBackground;
 export const statuses: Record<AuditStatus, string> = {
   [AuditStatus.WAITING_FOR_REVIEW]: '審査中',
   [AuditStatus.APPROVED]: '承認済',

@@ -1,5 +1,6 @@
 import './styles.css';
 
+import {Typography} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {FilterList} from '@nodeblocks/frontend-filter-list-block';
 import {type CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
@@ -186,7 +187,9 @@ export const ApplicationListFilter = ({
         <a className="filter-header-back-button" href={routes.positions}>
           <span className="material-symbols-outlined">arrow_back</span>
         </a>
-        <div className="filter-header-title">検索条件を設定</div>
+        <Typography weight="bold" size="L" className="filter-header-title">
+          検索条件を設定
+        </Typography>
         <div />
       </div>
       <FilterList

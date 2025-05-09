@@ -60,7 +60,7 @@ export const NavBar = ({
           </Typography>
         </NavbarBlock.Center>
       )}
-      {!isHideLinks && !backButton && (
+      {!isHideLinks && !backButton ? (
         <NavbarBlock.Right>
           {isLoggedIn ? (
             <div className="nav-right-item-container-logged-in">
@@ -127,6 +127,10 @@ export const NavBar = ({
               />
             </div>
           )}
+        </NavbarBlock.Right>
+      ) : (
+        <NavbarBlock.Right>
+          <div className="empty-right-item" />
         </NavbarBlock.Right>
       )}
     </NavbarBlock>

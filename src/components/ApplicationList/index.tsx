@@ -74,6 +74,7 @@ export default function ApplicationList({
         defaultSearchValue={searchText}
         onClickSearchIcon={onFilter}
         onKeyPressUp={onKeyPressUp}
+        searchPlaceholder="社名など、フリーワードで検索"
         onClickFilterButton={handleRedirect(routes.positionsFilter)}
         onSearchChange={onSearchChange}
         onClickRemoveFilter={handleRemoveFilter}

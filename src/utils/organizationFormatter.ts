@@ -1,12 +1,12 @@
 import {type api} from '@basaldev/blocks-frontend-sdk';
 
-import {fallbackImage} from '../constants';
+import {fallbackImageNoBackground} from '../constants';
 import {OrganizationCustomFields} from '../types/organization';
 
 export const formatOrganization = (organization: api.OrganizationResponse<OrganizationCustomFields>) => {
   return {
     companyName: organization?.name,
-    companyLogoUrl: organization?.logoImageUri || fallbackImage,
+    companyLogoUrl: organization?.logoImageUri || fallbackImageNoBackground,
 
     companyTags: [
       {key: 'industry', value: organization?.customFields?.industry || '-'},
@@ -15,7 +15,7 @@ export const formatOrganization = (organization: api.OrganizationResponse<Organi
     companyAbout: organization?.description,
     companyActivities: organization?.customFields?.organization_summary,
     companyRegisteredInformation: [
-      {key: '会社名', value: '任天堂株式会社'},
+      {key: '会社名', value: organization?.name || '-'},
       {
         key: '本社所在地',
         value: `${organization?.addressLine3} ${organization?.addressLine2} ${organization?.addressLine1}`,

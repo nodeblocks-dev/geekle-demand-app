@@ -1,6 +1,12 @@
 #root .nbb-navbar {
     border-bottom: 1px solid var(--color-border-low-emphasis);
 
+
+    @media screen and (max-width: 400px) {
+        column-gap: 8px;
+        padding: 0 8px;
+    }
+
     .left-element {
         cursor: pointer;
     }
@@ -11,7 +17,7 @@
             text-overflow: ellipsis;
             white-space: nowrap;
             overflow: hidden;
-            width: 400px;
+            width: 250px;
 
             @media screen and (min-width: 1280px) {
                 width: 1200px;
@@ -79,6 +85,12 @@
             }
         }
     }
+
+    .empty-right-item {
+        width: 24px;
+    }
+
+    
     .nav-right-item-container-logged-out {
         display: flex;
         align-items: center;

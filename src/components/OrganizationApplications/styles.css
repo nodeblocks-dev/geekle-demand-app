@@ -1,4 +1,4 @@
-.organization-applications-container {
+#root .organization-applications-container {
     width: 100%;
     background: var(--color-surface-secondary);
     flex: 1;
@@ -9,6 +9,10 @@
 
     > :nth-child(1) {
         background-color: var(--color-surface-primary);
+
+        button[aria-selected="true"] {
+            border-bottom: 1px solid var(--color-object-accent-primary-emphasis);
+        }
     }
 
     .loader-container {
@@ -43,14 +47,18 @@
                 width: var(--page-width);
             }
         }
+        
+        @media screen and (min-width: 1280px) {
+            min-height: 219px;
+        }
 
-        border-bottom: 1px solid var(--color-border-mid-emphasis);
+        border-bottom: 1px solid var(--color-grey-75);
     }
 
     .organization-applications-title {
         padding: 16px;
         background-color: var(--color-surface-primary);
-        border-bottom: 1px solid var(--color-border-mid-emphasis);
+        border-bottom: 1px solid var(--color-grey-75);
 
         @media screen and (min-width: 1280px) {
             span {
@@ -80,17 +88,40 @@
 
     .nbb-list-product-items-container {
         padding-top: 0px;
+        padding-bottom: 56px;
 
         > div > div:nth-child(1) {
             display: none;
         }
 
         > div > div:nth-child(2) > a > div > div > div > div > div > div > div > :nth-child(2) {
+            margin-top: 4px;
+
             img {
                 width: 16px;
                 height: 16px;
                 border-radius: 50%;
                 object-fit: cover;
+            }
+
+            @media screen and (min-width: 1280px) {
+                img {
+                    width: 20px;
+                    height: 20px;
+                }
+                span {
+                    font-size: 16px;
+                }
+            }
+        }
+
+        > div > div:nth-child(2) > a > div > div > div > div > div > div > div > :nth-child(1) {
+            margin-top: 4px;
+
+            @media screen and (min-width: 1280px) {
+                p {
+                    font-size: 18px;
+                }
             }
         }
 
@@ -98,6 +129,7 @@
         @media screen and (min-width: 1280px) {
             width: var(--page-width);
             margin: 0 auto;
+            padding-bottom: 120px;
             padding-left: 0;
             padding-right: 0;
 
@@ -107,6 +139,8 @@
                 > a > div {
                     max-width: 100%;
                     flex-direction: row;
+                    row-gap: 20px;
+                    column-gap: 24px;
                     flex-wrap: wrap;
 
                     > img {
@@ -121,15 +155,25 @@
 
                         > :nth-child(1) {
                             flex: 1;
+                            justify-content: center;
+
                             hr {
                                 display: none;
+                            }
+
+                            > :nth-child(1) > :nth-child(1) > div {
+                                font-size: 14px;
                             }
                         }
 
                         > :nth-child(2) {
                            border-top: 1px solid var(--color-border-mid-emphasis);
-                           padding-top: 16px;
+                           padding-top: 20px;
                            width: 100%;
+
+                           div > div {
+                                font-size: 14px !important;
+                           }
                         }
                     }
                 }

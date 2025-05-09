@@ -108,7 +108,7 @@ export const ApplicationPage = ({
         {/* <Button size="S" width="full" onClick={handleInterested}>
           興味あり
         </Button> */}
-        <Button size="S" width="full" fill="fill" onClick={handleModalApply} isDisabled={isApplied}>
+        <Button size="XS" width="full" fill="fill" onClick={handleModalApply} isDisabled={isApplied}>
           {isApplied ? '応募済み' : '応募する'}
         </Button>
       </div>

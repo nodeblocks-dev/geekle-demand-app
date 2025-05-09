@@ -16,13 +16,17 @@
         justify-content: end;
         width: 100%;
         img {
-            margin-top: 4px;
+            margin-top: 42px;
+            /* //remove 120 px from the left corner, Image should be 100% width of the container */
+            clip-path: inset(0px 0px 0px 150px);
+            margin-left: -150px;
         }
     
         .text-content {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 24px;
+            padding: 0 16px;
             align-items: center;
             div {
                 display: flex;
@@ -35,6 +39,7 @@
             }
         
             h6 {
+                line-height: 150%;
                 font-size: 18px;
                 text-align: center;
                 font-weight: 700;
@@ -42,6 +47,7 @@
             }
         
             h3 {
+                line-height: 150%;
                 font-size: 30px;
                 font-weight: 700;
                 white-space: pre-line;
@@ -54,6 +60,9 @@
                 width: fit-content;
                 padding: 12px 32px;
                 border-radius: 8px;
+                width: 240px;
+                font-size: 16px;
+                font-weight: 600;
             }
         
             span {
@@ -65,22 +74,23 @@
             }
     
             .nbb-typography {
-                font-size: 22px;
+                font-size: 14px;
             }
-    
-            button {
-                font-size: 22px;
+        }
+
+        @media screen and (min-width: 680px) {
+            img {
+                width: 60%;
+                margin-top: 0px;
+                clip-path: none;
+                margin-left: 0px;
             }
         }
     
         @media screen and (min-width: 1280px) {
-    
-            img {
-                width: 65%;
-            }
-    
             .text-content {
-                margin-right: -150px;
+                gap: 32px;
+                margin-right: -120px;
                 h6 {
                     text-align: center;
                     font-size: 36px;
@@ -90,6 +100,15 @@
                 h3 {
                     font-size: 60px;
                 }
+
+                button {
+                    width: auto;
+                    font-size: 22px;
+                }
+
+                .nbb-typography {
+                    font-size: 22px;
+                }
             }
         }
     }
@@ -97,30 +116,40 @@
     .merit-root {
         padding: 40px 16px;
     
-        button {
-            padding: 12px 32px;
+        .merit-container {
+            padding: 0;
         }
-    
     
         @media screen and (min-width: 1280px) {
-           padding: 80px 16px;
-    
-           h6 {
+            padding: 80px 16px;
+            h6 {
             font-size: 25px;
-           }
-    
-           h4 {
-            font-size: 45px;
-           }
-    
-           .merit-content {
-            max-width: 80%;
-            h5 {
-                font-size: 25px;
             }
-           }
+    
+            h4 {
+            font-size: 45px;
+            }
+    
+            .merit-content {
+                max-width: 80%;
+                h5 {
+                    font-size: 25px;
+                }
+            }
+        }
+    
+        .merit-action-bar {
+            width: 100%;
+        }
+    
+        .merit-button {
+            height: 60px;
+            max-width: 360px;
+            width: 100%;
+            display: inline-block;
         }
     }
+    
     
     .nbb-list-product-items-container {
         padding: 40px 16px;
@@ -212,9 +241,29 @@
         .nbb-arrow {
             width: 100%;
             text-align: center;
+            margin-top: 16px;
+        }
+
+        .nbb-how-to-use-section {
+            max-width: 448px;
+        }
+
+        .nbb-how-to-use-steps {
+             > :last-child {
+                 .nbb-arrow {
+                     display: none;
+                 }
+             }
+         }
+
+        .nbb-step-card {
+            max-width: 448px;
+            width: 100%;
+            height: 140px;
         }
     
         .nbb-sign-up {
+            margin-top: 40px;
             a {
                 display: block;
                 width: 100%;
@@ -228,9 +277,18 @@
                 display: inline-block;
             }
         }
+
+        .nbb-section-header {
+            margin-bottom: 40px;
+        }
     
         @media screen and (min-width: 1280px) {
             padding: 80px 16px;
+
+            .nbb-section-header {
+                margin-bottom: 48px;
+            }
+
             h6 {
                 font-size: 25px;
             }
@@ -242,10 +300,11 @@
             .nbb-arrow {
                 width: auto;
                 transform: rotate(-90deg);
+                margin-top: 0px;
             }
             
             .nbb-sign-up  {
-                margin-top: 40px;
+                margin-top: 48px;
                 
                 > a {
                     margin: 0 auto;
@@ -253,7 +312,7 @@
                 }
             }
     
-            .nbb-how-to-use-steps{
+            .nbb-how-to-use-steps {
                gap: 0px;
                flex-direction: row;
                justify-content: center;
@@ -263,12 +322,6 @@
                     display: flex;
                     flex-direction: row;
                     align-items: center;
-                }
-    
-                > :last-child {
-                    .nbb-arrow {
-                        display: none;
-                    }
                 }
             }
     
@@ -282,8 +335,8 @@
             }
     
             .nbb-step-card {
-                max-width: 360px;
-                min-height: 242px;
+                width: 360px;
+                height: 270px;
                 padding: 24px 20px;
             }
             
@@ -307,8 +360,33 @@
      .nbb-faq-accordion {
         padding: 40px 16px;
         width: 100%;
+
+        .nbb-faq-heading {
+            margin-bottom: 40px;
+        }
+
+        .nbb-faq-item {
+            padding: 16px 20px;
+            margin-bottom: 0px;
+            button {
+                padding: 0;
+            }
+
+            .nbb-faq-answer {
+                padding: 0;
+                margin-top: 16px;
+                p {
+                    margin: 0;
+                }
+            }
+        }
     
         @media screen and (min-width: 1280px) {
+
+            .nbb-faq-heading {
+                margin-bottom: 48px;
+            }
+
             padding: 80px 16px;
             max-width: 80%;
             h3 {

@@ -4,7 +4,7 @@ import {ProductCard, Typography} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import * as ListProductsBlock from '@nodeblocks/frontend-list-products-block';
 
-import {fallbackImage} from '../../constants';
+import {fallbackImageNoBackground} from '../../constants';
 import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
 import {CustomOrganization} from '../../types/organization';
@@ -42,7 +42,7 @@ export const OrganiztionApplications = ({
     <div className="organization-applications-container">
       <OrganizationTabs activeTab="list" productsCount={organizationProductsCount} onRedirect={handleRedirect} />
       <div className="organization-applications-logo">
-        <img src={organization?.logoImageUri || fallbackImage} alt={organization?.name} />
+        <img src={organization?.logoImageUri || fallbackImageNoBackground} alt={organization?.name} />
       </div>
       <div className="organization-applications-title">
         <Typography size="L" weight="bold">

@@ -13,7 +13,7 @@ export const UserUpdatePage = ({onRedirect}: UserUpdatePageProps) => {
   return (
     <div className="user-update-page-container">
       <div className="user-update-title">
-        <Typography size="2XL" weight="bold">
+        <Typography size="M" weight="bold">
           プロフィール
         </Typography>
       </div>

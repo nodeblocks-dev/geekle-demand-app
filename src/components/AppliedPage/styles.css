@@ -23,9 +23,13 @@
                 display: block;
                 margin: 0 auto;
                 width: var(--page-width);
-                font-size: 25px;
+                font-size: 22px;
             }
         }
+    }
+
+    .nbb-order-list {
+        padding-bottom: 56px;
     }
 
     @media screen and (min-width: 1280px) {
@@ -34,6 +38,7 @@
             margin: 0 auto;
             padding-left: 0;
             padding-right: 0;
+            padding-bottom: 120px;
         }
     }
 

@@ -14,9 +14,9 @@ import * as MeritBlock from '@nodeblocks/frontend-merits-block';
 import {SearchByChip as SearchByChipBlock} from '@nodeblocks/frontend-search-by-chip-block';
 
 import heroImage from '../../assets/hero_image.png';
-import MeritFirst from '../../assets/merit_first.png';
-import MeritSecond from '../../assets/merit_second.png';
-import MeritThird from '../../assets/merit_third.png';
+import MeritFirst from '../../assets/merit_first.svg';
+import MeritSecond from '../../assets/merit_second.svg';
+import MeritThird from '../../assets/merit_third.svg';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
 import {ProductCustomFields} from '../../types/product';

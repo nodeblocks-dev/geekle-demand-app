@@ -24,6 +24,8 @@ a {
 }   
 
 * {
+    /* //override domain styles */
+    --font-weight-regular: 400;
     box-sizing: border-box;
 }
 
