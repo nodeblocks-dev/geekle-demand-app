@@ -15,7 +15,7 @@ import {
   validatePhoneNumber,
   validatePostalCode,
   ValidationResult,
-} from '../../utils/validation/common';
+} from '../../utils/validation';
 import {ExperienceInformation, SalaryInformation, SkillsInformation} from './blocks';
 
 export type SignupWizardValues = {

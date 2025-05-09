@@ -1,7 +1,7 @@
 import {errorMessages} from '../../constants';
 import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {PasswordValidator} from '../../utils/validation/passwordValidator';
+import {validatePassword} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {SignUpResultData} from './types';
 
@@ -31,13 +31,13 @@ export const useSignUpPage = (
       ]);
       return {displayModal: false, email: ''};
     }
-    const passwordValidationResult = new PasswordValidator().validate(password);
-    if (!passwordValidationResult.isValid) {
+    const validationResult = validatePassword(password);
+    if (!validationResult.isValid) {
       updateState('errors', [
         {
           code: 'PASSWORD_INVALID',
-          error: new Error(passwordValidationResult.errors[0]),
-          message: passwordValidationResult.errors[0],
+          error: new Error(validationResult.errorMessage ?? ''),
+          message: validationResult.errorMessage ?? '',
         },
       ]);
       return {displayModal: false, email: ''};

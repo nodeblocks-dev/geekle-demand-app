@@ -2,7 +2,7 @@ import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {PasswordValidator} from '../../utils/validation/passwordValidator';
+import {validatePassword} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {ResetPasswordSubmitResultData} from './types';
 
@@ -17,9 +17,9 @@ export const useResetPasswordSubmitPage = (
       return;
     }
 
-    const passwordValidationResult = new PasswordValidator(repeatPassword).validate(password);
-    if (!passwordValidationResult.isValid) {
-      toast.error(passwordValidationResult.errors[0]);
+    const validationResult = validatePassword(password, repeatPassword);
+    if (!validationResult.isValid) {
+      toast.error(validationResult.errorMessage ?? '');
       return;
     }
 
@@ -27,6 +27,7 @@ export const useResetPasswordSubmitPage = (
       password,
       token: state.resetPasswordToken,
     });
+
     if (res) {
       middleware.redirect(routes.resetPasswordSuccess);
     } else {
