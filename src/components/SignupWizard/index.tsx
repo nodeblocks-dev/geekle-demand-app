@@ -176,13 +176,14 @@ export function SignupWizard({onUpdate, user, page, onRedirect, categories, attr
 
   const isShowProgressBar = !isUpdate || (isUpdate && page === 'skills') || page === 'experience';
 
+  const isNotUpdated =
+    isUpdate &&
+    Object.entries(inputValues).every(
+      ([key, value]) => value === defaultValues[key as keyof SignupWizardValues['basic']],
+    );
+
   const isBaseInfoNextButtonDisabled =
-    page === 'base-info' &&
-    (Object.values(inputValues).some(value => value === '') ||
-      (isUpdate &&
-        Object.entries(inputValues).every(
-          ([key, value]) => value === defaultValues[key as keyof SignupWizardValues['basic']],
-        )));
+    page === 'base-info' && (Object.values(inputValues).some(value => value === '') || isNotUpdated);
 
   return (
     <div className="signup-wizard-container">
