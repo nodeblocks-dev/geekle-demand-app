@@ -17,7 +17,7 @@
             text-overflow: ellipsis;
             white-space: nowrap;
             overflow: hidden;
-            width: 400px;
+            width: 250px;
 
             @media screen and (min-width: 1280px) {
                 width: 1200px;
@@ -85,6 +85,12 @@
             }
         }
     }
+
+    .empty-right-item {
+        width: 24px;
+    }
+
+    
     .nav-right-item-container-logged-out {
         display: flex;
         align-items: center;
