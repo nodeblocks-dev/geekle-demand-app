@@ -91,3 +91,8 @@ button {
 .cursor-pointer {
     cursor: pointer;
 }
+
+/* fix focus color on all inputs */
+#root input:focus[class*="MuiInput-input"] {
+    outline-color: var(--color-object-accent-primary);
+}
