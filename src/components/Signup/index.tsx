@@ -6,6 +6,7 @@ import {CheckPrivacyAgreementProps} from '@nodeblocks/frontend-signup-block/dist
 import {CheckUserAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
 import {useState} from 'react';
 
+import {links} from '../../constants';
 import {routes} from '../../routes';
 import {ConfirmEmailModal} from '../../ui-kit/ConfirmEmailModal';
 import {CheckPrivacyAgreement, CheckUserAgreement} from './blocks';
@@ -58,6 +59,11 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
     setModal({open: result.displayModal, email: result.email});
   };
 
+  const onOpenAgreement = (path: string) => (e: React.MouseEvent<HTMLSpanElement>) => {
+    e.preventDefault();
+    window.open(path, '_blank');
+  };
+
   return (
     <div className="nbb-signup-container">
       <ConfirmEmailModal open={modal.open} email={modal.email} />
@@ -71,10 +77,20 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
           CheckUserAgreement: {
             label: (
               <Typography color="brand">
-                利用規約<Typography>に同意</Typography>
+                <span onClick={onOpenAgreement(links.termsOfUse)}>利用規約</span>
+                <Typography>に同意</Typography>
               </Typography>
             ),
             name: 'agreesUserAgreement',
+          },
+          CheckPrivacyAgreement: {
+            label: (
+              <Typography color="brand">
+                <span onClick={onOpenAgreement(links.privacyPolicy)}>プライバシーポリシー</span>
+                <Typography>に同意</Typography>
+              </Typography>
+            ),
+            name: 'agreesPrivacyPolicy',
           },
           EmailField: {
             label: 'メールアドレス',
@@ -89,14 +105,7 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
             errorText: error,
             onChange: handleChange('password'),
           },
-          CheckPrivacyAgreement: {
-            label: (
-              <Typography color="brand">
-                プライバシーポリシー<Typography>に同意</Typography>
-              </Typography>
-            ),
-            name: 'agreesPrivacyPolicy',
-          },
+
           RegisterButton: {
             children: '登録',
             disable: !Object.values(data).every(value => value),

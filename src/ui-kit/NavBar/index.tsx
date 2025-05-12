@@ -3,6 +3,7 @@ import './styles.css';
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import {Navbar as NavbarBlock} from '@nodeblocks/frontend-navbar-block';
 
+import {links} from '../../constants';
 import {routes} from '../../routes';
 import {NavMenu} from './blocks';
 
@@ -94,11 +95,11 @@ export const NavBar = ({
                   <span className="material-symbols-outlined">search</span>
                   <span>求人検索</span>
                 </a>
-                <a className="link" key="job-applications" href={'https://example-private-company.com'}>
+                <a className="link" key="job-applications" href={links.termsOfUse}>
                   <span className="material-symbols-outlined">maps_home_work</span>
                   <span>求人掲載したい企業の方</span>
                 </a>
-                <a className="link" key="profile" href={'https://example-private-company.com'}>
+                <a className="link" key="profile" href={links.privacyPolicy}>
                   <span className="material-symbols-outlined">privacy_tip</span>
                   <span>プライバシーポリシー</span>
                 </a>

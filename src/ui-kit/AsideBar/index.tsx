@@ -4,6 +4,7 @@ import {Icon} from '@basaldev/blocks-frontend-framework';
 import {SideNavigation} from '@nodeblocks/frontend-side-navigation-block';
 import React from 'react';
 
+import {links} from '../../constants';
 import {routes} from '../../routes';
 
 export type MatchingAppSideNavigationProps = {
@@ -30,11 +31,11 @@ export const AsideBar = ({
               <span className="material-symbols-outlined">search</span>
               <span>求人検索</span>
             </a>
-            <a key="job-applications" href="https://example-private-company.com">
+            <a key="terms-of-use" href={links.termsOfUse}>
               <span className="material-symbols-outlined">maps_home_work</span>
               <span>求人掲載したい企業の方</span>
             </a>
-            <a key="profile" href="https://example-private-company.com">
+            <a key="privacy-policy" href={links.privacyPolicy}>
               <span className="material-symbols-outlined">privacy_tip</span>
               <span>プライバシーポリシー</span>
             </a>
