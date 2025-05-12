@@ -29,13 +29,13 @@ export type SignUpPageProps = {
 };
 
 export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
-  const [agreement, setAgreement] = useState<{
-    privacyPolicy: boolean;
-    termsOfUse: boolean;
-  }>({
-    privacyPolicy: false,
-    termsOfUse: false,
+  const [data, setData] = useState<SignUpFormData>({
+    email: '',
+    password: '',
+    agreesPrivacyPolicy: false,
+    agreesUserAgreement: false,
   });
+
   const [modal, setModal] = useState<{
     open: boolean;
     email: string;
@@ -48,18 +48,14 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
     onRedirect(path);
   };
 
+  const handleChange = (name: string) => (value: string | boolean) => {
+    setData({...data, [name]: value});
+  };
+
   const handleSignUp = async (data: SignUpFormData) => {
     const {email, password, agreesPrivacyPolicy, agreesUserAgreement} = data;
     const result = await onSignUp(email, password, agreesUserAgreement, agreesPrivacyPolicy);
     setModal({open: result.displayModal, email: result.email});
-  };
-
-  const onUserAgreementChange = (checked: boolean) => {
-    setAgreement({...agreement, termsOfUse: checked});
-  };
-
-  const onPrivacyPolicyChange = (checked: boolean) => {
-    setAgreement({...agreement, privacyPolicy: checked});
   };
 
   return (
@@ -72,15 +68,6 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
           SignUpTitle: {
             content: 'メールアドレスで登録',
           },
-          EmailField: {
-            label: 'メールアドレス',
-            placeholder: 'メールアドレスを入力',
-          },
-          PasswordField: {
-            label: 'パスワードを入力',
-            placeholder: 'パスワードを入力',
-            errorText: error,
-          },
           CheckUserAgreement: {
             label: (
               <Typography color="brand">
@@ -88,6 +75,19 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
               </Typography>
             ),
             name: 'agreesUserAgreement',
+          },
+          EmailField: {
+            label: 'メールアドレス',
+            placeholder: 'メールアドレスを入力',
+            name: 'email',
+            onChange: handleChange('email'),
+          },
+          PasswordField: {
+            label: 'パスワード',
+            placeholder: 'パスワードを入力',
+            name: 'password',
+            errorText: error,
+            onChange: handleChange('password'),
           },
           CheckPrivacyAgreement: {
             label: (
@@ -99,7 +99,7 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
           },
           RegisterButton: {
             children: '登録',
-            disable: !agreement.termsOfUse || !agreement.privacyPolicy,
+            disable: !Object.values(data).every(value => value),
           },
           GotoSignIn: {
             content: (
@@ -117,13 +117,21 @@ export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
             blocks: {
               ...defaultBlocks,
               CheckUserAgreement: (props: CheckUserAgreementProps) => (
-                <CheckUserAgreement {...props} checked={agreement.termsOfUse} onChange={onUserAgreementChange} />
+                <CheckUserAgreement
+                  {...props}
+                  checked={data.agreesUserAgreement}
+                  onChange={handleChange('agreesUserAgreement')}
+                />
               ),
               CheckPrivacyAgreement: (props: CheckPrivacyAgreementProps) => (
-                <CheckPrivacyAgreement {...props} checked={agreement.privacyPolicy} onChange={onPrivacyPolicyChange} />
+                <CheckPrivacyAgreement
+                  {...props}
+                  checked={data.agreesPrivacyPolicy}
+                  onChange={handleChange('agreesPrivacyPolicy')}
+                />
               ),
             },
-            fieldOrder,
+            fieldOrder: fieldOrder,
           };
         }}
       </SignUpBlock>

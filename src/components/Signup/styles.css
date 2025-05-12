@@ -23,10 +23,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-
-  > :nth-child(1) {
-    max-width: auto;
-    width: 100%;
+  
+  form > :nth-child(1) {
+    gap: 24px;
   }
 
   @media screen and (max-width: 768px) {
