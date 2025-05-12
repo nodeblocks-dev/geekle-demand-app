@@ -9,9 +9,7 @@ export type ChangePasswordSettingsPageProps = {
 };
 
 export const ChangePasswordSettingsPage = ({state, middleware, toast}: ChangePasswordSettingsPageProps) => {
-  const {
-    data: {onSubmit},
-  } = useChangePasswordSettingsPage(state, middleware, toast);
+  const {data} = useChangePasswordSettingsPage(state, middleware, toast);
 
-  return <SettingsChangePasswordPage onSubmit={onSubmit} />;
+  return <SettingsChangePasswordPage {...data} />;
 };
