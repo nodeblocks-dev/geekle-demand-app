@@ -1,10 +1,12 @@
 import {CustomProduct} from '../../types/product';
 
-export type PositionShowResultData = {
+export type PositionShowData = {
   isLoggedIn: boolean;
   onApply: (product: CustomProduct) => Promise<void>;
   onRedirect: (url: string) => void;
-  product?: CustomProduct;
+  product: CustomProduct;
   productsCount: number;
-  isUserApplied: boolean;
+  modal: 'apply' | 'login' | 'success' | undefined;
+  handleSetModal: (modal: 'apply' | 'login' | 'success' | undefined) => void;
+  isApplied: boolean;
 };

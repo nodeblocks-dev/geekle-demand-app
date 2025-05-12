@@ -1,3 +1,4 @@
+import {useEffect, useState} from 'react';
 import {toast} from 'react-toastify';
 
 import {errorMessages} from '../../constants';
@@ -5,26 +6,43 @@ import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
 import {CustomProduct} from '../../types/product';
 import {ResultRender} from '../types';
-import {PositionShowResultData} from './types';
+import {PositionShowData} from './types';
 
-export const usePositionShowPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-): ResultRender<PositionShowResultData> => {
+export const usePositionShowPage = (state: AppState, middleware: AppMiddleware): ResultRender<PositionShowData> => {
+  const isUserApplied = !!state.order?.lineItems.some(item =>
+    typeof item.product === 'string' ? false : item.product.id === state.product?.id,
+  );
+
+  const [modal, setModal] = useState<'apply' | 'login' | 'success' | undefined>(undefined);
+  const [isApplied, setIsApplied] = useState(isUserApplied);
+
+  useEffect(() => {
+    setIsApplied(isUserApplied);
+  }, [isUserApplied]);
+
   const product = state.product;
   if (!product) {
     return {
       type: 'render',
       data: {
-        product,
+        product: {} as CustomProduct,
         isLoggedIn: false,
         onApply: async () => {},
         onRedirect: () => {},
         productsCount: 0,
-        isUserApplied: false,
+        modal: undefined,
+        handleSetModal: () => {},
+        isApplied: false,
       },
     };
   }
+
+  const handleSetModal = (modal: 'apply' | 'login' | 'success' | undefined) => {
+    if (modal === 'success') {
+      setIsApplied(true);
+    }
+    setModal(modal);
+  };
 
   const onApply = async (product: CustomProduct) => {
     if (!state.loggedInUser) {
@@ -69,19 +87,17 @@ export const usePositionShowPage = (
     });
   };
 
-  const isUserApplied = !!state.order?.lineItems.some(item =>
-    typeof item.product === 'string' ? false : item.product.id === state.product?.id,
-  );
-
   return {
     type: 'render',
     data: {
       product,
       onApply,
-      isUserApplied,
       isLoggedIn: middleware.isLoggedIn(),
       onRedirect: middleware.redirect,
       productsCount: state.organizationProductsCount,
+      modal,
+      handleSetModal,
+      isApplied,
     },
   };
 };

@@ -1,24 +1,13 @@
 import './styles.css';
 
 import {Button} from '@basaldev/blocks-frontend-framework';
-import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ViewProduct} from '@nodeblocks/frontend-view-product-block';
-import {useEffect, useState} from 'react';
 
 import {fallbackImage} from '../../constants';
+import {PositionShowData} from '../../containers/positionShow/types';
 import {routes} from '../../routes';
-import {ProductCustomFields} from '../../types/product';
 import {formatProduct} from '../../utils/productFormatter';
 import {CompanyBanner, CompanyBannerProps, JobApplyModal, JobApplySuccessModal, JobLoginModal} from './blocks';
-
-export type ApplicationPageProps = {
-  product: api.ProductResponse<ProductCustomFields>;
-  isLoggedIn: boolean;
-  onApply: (product: api.ProductResponse<ProductCustomFields>) => Promise<void>;
-  onRedirect: (url: string) => void;
-  productsCount: number;
-  isUserApplied: boolean;
-};
 
 export const ApplicationPage = ({
   product,
@@ -26,36 +15,30 @@ export const ApplicationPage = ({
   isLoggedIn,
   onRedirect,
   productsCount,
-  isUserApplied,
-}: ApplicationPageProps) => {
-  const [modal, setModal] = useState<'apply' | 'login' | 'success' | undefined>(undefined);
-  const [isApplied, setIsApplied] = useState(isUserApplied);
-
-  useEffect(() => {
-    setIsApplied(isUserApplied);
-  }, [isUserApplied]);
-
+  modal,
+  isApplied,
+  handleSetModal,
+}: PositionShowData) => {
   const productSections = formatProduct(product);
 
   const handleModalClose = () => {
-    setModal(undefined);
+    handleSetModal(undefined);
   };
 
   const handleModalApply = () => {
     if (!isLoggedIn) {
-      setModal('login');
+      handleSetModal('login');
       return;
     }
     if (isApplied) {
       return;
     }
-    setModal('apply');
+    handleSetModal('apply');
   };
 
   const handleApply = async () => {
     await onApply(product);
-    setModal('success');
-    setIsApplied(true);
+    handleSetModal('success');
   };
 
   //   const handleInterested = () => {
