@@ -1,5 +1,5 @@
 #root .nbb-signup {
-  min-width: 375px;
+  min-width: 100%;
   padding: 0;
 
   .nbb-signin-link {
@@ -18,7 +18,7 @@
 }
 
 .nbb-signup-container {
-  width: min-content;
+  width: 496px;
   padding: 40px 16px;
   display: flex;
   flex-direction: column;
@@ -30,7 +30,7 @@
   }
 
   button {
-    max-width: 375px;
+    max-width: 100%;
   }
 
   @media screen and (max-width: 768px) {

@@ -3,9 +3,9 @@ import {type api} from '@basaldev/blocks-frontend-sdk';
 import React, {useState} from 'react';
 
 import {compensationAmountValues, compensationTypeValues, skills_name, years_experience} from '../../constants';
+import {SignupWizardValues} from '../../containers/signUpWizard/types';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
-import {SignupWizardValues} from '.';
 
 export type BasicInformationProps = {
   onSubmit: (data: SignupWizardValues['experience']) => void;
