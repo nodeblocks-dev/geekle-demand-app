@@ -45,6 +45,7 @@ export const successMessages = {
   EMAIL_CHANGED_REQUESTED: '確認メールを送信しました。',
   PASSWORD_CHANGED: 'パスワードを変更しました。',
   PASSWORD_RESET_REQUESTED: '再設定用のURLを記載したメールを送信しました',
+  LOGOUT_SUCCESS: 'ログアウトしました',
 };
 
 export const validationErrors = {
