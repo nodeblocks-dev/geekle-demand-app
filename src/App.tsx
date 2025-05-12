@@ -2,7 +2,7 @@ import {MatchingAppDomain} from '@nodeblocks/matching-app-domain';
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
-import {pageSize, skills_name} from './constants';
+import {pageSize, skills_name, successMessages} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {
   ChangeEmailSettingsPage,
@@ -110,8 +110,8 @@ function App() {
       defaultWizardPage={'base-info' satisfies SignUpWizardRoutes}
       attributesName={skills_name}
       loggedInRedirectUrl={routes.page}
-      logoutRedirectUrl={routes.login}
-      notLoggedInRedirect={routes.login}
+      logoutRedirectUrl={routes.home}
+      notLoggedInRedirect={routes.home}
       pageSize={pageSize}
       verifiedEmailUrl={routes.signUpWizard('base-info')}
     >
@@ -240,6 +240,7 @@ function App() {
           updateState('loggedInUser', undefined);
           updateState('sessionState', undefined);
           updateState('pagination', undefined);
+          toast.success(successMessages.LOGOUT_SUCCESS);
         };
 
         return (

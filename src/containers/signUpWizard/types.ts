@@ -1,13 +1,43 @@
+import {Dispatch, SetStateAction} from 'react';
+
 import {SignUpWizardRoutes} from '../../routes';
 import {Attribute, Category} from '../../types/common';
-import {CustomUser, UpdateUser} from '../../types/user';
+import {CustomUser} from '../../types/user';
 
-export type SignUpWizardResultData = {
-  onUpdate: (values: UpdateUser) => Promise<boolean>;
+export type SignupWizardValues = {
+  'base-info': {
+    NameInput: string;
+    FuriganaInput: string;
+    PostalCodeInput: string;
+    PrefectureSelect: string;
+    CityInput: string;
+    AddressInput: string;
+    PhoneInput: string;
+  };
+  experience: {
+    [key: string]: string | null;
+  };
+  skills: string[];
+  salary: {
+    compensation_type: string;
+    compensation_amount: string;
+  };
+};
+
+export type SignUpWizardData = {
   onRedirect: (url: string) => void;
   categories: Category[];
   attributes: Attribute[];
   page: SignUpWizardRoutes;
   isUpdate: boolean;
   user?: CustomUser;
+  baseInfo: SignupWizardValues['base-info'];
+  setBaseInfo: Dispatch<SetStateAction<SignupWizardValues['base-info']>>;
+  error: {key: string; message: string};
+  isShowProgressBar: boolean;
+  isBaseInfoNextButtonDisabled: boolean;
+  //todo: fix type
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  onSubmit: (step: SignUpWizardRoutes) => (data: any) => Promise<any>;
+  onGoBack: () => void;
 };

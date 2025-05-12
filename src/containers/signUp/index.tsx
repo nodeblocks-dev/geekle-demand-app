@@ -9,9 +9,7 @@ export type SignUpPageProps = {
 };
 
 export const SignUpPage = ({state, middleware, updateState}: SignUpPageProps) => {
-  const {
-    data: {error, onSignUp, onRedirect},
-  } = useSignUpPage(state, middleware, updateState);
+  const {data} = useSignUpPage(state, middleware, updateState);
 
-  return <SignUpBasePage error={error} onRedirect={onRedirect} onSignUp={onSignUp} />;
+  return <SignUpBasePage {...data} />;
 };

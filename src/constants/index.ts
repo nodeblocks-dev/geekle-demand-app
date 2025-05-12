@@ -7,6 +7,12 @@ export const skills_name = 'skills';
 export const fallbackImage = NoImage;
 export const fallbackIcon = NoIcon;
 export const fallbackImageNoBackground = NoImageNoBackground;
+
+export const links = {
+  privacyPolicy: '/home',
+  termsOfUse: '/home',
+};
+
 export const statuses: Record<AuditStatus, string> = {
   [AuditStatus.WAITING_FOR_REVIEW]: '審査中',
   [AuditStatus.APPROVED]: '承認済',
@@ -39,6 +45,7 @@ export const successMessages = {
   EMAIL_CHANGED_REQUESTED: '確認メールを送信しました。',
   PASSWORD_CHANGED: 'パスワードを変更しました。',
   PASSWORD_RESET_REQUESTED: '再設定用のURLを記載したメールを送信しました',
+  LOGOUT_SUCCESS: 'ログアウトしました',
 };
 
 export const validationErrors = {

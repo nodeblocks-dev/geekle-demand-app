@@ -1,30 +1,21 @@
 import './styles.css';
 
 import {Button, InputText, Typography} from '@basaldev/blocks-frontend-framework';
-import {useState} from 'react';
 
+import {ChangePasswordSettingsData} from '../../containers/changePasswordSettings/types';
 import {routes} from '../../routes';
 
-export type SettingsChangePasswordPageProps = {
-  onSubmit: (oldPassword: string, newPassword: string, repeatPassword: string) => void;
-};
-
-type PasswordForm = {
-  oldPassword: string;
-  newPassword: string;
-  repeatPassword: string;
-};
-
-export const SettingsChangePasswordPage = ({onSubmit}: SettingsChangePasswordPageProps) => {
-  const [value, setValue] = useState<PasswordForm>({
-    oldPassword: '',
-    newPassword: '',
-    repeatPassword: '',
-  });
-  const [showPassword, setShowPassword] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
-
+export const SettingsChangePasswordPage = ({
+  onSubmit,
+  value,
+  setValue,
+  showPassword,
+  setShowPassword,
+  showNewPassword,
+  setShowNewPassword,
+  showRepeatPassword,
+  setShowRepeatPassword,
+}: ChangePasswordSettingsData) => {
   const handleShowOldPassword = () => {
     setShowPassword(!showPassword);
   };

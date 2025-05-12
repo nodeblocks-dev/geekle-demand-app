@@ -1,15 +1,32 @@
+import {useState} from 'react';
+
 import {errorMessages} from '../../constants';
 import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {PasswordValidator} from '../../utils/validation/passwordValidator';
+import {validatePassword} from '../../utils/validation';
 import {ResultRender} from '../types';
-import {SignUpResultData} from './types';
+import {SignUpData, SignUpFormData} from './types';
 
 export const useSignUpPage = (
   state: AppState,
   middleware: AppMiddleware,
   updateState: UpdateState,
-): ResultRender<SignUpResultData> => {
+): ResultRender<SignUpData> => {
+  const [data, setData] = useState<SignUpFormData>({
+    email: '',
+    password: '',
+    agreesPrivacyPolicy: false,
+    agreesUserAgreement: false,
+  });
+
+  const [modal, setModal] = useState<{
+    open: boolean;
+    email: string;
+  }>({
+    open: false,
+    email: '',
+  });
+
   const onSignUp = async (email: string, password: string, termsOfUse: boolean, privacyPolicy: boolean) => {
     if (!email || !password) {
       updateState('errors', [
@@ -31,13 +48,13 @@ export const useSignUpPage = (
       ]);
       return {displayModal: false, email: ''};
     }
-    const passwordValidationResult = new PasswordValidator().validate(password);
-    if (!passwordValidationResult.isValid) {
+    const validationResult = validatePassword(password);
+    if (!validationResult.isValid) {
       updateState('errors', [
         {
           code: 'PASSWORD_INVALID',
-          error: new Error(passwordValidationResult.errors[0]),
-          message: passwordValidationResult.errors[0],
+          error: new Error(validationResult.errorMessage ?? ''),
+          message: validationResult.errorMessage ?? '',
         },
       ]);
       return {displayModal: false, email: ''};
@@ -64,6 +81,10 @@ export const useSignUpPage = (
       onSignUp,
       error: getErrorMessage(state.errors),
       onRedirect: middleware.redirect,
+      data,
+      setData,
+      modal,
+      setModal,
     },
   };
 };

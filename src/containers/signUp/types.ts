@@ -1,4 +1,24 @@
-export type SignUpResultData = {
+import {Dispatch, SetStateAction} from 'react';
+
+export type SignUpFormData = {
+  email: string;
+  password: string;
+  agreesUserAgreement: boolean;
+  agreesPrivacyPolicy: boolean;
+};
+
+export type SignUpPageProps = {
+  onRedirect: (path: string) => void;
+  onSignUp: (
+    email: string,
+    password: string,
+    privacyPolicy: boolean,
+    termsOfUse: boolean,
+  ) => Promise<{displayModal: boolean; email: string}>;
+  error?: string;
+};
+
+export type SignUpData = {
   error: string;
   onSignUp: (
     email: string,
@@ -7,4 +27,11 @@ export type SignUpResultData = {
     privacyPolicy: boolean,
   ) => Promise<{displayModal: boolean; email: string}>;
   onRedirect: (url: string) => void;
+  data: SignUpFormData;
+  setData: Dispatch<SetStateAction<SignUpFormData>>;
+  modal: {
+    open: boolean;
+    email: string;
+  };
+  setModal: Dispatch<SetStateAction<{open: boolean; email: string}>>;
 };
