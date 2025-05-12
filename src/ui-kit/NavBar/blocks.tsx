@@ -28,6 +28,7 @@ export const NavMenu = ({
   useEffect(() => {
     //todo: we need to fix menu component to close when clicking outside of the avatar and menu
     const handleClickOutside = (event: MouseEvent) => {
+      if (window.innerWidth < 1280) return;
       const target = event.target as HTMLElement;
       if (isMenuOpen && !target.closest('.nav-menu-user-avatar') && !target.closest('.popover-nav-menu-user-avatar')) {
         onToggleMenu();
