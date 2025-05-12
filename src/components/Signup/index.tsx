@@ -4,47 +4,14 @@ import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import SignUpBlock from '@nodeblocks/frontend-signup-block';
 import {CheckPrivacyAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
 import {CheckUserAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
-import {useState} from 'react';
 
 import {links} from '../../constants';
+import {SignUpData, SignUpFormData} from '../../containers/signUp/types';
 import {routes} from '../../routes';
 import {ConfirmEmailModal} from '../../ui-kit/ConfirmEmailModal';
 import {CheckPrivacyAgreement, CheckUserAgreement} from './blocks';
 
-export type SignUpFormData = {
-  email: string;
-  password: string;
-  agreesUserAgreement: boolean;
-  agreesPrivacyPolicy: boolean;
-};
-
-export type SignUpPageProps = {
-  onRedirect: (path: string) => void;
-  onSignUp: (
-    email: string,
-    password: string,
-    privacyPolicy: boolean,
-    termsOfUse: boolean,
-  ) => Promise<{displayModal: boolean; email: string}>;
-  error?: string;
-};
-
-export const SignUpPage = ({onRedirect, onSignUp, error}: SignUpPageProps) => {
-  const [data, setData] = useState<SignUpFormData>({
-    email: '',
-    password: '',
-    agreesPrivacyPolicy: false,
-    agreesUserAgreement: false,
-  });
-
-  const [modal, setModal] = useState<{
-    open: boolean;
-    email: string;
-  }>({
-    open: false,
-    email: '',
-  });
-
+export const SignUpPage = ({onRedirect, onSignUp, error, data, setData, modal, setModal}: SignUpData) => {
   const handleRedirect = (path: string) => () => {
     onRedirect(path);
   };
