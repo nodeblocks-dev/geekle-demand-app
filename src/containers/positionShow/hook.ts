@@ -58,6 +58,7 @@ export const usePositionShowPage = (state: AppState, middleware: AppMiddleware):
           Object.entries(state.loggedInUser.customFields.years_experience).filter(([, value]) => value !== null),
         )
       : {};
+
     await middleware.onCreateOrder(product.organizationId, {
       customer: {
         addressLine1: state.loggedInUser.addressLine1 || '-',
