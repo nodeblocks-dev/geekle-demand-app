@@ -12,7 +12,7 @@ export type PositionShowPageProps = {
 export const PositionShowPage = ({state, middleware}: PositionShowPageProps) => {
   const {data} = usePositionShowPage(state, middleware);
 
-  if (!data.product) {
+  if (!data.product?.id) {
     return <LoadingScreen />;
   }
 

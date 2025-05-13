@@ -1,3 +1,4 @@
+import {IconType} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 
 import {fallbackImageNoBackground} from '../constants';
@@ -9,8 +10,8 @@ export const formatOrganization = (organization: api.OrganizationResponse<Organi
     companyLogoUrl: organization?.logoImageUri || fallbackImageNoBackground,
 
     companyTags: [
-      {key: 'industry', value: organization?.customFields?.industry || '-'},
-      {key: 'url', value: organization?.url || '-'},
+      {key: 'industry', value: organization?.customFields?.industry || '-', icon: 'business' as IconType},
+      {key: 'url', value: organization?.url || '-', icon: 'language' as IconType, link: organization?.url},
     ],
     companyAbout: organization?.description,
     companyActivities: organization?.customFields?.organization_summary,

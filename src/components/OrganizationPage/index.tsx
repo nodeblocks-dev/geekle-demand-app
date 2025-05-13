@@ -7,6 +7,7 @@ import {routes} from '../../routes';
 import {OrganizationCustomFields} from '../../types/organization';
 import {OrganizationTabs} from '../../ui-kit/OrganizationTabs';
 import {formatOrganization} from '../../utils/organizationFormatter';
+import {Tags} from './blocks';
 
 export type OrganizationPageProps = {
   organizationProductsCount: number;
@@ -48,7 +49,17 @@ export const OrganizationPage = ({organizationProductsCount, organization, onRed
           'aboutCompany',
           'corporateInformation',
         ]}
-      />
+      >
+        {({defaultBlocks, blockOrder}) => {
+          return {
+            blocks: {
+              ...defaultBlocks,
+              tags: <Tags tags={data.companyTags} />,
+            },
+            blockOrder: blockOrder,
+          };
+        }}
+      </ViewOrganization>
     </div>
   );
 };

@@ -52,7 +52,7 @@ export default function ApplicationList({
       groupName: 'search',
       command: 'regex',
       value: e.target.value,
-      fields: ['attributes.value', 'name', 'description'],
+      fields: ['attributes.value', 'name', 'description', 'customFields.position_requirements'],
     });
   };
 
