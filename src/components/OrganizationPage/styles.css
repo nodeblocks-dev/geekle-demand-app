@@ -8,6 +8,7 @@
         height: 100%;
         object-fit: cover;
     }
+
     
     > :nth-child(1) {
         background-color: var(--color-surface-primary);
@@ -54,6 +55,16 @@
                > div {
                     width: var(--page-width);
                     margin: 0 auto;
+               }
+
+               > a {
+                    width: var(--page-width);
+                    text-decoration: none;
+                    margin: 0 auto;
+
+                    div {
+                        color: var(--color-text-link);
+                    }
                }
             }
 
