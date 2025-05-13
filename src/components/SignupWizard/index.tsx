@@ -1,9 +1,8 @@
 import './styles.css';
 
-import {Button, Select, Typography} from '@basaldev/blocks-frontend-framework';
+import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import {BasicInformation} from '@nodeblocks/frontend-basic-information-block';
 
-import {prefectures} from '../../constants';
 import {SignUpWizardData} from '../../containers/signUpWizard/types';
 import {SignUpWizardRoutes} from '../../routes';
 import {ProgressBar} from '../../ui-kit/ProgressBar';
@@ -53,68 +52,47 @@ export function SignupWizard({
           title="基本情報"
           onInvalid={() => {}}
           onChange={(_, getValues) => {
-            //todo: fix type error
-            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-            //@ts-ignore
             const values = getValues();
-            delete values.PrefectureSelect;
             setBaseInfo(prev => ({...prev, ...values}));
           }}
           onSubmit={onSubmit('base-info')}
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-expect-error
-          inputs={{
-            FuriganaInput: {
-              label: 'フリガナ',
-              name: 'FuriganaInput',
-              required: true,
-              placeholder: 'フリガナを入力',
-            },
-          }}
           defaultValues={baseInfo}
-          submitLabel={isUpdate ? '保存' : '次へ'}
         >
-          {({defaultBlocks, control}) => {
+          {({defaultBlocks: {furiganaInput, submitButton, ...defaultBlocks}, defaultBlockOrder}) => {
             return {
+              blockOrder: defaultBlockOrder,
               blocks: {
-                ...defaultBlocks.blocks,
-                SubmitButton: () => (
+                ...defaultBlocks,
+                submitButton: (
                   <div className="signup-wizard-button-container">
                     {error.message && <Typography color="error">{error.message}</Typography>}
-                    <Button type="submit" width="full" fill="fill" isDisabled={isBaseInfoNextButtonDisabled}>
+                    <Button
+                      {...submitButton.props}
+                      type="submit"
+                      width="full"
+                      fill="fill"
+                      isDisabled={isBaseInfoNextButtonDisabled}
+                    >
                       {isUpdate ? '保存' : '次へ'}
                     </Button>
                     {isUpdate && (
-                      <Button onClick={onGoBack} width="full" fill="fill0">
+                      <Button {...submitButton.props} onClick={onGoBack} width="full" fill="fill0">
                         戻る
                       </Button>
                     )}
                   </div>
                 ),
-                PrefectureCustomSelect: () => (
-                  <div className="prefecture-custom-select">
-                    <Select
-                      label="都道府県"
-                      name="PrefectureSelect"
-                      isRequired={true}
-                      selectOptionValues={prefectures}
-                      defaultValue={baseInfo.PrefectureSelect}
-                      placeholder="都道府県を選択"
-                      onChange={value => setBaseInfo(prev => ({...prev, PrefectureSelect: value ?? ''}))}
-                    />
-                  </div>
-                ),
+                furiganaInput: {
+                  ...furiganaInput,
+                  props: {
+                    ...furiganaInput.props,
+                    label: 'フリガナ',
+                    name: 'FuriganaInput',
+                    required: true,
+                    placeholder: 'フリガナを入力',
+                  },
+                },
               },
-              control,
-              inputOrder: [
-                'NameInput',
-                'FuriganaInput',
-                'PostalCodeInput',
-                'PrefectureCustomSelect',
-                'CityInput',
-                'AddressInput',
-                'PhoneInput',
-              ],
             };
           }}
         </BasicInformation>

@@ -53,7 +53,7 @@ export const useSignUpWizardPage = (
     );
 
   const isBaseInfoNextButtonDisabled =
-    page === 'base-info' && (Object.values(baseInfo).some(value => value === '') || isNotUpdated);
+    page === 'base-info' && (Object.values(baseInfo).some(value => value === '' || value === null) || isNotUpdated);
 
   const onSubmit = (step: SignUpWizardRoutes) => {
     if (step === 'base-info') {
