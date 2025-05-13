@@ -113,12 +113,12 @@ export const formatProduct = (product: api.ProductResponse<ProductCustomFields>)
         {
           icon: 'sticky_note_2',
           label: '業務内容',
-          value: product?.customFields?.position_requirements,
+          value: product?.description,
         },
         {
           icon: 'home_work',
           label: '募集要項',
-          value: product?.description,
+          value: product?.customFields?.position_requirements,
         },
         {
           label: '勤務地',
