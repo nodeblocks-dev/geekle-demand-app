@@ -57,7 +57,8 @@ export function SignupWizard({
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
             //@ts-ignore
             const values = getValues();
-            setBaseInfo(values);
+            delete values.PrefectureSelect;
+            setBaseInfo(prev => ({...prev, ...values}));
           }}
           onSubmit={onSubmit('base-info')}
           // eslint-disable-next-line @typescript-eslint/ban-ts-comment
