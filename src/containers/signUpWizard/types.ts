@@ -41,5 +41,4 @@ export type SignUpWizardData = {
     setError: (name: keyof SignupWizardValues['base-info'], error: {message: string}) => void,
     getValues: () => SignupWizardValues['base-info'],
   ) => void;
-  onBasicInformationBlur: () => void;
 };

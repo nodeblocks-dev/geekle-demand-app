@@ -81,7 +81,7 @@ export const validatePhoneNumber = (value: string): ValidationResult => {
 
   // Phone number regex - Japanese format
   // Accepts formats like: 0312345678, 03-1234-5678, 090-1234-5678
-  const phoneRegex = /^(?:\d{2,3}-\d{4}-\d{4}|\d{9,11})$/;
+  const phoneRegex = /^\d{2}(?:-\d{4}-\d{4}|\d{7,9}|\d-\d{3,4}-\d{4})$/;
 
   if (!phoneRegex.test(value)) {
     return {

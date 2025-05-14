@@ -23,7 +23,6 @@ const validateMap: Record<
   FuriganaInput: validateFurigana,
   NameInput: validateName,
   PostalCodeInput: validatePostalCode,
-  // PrefectureSelect: validateAddress,
   CityInput: validateAddress,
   AddressInput: validateAddress,
   PhoneInput: validatePhoneNumber,
@@ -48,7 +47,6 @@ export const useSignUpWizardPage = (
   const isUpdate = search.get('update') === 'true';
 
   const [baseInfo, setBaseInfo] = useState<SignupWizardValues['base-info']>(defaultBaseInfo);
-  const [previousBaseInfo, setPreviousBaseInfo] = useState<SignupWizardValues['base-info']>(defaultBaseInfo);
 
   const [error, setError] = useState<{key: string; message: string}>({
     key: '',
@@ -182,10 +180,6 @@ export const useSignUpWizardPage = (
     return true;
   };
 
-  const onBasicInformationBlur = () => {
-    setPreviousBaseInfo({...baseInfo});
-  };
-
   const onBasicInformationChange = (
     setError: (name: keyof SignupWizardValues['base-info'], error: {message: string}) => void,
     getValues: () => SignupWizardValues['base-info'],
@@ -215,11 +209,11 @@ export const useSignUpWizardPage = (
 
     const data = getValues();
 
-    setPreviousBaseInfo({...baseInfo});
+    const previousData = {...baseInfo};
 
     setBaseInfo(data);
 
-    const fieldName = getChangingField(data, previousBaseInfo);
+    const fieldName = getChangingField(data, previousData);
     const fieldValue = fieldName ? data[fieldName as keyof SignupWizardValues['base-info']] : null;
 
     if (fieldName && fieldName in validateMap) {
@@ -244,7 +238,6 @@ export const useSignUpWizardPage = (
       onGoBack,
       isUpdate,
       onBasicInformationChange,
-      onBasicInformationBlur,
     },
   };
 };

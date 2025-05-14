@@ -35,7 +35,6 @@ export function SignupWizard({
   onSubmit,
   onGoBack,
   onBasicInformationChange,
-  onBasicInformationBlur,
 }: SignUpWizardData) {
   return (
     <div className="signup-wizard-container">
@@ -55,7 +54,6 @@ export function SignupWizard({
           onChange={onBasicInformationChange}
           onSubmit={onSubmit('base-info')}
           defaultValues={defaultBaseInfo}
-          onBlur={onBasicInformationBlur}
         >
           {({defaultBlocks: {furiganaInput, submitButton, ...defaultBlocks}, defaultBlockOrder}) => {
             return {
