@@ -57,13 +57,21 @@ export const AppliedPage = ({
         onSearchChange={onSearchChange}
         searchPlaceholder="社名など、フリーワードで検索"
       />
-      <ListOrder
-        orders={data}
-        hasMore={false}
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        //@ts-ignore
-        onClickOrder={data => (!data.isActive ? undefined : onRedirect(routes.positionId(data.id)))}
-      />
+      {!data?.length ? (
+        <div className="applied-orders-empty">
+          <Typography size="M" weight="bold">
+            応募された求人はありません
+          </Typography>
+        </div>
+      ) : (
+        <ListOrder
+          orders={data}
+          hasMore={false}
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          //@ts-ignore
+          onClickOrder={data => (!data.isActive ? undefined : onRedirect(routes.positionId(data.id)))}
+        />
+      )}
       <div ref={loadMoreRef} className="fetch-more-block" />
       {isLoading && <Loader className="loader-container" />}
     </div>
