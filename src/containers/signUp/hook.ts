@@ -1,22 +1,30 @@
 import {useState} from 'react';
 
 import {errorMessages} from '../../constants';
-import {AppMiddleware, AppState, UpdateState} from '../../types/common';
-import {getErrorMessage} from '../../utils/common';
-import {validatePassword} from '../../utils/validation';
+import {AppMiddleware, Toast, UpdateState} from '../../types/common';
+import {validateEmail, validatePassword, ValidationResult} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {SignUpData, SignUpFormData} from './types';
 
+const validateMap: Record<keyof SignUpData['errors'], (value: string) => ValidationResult> = {
+  email: validateEmail,
+  password: validatePassword,
+};
+
 export const useSignUpPage = (
-  state: AppState,
   middleware: AppMiddleware,
   updateState: UpdateState,
+  toast: Toast,
 ): ResultRender<SignUpData> => {
   const [data, setData] = useState<SignUpFormData>({
     email: '',
     password: '',
     agreesPrivacyPolicy: false,
     agreesUserAgreement: false,
+  });
+  const [errors, setErrors] = useState<SignUpData['errors']>({
+    email: '',
+    password: '',
   });
 
   const [modal, setModal] = useState<{
@@ -65,26 +73,32 @@ export const useSignUpPage = (
     if (result.ok) {
       return {displayModal: true, email: result.value.email || ''};
     }
-    updateState('errors', [
-      {
-        code: 'SIGN_UP_FAILED',
-        error: new Error(result.error.message),
-        message: result.error.message,
-      },
-    ]);
+    toast.error(errorMessages.SIGN_UP_FAILED);
     return {displayModal: false, email: ''};
+  };
+
+  const onInputChange = (name: keyof SignUpData['errors']) => (value: string | boolean) => {
+    setData({...data, [name]: value});
+
+    const validationResult = validateMap[name](value as string);
+    let errorMessage = '';
+    if (!validationResult.isValid) {
+      errorMessage = validationResult.errorMessage ?? '';
+    }
+    setErrors({...errors, [name]: errorMessage});
   };
 
   return {
     type: 'render',
     data: {
       onSignUp,
-      error: getErrorMessage(state.errors),
+      errors,
       onRedirect: middleware.redirect,
       data,
       setData,
       modal,
       setModal,
+      onInputChange,
     },
   };
 };

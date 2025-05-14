@@ -5,16 +5,6 @@
   .nbb-signin-link {
     justify-content: center;
   }
-
-  .MuiInput-root {
-    border-color: var(--color-border-mid-emphasis);
-    background-color: var(--color-background-primary);
-
-    input {
-      border-color: var(--color-border-mid-emphasis);
-      background-color: var(--color-background-primary);
-    }
-  }
 }
 
 .nbb-signup-container {

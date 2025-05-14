@@ -19,7 +19,10 @@ export type SignUpPageProps = {
 };
 
 export type SignUpData = {
-  error: string;
+  errors: {
+    email: string;
+    password: string;
+  };
   onSignUp: (
     email: string,
     password: string,
@@ -34,4 +37,5 @@ export type SignUpData = {
     email: string;
   };
   setModal: Dispatch<SetStateAction<{open: boolean; email: string}>>;
+  onInputChange: (name: keyof SignUpData['errors']) => (value: string | boolean) => void;
 };

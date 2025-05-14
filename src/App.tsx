@@ -169,7 +169,7 @@ function App() {
             break;
           }
           case 'sign_up': {
-            Page = <SignUpPage state={state} middleware={middleware} updateState={updateState} />;
+            Page = <SignUpPage middleware={middleware} updateState={updateState} toast={toast} />;
             break;
           }
           case 'verify_email_success': {
