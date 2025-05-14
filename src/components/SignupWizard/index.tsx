@@ -35,6 +35,7 @@ export function SignupWizard({
   onSubmit,
   onGoBack,
   onBasicInformationChange,
+  initialStep,
 }: SignUpWizardData) {
   return (
     <div className="signup-wizard-container">
@@ -101,6 +102,7 @@ export function SignupWizard({
           onRedirect={onRedirect}
           experience={user?.customFields?.years_experience ?? {}}
           isUpdate={isUpdate}
+          initialStep={initialStep}
         />
       )}
       {page === 'skills' && (

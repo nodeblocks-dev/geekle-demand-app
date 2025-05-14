@@ -13,6 +13,7 @@ export type BasicInformationProps = {
   categories: api.CategoryResponse[];
   experience: SignupWizardValues['experience'];
   isUpdate?: boolean;
+  initialStep?: 'experience' | 'years';
 };
 
 export const ExperienceInformation = ({
@@ -21,10 +22,11 @@ export const ExperienceInformation = ({
   categories,
   experience,
   isUpdate,
+  initialStep = 'experience',
 }: BasicInformationProps) => {
   const defaultExperience = Object.keys(experience).filter(key => experience[key]);
 
-  const [step, setStep] = useState<'experience' | 'years'>('experience');
+  const [step, setStep] = useState<typeof initialStep>(initialStep);
   const [selectedAttributes, setSelectedAttributes] = useState<string[]>(defaultExperience);
   const [years, setYears] = useState<Record<string, string | null>>(experience);
 
@@ -158,7 +160,7 @@ export const SkillsInformation = ({
 
   const onBack = () => {
     if (experienceKeys.indexOf(step) === 0) {
-      onRedirect(routes.signUpWizard('experience'));
+      onRedirect(`${routes.signUpWizard('experience')}?initialStep=${'years'}${isUpdate ? '&update=true' : ''}`);
     } else {
       setStep(experienceKeys[experienceKeys.indexOf(step) - 1]);
     }

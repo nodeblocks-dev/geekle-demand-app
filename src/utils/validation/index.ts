@@ -11,6 +11,13 @@ export const validateName = (value: string): ValidationResult => {
     return {isValid: false, errorMessage: '名前を入力してください'};
   }
 
+  if (value.length > 100) {
+    return {
+      isValid: false,
+      errorMessage: '名前は100文字以内で入力してください',
+    };
+  }
+
   // Check for valid name characters (includes English, Japanese, and spaces)
   // This regex allows Japanese characters, English letters, and spaces
   // Maximum length of 100 characters
@@ -30,6 +37,13 @@ export const validateFurigana = (value: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
     return {isValid: false, errorMessage: 'フリガナを入力してください'};
+  }
+
+  if (value.length > 100) {
+    return {
+      isValid: false,
+      errorMessage: 'フリガナは100文字以内で入力してください',
+    };
   }
 
   // Check for valid katakana characters only

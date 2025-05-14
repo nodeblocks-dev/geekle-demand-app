@@ -45,6 +45,7 @@ export const useSignUpWizardPage = (
   const page = state.signUpWizardPage as SignUpWizardData['page'];
   const search = new URLSearchParams(window.location.search);
   const isUpdate = search.get('update') === 'true';
+  const initialStep = (search.get('initialStep') ?? undefined) as SignUpWizardData['initialStep'];
 
   const [baseInfo, setBaseInfo] = useState<SignupWizardValues['base-info']>(defaultBaseInfo);
 
@@ -238,6 +239,7 @@ export const useSignUpWizardPage = (
       onGoBack,
       isUpdate,
       onBasicInformationChange,
+      initialStep,
     },
   };
 };
