@@ -3,9 +3,9 @@ import './styles.css';
 import {DesktopChat, MobileConversationList} from '@nodeblocks/frontend-chat-block';
 import React from 'react';
 
-import {fallbackIcon} from '../../constants';
 import {routes} from '../../routes';
 import {Message, Topic} from '../../types/common';
+import {messageFormatter, topicFormatter} from '../../utils/chatFormatter';
 import {getAvatarColor} from '../../utils/common';
 
 export type DesktopChatPageProps = {
@@ -36,6 +36,9 @@ export const DesktopChatPage = ({
     await onSendMessage(message);
   };
 
+  const formattedMessages = messageFormatter(messages, selectedTopic);
+  const formattedTopics = topicFormatter(topics, messages, selectedTopic);
+
   return (
     <React.Fragment>
       <div className="chat-block-container-desktop">
@@ -52,12 +55,7 @@ export const DesktopChatPage = ({
             onScrollTop: onLoadMoreMessages,
           }}
           onMessage={handleSendMessage}
-          messages={messages?.map(message => ({
-            ...message,
-            avatarColor: getAvatarColor(message?.topicId),
-            avatarUrl: message?.organizationId ? fallbackIcon : undefined,
-            isOwnMessage: !message?.organizationId,
-          }))}
+          messages={formattedMessages}
           labels={{
             chatViewHeadingButtonText: '応募詳細',
             chatViewHeadingText: selectedTopic?.name || '-',
@@ -74,18 +72,7 @@ export const DesktopChatPage = ({
             isLoading: isLoading.topics,
             onScrollBottom: onLoadMoreTopics,
           }}
-          topics={topics?.map(topic => ({
-            id: topic.id || '',
-            title: topic?.name || '-',
-            avatar: {
-              avatarColor: getAvatarColor(topic?.id || ''),
-              avatarSize: 'medium',
-            },
-            href: routes.topicMessagesDesktop(topic.id),
-            dateTime: new Date(topic?.lastMessage?.createdAt || topic?.createdAt || '').toLocaleString() || '-',
-            content: selectedTopic?.id === topic.id ? messages?.[0]?.content : topic?.lastMessage?.content,
-            unreadCount: selectedTopic?.id === topic.id ? 0 : topic?.unreadCount || 0,
-          }))}
+          topics={formattedTopics}
         />
       </div>
       <div className="chat-block-container-mobile">
@@ -104,18 +91,7 @@ export const DesktopChatPage = ({
             defaultValue: '',
             onChange: () => {},
           }}
-          topics={topics?.map(topic => ({
-            id: topic.id || '',
-            title: topic?.name || '-',
-            avatar: {
-              avatarColor: getAvatarColor(topic?.id || ''),
-              avatarSize: 'medium',
-            },
-            href: routes.topicMessagesMobile(topic.id),
-            dateTime: new Date(topic?.lastMessage?.createdAt || topic?.createdAt || '').toLocaleString() || '-',
-            content: selectedTopic?.id === topic.id ? messages?.[0]?.content : topic?.lastMessage?.content,
-            unreadCount: selectedTopic?.id === topic.id ? 0 : topic?.unreadCount || 0,
-          }))}
+          topics={formattedTopics}
         >
           {({defaultBlocks}) => {
             return {
