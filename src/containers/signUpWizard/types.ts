@@ -1,5 +1,3 @@
-import {Dispatch, SetStateAction} from 'react';
-
 import {SignUpWizardRoutes} from '../../routes';
 import {Attribute, Category} from '../../types/common';
 import {CustomUser} from '../../types/user';
@@ -31,8 +29,7 @@ export type SignUpWizardData = {
   page: SignUpWizardRoutes;
   isUpdate: boolean;
   user?: CustomUser;
-  baseInfo: SignupWizardValues['base-info'];
-  setBaseInfo: Dispatch<SetStateAction<SignupWizardValues['base-info']>>;
+  defaultBaseInfo: SignupWizardValues['base-info'];
   error: {key: string; message: string};
   isShowProgressBar: boolean;
   isBaseInfoNextButtonDisabled: boolean;
@@ -40,4 +37,9 @@ export type SignUpWizardData = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   onSubmit: (step: SignUpWizardRoutes) => (data: any) => Promise<any>;
   onGoBack: () => void;
+  onBasicInformationChange: (
+    setError: (name: keyof SignupWizardValues['base-info'], error: {message: string}) => void,
+    getValues: () => SignupWizardValues['base-info'],
+  ) => void;
+  onBasicInformationBlur: () => void;
 };
