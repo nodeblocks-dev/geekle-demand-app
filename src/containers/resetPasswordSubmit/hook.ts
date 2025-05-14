@@ -1,16 +1,26 @@
+import {useState} from 'react';
+
 import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
-import {getErrorMessage} from '../../utils/common';
 import {validatePassword} from '../../utils/validation';
 import {ResultRender} from '../types';
-import {ResetPasswordSubmitResultData} from './types';
+import {ResetPasswordSubmitData, ResetPasswordSubmitResultData} from './types';
 
 export const useResetPasswordSubmitPage = (
   state: AppState,
   middleware: AppMiddleware,
   toast: {error: (message: string) => void},
 ): ResultRender<ResetPasswordSubmitResultData> => {
+  const [data, setData] = useState<ResetPasswordSubmitData>({
+    password: '',
+    confirmPassword: '',
+  });
+  const [errors, setErrors] = useState<ResetPasswordSubmitData>({
+    password: '',
+    confirmPassword: '',
+  });
+
   const onSubmitResetPassword = async (password: string, repeatPassword: string) => {
     if (!password || !repeatPassword) {
       toast.error(errorMessages.ALL_FIELDS_REQUIRED);
@@ -28,17 +38,52 @@ export const useResetPasswordSubmitPage = (
       token: state.resetPasswordToken,
     });
 
-    if (res) {
+    if (res.ok) {
       middleware.redirect(routes.resetPasswordSuccess);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(errorMessages.LINK_IS_INVALID);
     }
   };
+
+  function validateInput(value: string, name?: string) {
+    let errorMessage = '';
+
+    if (name === 'password') {
+      const validationResult = validatePassword(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    if (name === 'confirmPassword') {
+      const validationResult = validatePassword(data.password, value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  }
+
+  const onInputChange = (name: keyof ResetPasswordSubmitData) => (value: string) => {
+    setData({...data, [name]: value});
+
+    const errorMessage = validateInput(value, name);
+    setErrors({...errors, [name]: errorMessage});
+  };
+
+  const hasEmptyFields = Object.values(data).some(value => value === '');
+  const hasErrors = Object.values(errors).some(error => error !== '');
+
+  const isSubmitDisabled = hasEmptyFields || hasErrors;
 
   return {
     type: 'render',
     data: {
       onSubmitResetPassword,
+      onInputChange,
+      errors,
+      isSubmitDisabled,
     },
   };
 };

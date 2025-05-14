@@ -9,9 +9,7 @@ export type ResetPasswordSubmitPageProps = {
 };
 
 export const ResetPasswordSubmitPage = ({state, middleware, toast}: ResetPasswordSubmitPageProps) => {
-  const {
-    data: {onSubmitResetPassword},
-  } = useResetPasswordSubmitPage(state, middleware, toast);
+  const {data} = useResetPasswordSubmitPage(state, middleware, toast);
 
-  return <ResetPasswordSubmitBasePage onSubmitResetPassword={onSubmitResetPassword} />;
+  return <ResetPasswordSubmitBasePage {...data} />;
 };
