@@ -70,6 +70,8 @@ export const pageSize = {
   usersList: 20,
   categories: 100,
   organizationProducts: 20,
+  myPageProductsList: 10,
+  homeProductsList: 5,
 };
 
 export const years_experience = [
