@@ -11,7 +11,16 @@ import {routes} from '../../routes';
 import {ConfirmEmailModal} from '../../ui-kit/ConfirmEmailModal';
 import {CheckPrivacyAgreement, CheckUserAgreement} from './blocks';
 
-export const SignUpPage = ({onRedirect, onSignUp, error, data, setData, modal, setModal}: SignUpData) => {
+export const SignUpPage = ({
+  onRedirect,
+  onSignUp,
+  errors,
+  data,
+  setData,
+  modal,
+  setModal,
+  onInputChange,
+}: SignUpData) => {
   const handleRedirect = (path: string) => () => {
     onRedirect(path);
   };
@@ -63,19 +72,19 @@ export const SignUpPage = ({onRedirect, onSignUp, error, data, setData, modal, s
             label: 'メールアドレス',
             placeholder: 'メールアドレスを入力',
             name: 'email',
-            onChange: handleChange('email'),
+            onChange: onInputChange('email'),
+            errorText: errors.email,
           },
           PasswordField: {
             label: 'パスワード',
             placeholder: 'パスワードを入力',
             name: 'password',
-            errorText: error,
-            onChange: handleChange('password'),
+            errorText: errors.password,
+            onChange: onInputChange('password'),
           },
-
           RegisterButton: {
             children: '登録',
-            disable: !Object.values(data).every(value => value),
+            disable: !Object.values(data).every(value => value) || Object.values(errors).some(error => error),
           },
           GotoSignIn: {
             content: (

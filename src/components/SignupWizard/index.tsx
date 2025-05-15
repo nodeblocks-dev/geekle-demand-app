@@ -28,13 +28,14 @@ export function SignupWizard({
   categories,
   attributes,
   isUpdate,
-  baseInfo,
-  setBaseInfo,
+  defaultBaseInfo,
   error,
   isShowProgressBar,
   isBaseInfoNextButtonDisabled,
   onSubmit,
   onGoBack,
+  onBasicInformationChange,
+  initialStep,
 }: SignUpWizardData) {
   return (
     <div className="signup-wizard-container">
@@ -51,12 +52,9 @@ export function SignupWizard({
         <BasicInformation
           title="基本情報"
           onInvalid={() => {}}
-          onChange={(_, getValues) => {
-            const values = getValues();
-            setBaseInfo(prev => ({...prev, ...values}));
-          }}
+          onChange={onBasicInformationChange}
           onSubmit={onSubmit('base-info')}
-          defaultValues={baseInfo}
+          defaultValues={defaultBaseInfo}
         >
           {({defaultBlocks: {furiganaInput, submitButton, ...defaultBlocks}, defaultBlockOrder}) => {
             return {
@@ -104,6 +102,7 @@ export function SignupWizard({
           onRedirect={onRedirect}
           experience={user?.customFields?.years_experience ?? {}}
           isUpdate={isUpdate}
+          initialStep={initialStep}
         />
       )}
       {page === 'skills' && (

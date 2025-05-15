@@ -1,15 +1,15 @@
 import {SignUpPage as SignUpBasePage} from '../../components/Signup';
-import {AppMiddleware, AppState, UpdateState} from '../../types/common';
+import {AppMiddleware, Toast, UpdateState} from '../../types/common';
 import {useSignUpPage} from './hook';
 
 export type SignUpPageProps = {
-  state: AppState;
   middleware: AppMiddleware;
   updateState: UpdateState;
+  toast: Toast;
 };
 
-export const SignUpPage = ({state, middleware, updateState}: SignUpPageProps) => {
-  const {data} = useSignUpPage(state, middleware, updateState);
+export const SignUpPage = ({middleware, updateState, toast}: SignUpPageProps) => {
+  const {data} = useSignUpPage(middleware, updateState, toast);
 
   return <SignUpBasePage {...data} />;
 };

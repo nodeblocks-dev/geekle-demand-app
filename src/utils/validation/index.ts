@@ -1,4 +1,5 @@
 import {errorMessages} from '../../constants';
+import {limits} from '../../constants/validation';
 
 export type ValidationResult = {
   isValid: boolean;
@@ -11,15 +12,48 @@ export const validateName = (value: string): ValidationResult => {
     return {isValid: false, errorMessage: '名前を入力してください'};
   }
 
+  if (value.length > limits.textInput.maxLength) {
+    return {
+      isValid: false,
+      errorMessage: `名前は${limits.textInput.maxLength}文字以内で入力してください`,
+    };
+  }
+
   // Check for valid name characters (includes English, Japanese, and spaces)
   // This regex allows Japanese characters, English letters, and spaces
-  // Maximum length of 35 characters
-  const nameRegex = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}a-zA-Z\s]{1,35}$/u;
+  const nameRegex = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}a-zA-Z\s]*$/u;
 
   if (!nameRegex.test(value)) {
     return {
       isValid: false,
       errorMessage: '名前に無効な文字が含まれています',
+    };
+  }
+
+  return {isValid: true};
+};
+
+export const validateFurigana = (value: string): ValidationResult => {
+  // Empty check
+  if (!value || !value.trim()) {
+    return {isValid: false, errorMessage: 'フリガナを入力してください'};
+  }
+
+  if (value.length > limits.textInput.maxLength) {
+    return {
+      isValid: false,
+      errorMessage: `フリガナは${limits.textInput.maxLength}文字以内で入力してください`,
+    };
+  }
+
+  // Check for valid katakana characters only
+  // This regex allows only katakana and spaces
+  const katakanaRegex = /^[\p{Script=Katakana}\s]*$/u;
+
+  if (!katakanaRegex.test(value)) {
+    return {
+      isValid: false,
+      errorMessage: 'フリガナはカタカナで入力してください',
     };
   }
 
@@ -60,7 +94,7 @@ export const validatePhoneNumber = (value: string): ValidationResult => {
 
   // Phone number regex - Japanese format
   // Accepts formats like: 0312345678, 03-1234-5678, 090-1234-5678
-  const phoneRegex = /^0\d{1,4}-?\d{1,4}-?\d{4}$/;
+  const phoneRegex = /^\d{2}(?:-\d{4}-\d{4}|\d{7,9}|\d-\d{3,4}-\d{4})$/;
 
   if (!phoneRegex.test(value)) {
     return {
@@ -114,6 +148,14 @@ export const validateAddress = (value: string): ValidationResult => {
   // Empty check
   if (!value.trim()) {
     return {isValid: false, errorMessage: '住所を入力してください'};
+  }
+
+  // Max length check
+  if (value.length > limits.textInput.maxLength) {
+    return {
+      isValid: false,
+      errorMessage: `住所は${limits.textInput.maxLength}文字以内で入力してください`,
+    };
   }
 
   // For addresses, we just check if it's not empty and has reasonable length

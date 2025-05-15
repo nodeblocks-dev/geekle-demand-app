@@ -35,6 +35,7 @@ export const errorMessages = {
   ERROR_PASSWORD_CHANGE: 'パスワードの変更に失敗しました',
   PASSWORD_INVALID: '数字と小文字のアルファベットを1文字以上含めてください',
   SIGN_UP_FAILED: 'メールアドレスはすでに存在します',
+  LINK_IS_INVALID: 'リンクが無効です',
 };
 
 export const successMessages = {

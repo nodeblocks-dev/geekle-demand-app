@@ -5,16 +5,24 @@ import {routes, SignUpWizardRoutes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
 import {UpdateUser} from '../../types/user';
 import {getErrorMessage} from '../../utils/common';
-import {validateName, validatePhoneNumber, validatePostalCode, ValidationResult} from '../../utils/validation';
+import {
+  validateFurigana,
+  validateName,
+  validatePhoneNumber,
+  validatePostalCode,
+  ValidationResult,
+} from '../../utils/validation';
 import {validateAddress} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {SignUpWizardData, SignupWizardValues} from './types';
 
-const validateMap: Record<keyof SignupWizardValues['base-info'], (value: string) => ValidationResult> = {
-  FuriganaInput: validateName,
+const validateMap: Record<
+  keyof Omit<SignupWizardValues['base-info'], 'PrefectureSelect'>,
+  (value: string) => ValidationResult
+> = {
+  FuriganaInput: validateFurigana,
   NameInput: validateName,
   PostalCodeInput: validatePostalCode,
-  PrefectureSelect: validateAddress,
   CityInput: validateAddress,
   AddressInput: validateAddress,
   PhoneInput: validatePhoneNumber,
@@ -37,8 +45,10 @@ export const useSignUpWizardPage = (
   const page = state.signUpWizardPage as SignUpWizardData['page'];
   const search = new URLSearchParams(window.location.search);
   const isUpdate = search.get('update') === 'true';
+  const initialStep = (search.get('initialStep') ?? undefined) as SignUpWizardData['initialStep'];
 
   const [baseInfo, setBaseInfo] = useState<SignupWizardValues['base-info']>(defaultBaseInfo);
+
   const [error, setError] = useState<{key: string; message: string}>({
     key: '',
     message: '',
@@ -52,8 +62,20 @@ export const useSignUpWizardPage = (
       ([key, value]) => value === defaultBaseInfo[key as keyof SignupWizardValues['base-info']],
     );
 
+  const validateField = ([key, value]: [string, string]) => {
+    const validate = validateMap[key as keyof Omit<SignupWizardValues['base-info'], 'PrefectureSelect'>];
+    const validationResult = validate(value);
+    return validationResult.isValid;
+  };
+
+  const isFormValid = Object.entries(baseInfo)
+    .filter(([key, value]) => value !== null && key in validateMap)
+    .map(validateField)
+    .every(val => val);
+
   const isBaseInfoNextButtonDisabled =
-    page === 'base-info' && (Object.values(baseInfo).some(value => value === '' || value === null) || isNotUpdated);
+    page === 'base-info' &&
+    (!isFormValid || Object.values(baseInfo).some(value => value === '' || value === null) || isNotUpdated);
 
   const onSubmit = (step: SignUpWizardRoutes) => {
     if (step === 'base-info') {
@@ -159,6 +181,48 @@ export const useSignUpWizardPage = (
     return true;
   };
 
+  const onBasicInformationChange = (
+    setError: (name: keyof SignupWizardValues['base-info'], error: {message: string}) => void,
+    getValues: () => SignupWizardValues['base-info'],
+  ) => {
+    const getChangingField = (
+      currentValues: SignupWizardValues['base-info'],
+      defaultValues: SignupWizardValues['base-info'],
+    ) => {
+      const changedField = Object.entries(currentValues).find(
+        ([key, value]) => value !== defaultValues[key as keyof SignupWizardValues['base-info']],
+      );
+      return changedField?.[0];
+    };
+
+    const validateField = ([key, value]: [string, string]) => {
+      const validate = validateMap[key as keyof Omit<SignupWizardValues['base-info'], 'PrefectureSelect'>];
+      const validationResult = validate(value);
+
+      let message = '';
+      if (!validationResult.isValid) {
+        message = validationResult.errorMessage ?? '';
+      }
+      const res = [key, message];
+
+      return res;
+    };
+
+    const data = getValues();
+
+    const previousData = {...baseInfo};
+
+    setBaseInfo(data);
+
+    const fieldName = getChangingField(data, previousData);
+    const fieldValue = fieldName ? data[fieldName as keyof SignupWizardValues['base-info']] : null;
+
+    if (fieldName && fieldName in validateMap) {
+      const validationResult = validateField([fieldName, fieldValue || '']);
+      setError(fieldName as keyof SignupWizardValues['base-info'], {message: validationResult[1]});
+    }
+  };
+
   return {
     type: 'render',
     data: {
@@ -167,14 +231,15 @@ export const useSignUpWizardPage = (
       categories: state.categories || [],
       attributes: state.attributes || [],
       user: state.loggedInUser || undefined,
-      baseInfo,
-      setBaseInfo,
+      defaultBaseInfo,
       error,
       isShowProgressBar,
       isBaseInfoNextButtonDisabled,
       onSubmit,
       onGoBack,
       isUpdate,
+      onBasicInformationChange,
+      initialStep,
     },
   };
 };
