@@ -1,4 +1,5 @@
 import {errorMessages} from '../../constants';
+import {limits} from '../../constants/validation';
 
 export type ValidationResult = {
   isValid: boolean;
@@ -11,17 +12,16 @@ export const validateName = (value: string): ValidationResult => {
     return {isValid: false, errorMessage: '名前を入力してください'};
   }
 
-  if (value.length > 100) {
+  if (value.length > limits.textInput.maxLength) {
     return {
       isValid: false,
-      errorMessage: '名前は100文字以内で入力してください',
+      errorMessage: `名前は${limits.textInput.maxLength}文字以内で入力してください`,
     };
   }
 
   // Check for valid name characters (includes English, Japanese, and spaces)
   // This regex allows Japanese characters, English letters, and spaces
-  // Maximum length of 100 characters
-  const nameRegex = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}a-zA-Z\s]{1,100}$/u;
+  const nameRegex = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}a-zA-Z\s]*$/u;
 
   if (!nameRegex.test(value)) {
     return {
@@ -39,17 +39,16 @@ export const validateFurigana = (value: string): ValidationResult => {
     return {isValid: false, errorMessage: 'フリガナを入力してください'};
   }
 
-  if (value.length > 100) {
+  if (value.length > limits.textInput.maxLength) {
     return {
       isValid: false,
-      errorMessage: 'フリガナは100文字以内で入力してください',
+      errorMessage: `フリガナは${limits.textInput.maxLength}文字以内で入力してください`,
     };
   }
 
   // Check for valid katakana characters only
   // This regex allows only katakana and spaces
-  // Maximum length of 100 characters
-  const katakanaRegex = /^[\p{Script=Katakana}\s]{1,100}$/u;
+  const katakanaRegex = /^[\p{Script=Katakana}\s]*$/u;
 
   if (!katakanaRegex.test(value)) {
     return {
@@ -152,10 +151,10 @@ export const validateAddress = (value: string): ValidationResult => {
   }
 
   // Max length check
-  if (value.length > 100) {
+  if (value.length > limits.textInput.maxLength) {
     return {
       isValid: false,
-      errorMessage: '住所は100文字以内で入力してください',
+      errorMessage: `住所は${limits.textInput.maxLength}文字以内で入力してください`,
     };
   }
 
