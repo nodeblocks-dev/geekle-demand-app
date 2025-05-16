@@ -134,6 +134,19 @@ button {
     }
 }
 
+.nav-back-button span, .filter-header-back-button span {
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+
+    &:hover {
+        background-color: #C9D0DA80;
+    }
+}
+
 .MuiInput-multiline, .MuiSelect-listbox {
     scrollbar-width: thin;
     scrollbar-color: var(--color-grey-75) transparent;
