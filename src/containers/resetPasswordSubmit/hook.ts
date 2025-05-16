@@ -12,6 +12,9 @@ export const useResetPasswordSubmitPage = (
   middleware: AppMiddleware,
   toast: {error: (message: string) => void},
 ): ResultRender<ResetPasswordSubmitResultData> => {
+  const searchParams = new URLSearchParams(window.location.search);
+  const email = (searchParams.get('email') || '').replace(' ', '+');
+
   const [data, setData] = useState<ResetPasswordSubmitData>({
     password: '',
     confirmPassword: '',
@@ -39,7 +42,8 @@ export const useResetPasswordSubmitPage = (
     });
 
     if (res.ok) {
-      middleware.redirect(routes.resetPasswordSuccess);
+      await middleware.onActionLogin({email, password});
+      middleware.onSuccessLogin(routes.resetPasswordSuccess);
     } else {
       toast.error(errorMessages.LINK_IS_INVALID);
     }

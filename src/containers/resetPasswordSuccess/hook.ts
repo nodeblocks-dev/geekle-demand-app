@@ -7,7 +7,7 @@ export const useResetPasswordSuccessPage = (
   middleware: AppMiddleware,
 ): ResultRender<ResetPasswordSuccessResultData> => {
   const onRedirect = () => {
-    middleware.redirect(routes.login);
+    middleware.redirect(routes.positions);
   };
 
   return {
