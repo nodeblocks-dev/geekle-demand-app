@@ -10,8 +10,17 @@ export type ChangeEmailSettingsPageProps = {
 
 export const ChangeEmailSettingsPage = ({state, middleware, toast}: ChangeEmailSettingsPageProps) => {
   const {
-    data: {onSubmit, email},
+    data: {onSubmit, email, newEmail, emailError, onChange, isSubmitDisabled},
   } = useChangeEmailSettingsPage(state, middleware, toast);
 
-  return <SettingsChangeEmailPage email={email} onSubmit={onSubmit} />;
+  return (
+    <SettingsChangeEmailPage
+      email={email}
+      newEmail={newEmail}
+      emailError={emailError}
+      onChange={onChange}
+      isSubmitDisabled={isSubmitDisabled}
+      onSubmit={onSubmit}
+    />
+  );
 };

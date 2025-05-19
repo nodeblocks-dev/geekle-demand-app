@@ -10,6 +10,8 @@ export type ChangePasswordSettingsData = {
   setShowNewPassword: Dispatch<SetStateAction<boolean>>;
   showRepeatPassword: boolean;
   setShowRepeatPassword: Dispatch<SetStateAction<boolean>>;
+  onInputChange: (value: string, name?: keyof ChangePasswordForm) => void;
+  errors: ChangePasswordForm;
 };
 
 export type ChangePasswordForm = {

@@ -17,6 +17,11 @@ export const useChangePasswordSettingsPage = (
     newPassword: '',
     repeatPassword: '',
   });
+  const [errors, setErrors] = useState<ChangePasswordForm>({
+    oldPassword: '',
+    newPassword: '',
+    repeatPassword: '',
+  });
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
@@ -43,6 +48,7 @@ export const useChangePasswordSettingsPage = (
       password,
       id: state.loggedInUser?.id,
     });
+    console.log(res);
     if (res.ok) {
       toast.success(successMessages.PASSWORD_CHANGED);
       middleware.redirect(routes.settings);
@@ -50,6 +56,27 @@ export const useChangePasswordSettingsPage = (
       toast.error(errorMessages.ERROR_PASSWORD_CHANGE);
     }
   };
+
+  function validateInput(val: string, name?: keyof ChangePasswordForm) {
+    let errorMessage = '';
+
+    const repeatPassword = name === 'repeatPassword' ? value.newPassword : undefined;
+
+    const validationResult = validatePassword(val, repeatPassword);
+    if (!validationResult.isValid) {
+      errorMessage = validationResult.errorMessage || '';
+    }
+
+    return errorMessage;
+  }
+
+  function onInputChange(value: string, name?: keyof ChangePasswordForm) {
+    if (name) {
+      setValue(prev => ({...prev, [name]: value}));
+      const errorMessage = validateInput(value, name);
+      setErrors({...errors, [name]: errorMessage});
+    }
+  }
 
   return {
     type: 'render',
@@ -63,6 +90,8 @@ export const useChangePasswordSettingsPage = (
       setShowNewPassword,
       showRepeatPassword,
       setShowRepeatPassword,
+      onInputChange,
+      errors,
     },
   };
 };

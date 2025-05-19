@@ -4,13 +4,27 @@ import {ResetPassword} from '@nodeblocks/frontend-reset-password-block';
 
 export type ResetPasswordPageProps = {
   onResetPassword: (email: string) => void;
+  onInputChange: (value: string, name?: string) => void;
+  data: {
+    email: string;
+  };
+  errors: {
+    email: string;
+  };
+  isSubmitDisabled: boolean;
 };
 
 type FormValues = {
   email: string;
 };
 
-export function ResetPasswordPage({onResetPassword}: ResetPasswordPageProps) {
+export function ResetPasswordPage({
+  onResetPassword,
+  onInputChange,
+  data,
+  errors,
+  isSubmitDisabled,
+}: ResetPasswordPageProps) {
   const handleResetPassword = (data: {email: string}) => {
     onResetPassword(data.email);
   };
@@ -26,9 +40,14 @@ export function ResetPasswordPage({onResetPassword}: ResetPasswordPageProps) {
         EmailField: {
           label: 'メールアドレス',
           placeholder: 'メールアドレスを入力してください',
+          onChange: onInputChange,
+          errorText: errors.email,
+          // @ts-expect-error todo: fix backend types
+          value: data.email,
         },
         ResetPasswordButton: {
           children: '送信',
+          disable: isSubmitDisabled,
         },
         Description: {
           className: 'reset-password-description',

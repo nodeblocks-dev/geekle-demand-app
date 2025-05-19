@@ -165,7 +165,7 @@ function App() {
             break;
           }
           case 'login': {
-            Page = <LoginPage state={state} middleware={middleware} />;
+            Page = <LoginPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'sign_up': {
@@ -181,7 +181,7 @@ function App() {
             break;
           }
           case 'reset_password_request': {
-            Page = <ResetPasswordRequestPage state={state} middleware={middleware} toast={toast} />;
+            Page = <ResetPasswordRequestPage middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_submit': {
