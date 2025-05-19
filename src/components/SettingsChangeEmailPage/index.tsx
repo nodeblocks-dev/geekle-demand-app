@@ -6,9 +6,20 @@ import {FormEvent} from 'react';
 export type SettingsChangeEmailPageProps = {
   email: string;
   onSubmit: (email: string) => Promise<void>;
+  newEmail: string;
+  emailError: string;
+  onChange: (value: string, name?: string) => void;
+  isSubmitDisabled: boolean;
 };
 
-export const SettingsChangeEmailPage = ({email, onSubmit}: SettingsChangeEmailPageProps) => {
+export const SettingsChangeEmailPage = ({
+  email,
+  newEmail,
+  emailError,
+  onChange,
+  isSubmitDisabled,
+  onSubmit,
+}: SettingsChangeEmailPageProps) => {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
@@ -27,9 +38,15 @@ export const SettingsChangeEmailPage = ({email, onSubmit}: SettingsChangeEmailPa
         <Typography size="S" weight="bold">
           新しいメールアドレス
         </Typography>
-        <InputText name="email" placeholder="新しいメールアドレスを入力" />
+        <InputText
+          name="email"
+          placeholder="新しいメールアドレスを入力"
+          onChange={onChange}
+          value={newEmail}
+          errorText={emailError}
+        />
       </div>
-      <Button fill="fill" width="full" type="submit">
+      <Button fill="fill" width="full" type="submit" isDisabled={isSubmitDisabled}>
         メールアドレスを変更
       </Button>
     </form>
