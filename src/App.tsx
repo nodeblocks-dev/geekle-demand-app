@@ -270,6 +270,7 @@ function App() {
               isLoggedIn={isLoggedIn}
               userName={state.loggedInUser?.name || ''}
               onLogout={onLogOut}
+              currentPath={state.currentPage}
             />
             <NavBar
               onToggleMenu={onToggleMenu}
