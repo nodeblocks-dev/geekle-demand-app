@@ -6,7 +6,9 @@
 
 #root .nbb-side-navigation {
     min-height: 100dvh;
-    width: 200px;
+    width: 240px;
+    max-width: 240px;
+    min-width: 240px;
 
     @media screen and (min-width: 1280px) {
         display: none;
@@ -14,15 +16,52 @@
 
     .profile-icon-container {
         display: flex;
-        align-items: center;
-    
+        > :nth-child(1) {
+           width: 32px;
+        }
+        > span {
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+            vertical-align: bottom;
+        }
+
         .profile-icon {
             color: var(--color-object-accent-primary);
         };
     
         border-bottom: 1px solid var(--color-border-low-emphasis);
     }
+
+    .side-navigation-item {
+        display: flex;
+        flex-direction: row;
+        justify-content: start;
+        align-items: center;
+        gap: 15px;
+        font-size: 14px;
+        font-weight: 600;
+        padding-left: 0px;
+        padding-right: 0px;
+        width: calc(100% - 18px);
+        border-radius: 8px;
+        margin-right: 9px;
+        margin-left: 9px;
+        padding-left: 9px;
+        padding-right: 9px;
+        
+        &.active {
+            background-color: rgba(187, 224, 254, 0.5);
+        }
+
+        .material-symbols-outlined {
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--color-text-mid-emphasis);
+        }
+    }
 }
+
 #root .nbb-mobile-overlay .close-icon {
     right: 244px;
 }
