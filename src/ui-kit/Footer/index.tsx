@@ -5,7 +5,7 @@ import {Breadcrumbs} from '@nodeblocks/frontend-breadcrumb-block';
 import {Footer as FooterBlock} from '@nodeblocks/frontend-footer-block';
 import React from 'react';
 
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logo.svg';
 
 type BreadcrumbItem = {
   label: string;
