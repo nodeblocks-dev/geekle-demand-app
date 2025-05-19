@@ -119,6 +119,18 @@ button {
     }
 }
 
+/* fix select input */
+#root .MuiSelect-root {
+    transition-duration: 0s;
+    outline: 1px solid transparent;
+
+    &[aria-expanded="true"] {
+        padding: 8px 12px;
+        border: 1px solid var(--color-object-accent-primary);
+        outline: 1px solid var(--color-object-accent-primary);
+    }
+}
+
 [class*="MuiSelect-listbox"] {
     border-color: var(--color-grey-75) !important;
     box-shadow: 0px 8px 10px 0px rgba(2, 23, 66, 0.12) !important;
