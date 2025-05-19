@@ -2,6 +2,8 @@ import './styles.css';
 
 import {Typography} from '@basaldev/blocks-frontend-framework';
 import {SignInBlock} from '@nodeblocks/frontend-signin-block';
+import {PasswordFieldProps} from '@nodeblocks/frontend-signin-block/dist/blocks';
+import {TextFormField} from '@nodeblocks/frontend-signup-block';
 import React from 'react';
 
 import {routes} from '../../routes';
@@ -12,6 +14,12 @@ export type LoginPageProps = {
   error?: string;
   onLogin: (email: string, password: string) => Promise<void>;
   onRedirect: (redirect: string) => void;
+  data: LoginFormData;
+  errors: LoginFormData;
+  isSubmitDisabled: boolean;
+  onInputChange: (value: string, name?: string) => void;
+  showPassword: boolean;
+  onShowPasswordClick: () => void;
 };
 
 type LoginFormData = {
@@ -19,7 +27,17 @@ type LoginFormData = {
   password: string;
 };
 
-export function SigninPage({onLogin, isLoading, error, onRedirect}: LoginPageProps) {
+export function SigninPage({
+  onLogin,
+  isLoading,
+  onRedirect,
+  data,
+  errors,
+  isSubmitDisabled,
+  onInputChange,
+  showPassword,
+  onShowPasswordClick,
+}: LoginPageProps) {
   const handleLoginSubmit = async (data: LoginFormData) => {
     const {email, password} = data;
     await onLogin(email, password);
@@ -43,6 +61,21 @@ export function SigninPage({onLogin, isLoading, error, onRedirect}: LoginPagePro
         EmailField: {
           label: 'メールアドレス',
           placeholder: 'メールアドレスを入力',
+          onChange: onInputChange,
+          // @ts-expect-error todo: fix backend types
+          value: data.email,
+          errorText: errors.email,
+        },
+        PasswordField: {
+          label: 'パスワード',
+          placeholder: 'パスワードを入力',
+          errorText: errors.password,
+          onChange: onInputChange,
+          // @ts-expect-error todo: fix backend types
+          value: data.password,
+          resetPasswordRedirect,
+          showPassword,
+          onShowPasswordClick,
         },
         ResetPassword: {
           content: (
@@ -57,7 +90,7 @@ export function SigninPage({onLogin, isLoading, error, onRedirect}: LoginPagePro
           ),
         },
         LoginButton: {
-          disable: isLoading,
+          disable: isLoading || isSubmitDisabled,
           children: <React.Fragment>ログイン</React.Fragment>,
         },
       }}
@@ -66,23 +99,7 @@ export function SigninPage({onLogin, isLoading, error, onRedirect}: LoginPagePro
         return {
           blocks: {
             ...defaultBlocks,
-            PasswordField: () => {
-              return (
-                <div>
-                  <defaultBlocks.PasswordField label="パスワード" placeholder="パスワードを入力" />
-                  <div onClick={resetPasswordRedirect} className="cursor-pointer">
-                    <Typography type="paragraph" color="link" size="S">
-                      パスワードを忘れた方
-                    </Typography>
-                  </div>
-                  {error && (
-                    <Typography type="paragraph" color="error" size="S">
-                      {error}
-                    </Typography>
-                  )}
-                </div>
-              );
-            },
+            PasswordField: CustomPasswordField,
           },
           fieldOrder: fieldOrder,
         };
@@ -90,3 +107,32 @@ export function SigninPage({onLogin, isLoading, error, onRedirect}: LoginPagePro
     </SignInBlock>
   );
 }
+
+type CustomPasswordFieldProps = PasswordFieldProps & {
+  resetPasswordRedirect: () => void;
+  showPassword: boolean;
+  onShowPasswordClick: () => void;
+};
+const CustomPasswordField: React.FC<CustomPasswordFieldProps> = ({
+  resetPasswordRedirect,
+  showPassword,
+  onShowPasswordClick,
+  ...props
+}) => {
+  return (
+    <div>
+      <TextFormField
+        {...props}
+        name="password"
+        inputType="password"
+        showPassword={showPassword}
+        onShowPasswordClick={onShowPasswordClick}
+      />
+      <div onClick={resetPasswordRedirect} className="cursor-pointer">
+        <Typography type="paragraph" color="link" size="S">
+          パスワードを忘れた方
+        </Typography>
+      </div>
+    </div>
+  );
+};

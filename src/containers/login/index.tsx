@@ -1,16 +1,29 @@
 import {SigninPage} from '../../components/Signin';
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useLoginPage} from './hook';
 
 export type LoginPageProps = {
   state: AppState;
   middleware: AppMiddleware;
+  toast: Toast;
 };
 
-export const LoginPage = ({state, middleware}: LoginPageProps) => {
+export const LoginPage = ({state, middleware, toast}: LoginPageProps) => {
   const {
-    data: {error, isLoading, onLogin, intendedUrl, onRedirect},
-  } = useLoginPage(state, middleware);
+    data: {
+      error,
+      isLoading,
+      onLogin,
+      intendedUrl,
+      onRedirect,
+      data,
+      errors,
+      isSubmitDisabled,
+      onInputChange,
+      showPassword,
+      onShowPasswordClick,
+    },
+  } = useLoginPage(state, middleware, toast);
 
   return (
     <SigninPage
@@ -19,6 +32,12 @@ export const LoginPage = ({state, middleware}: LoginPageProps) => {
       onLogin={onLogin}
       intendedUrl={intendedUrl}
       onRedirect={onRedirect}
+      data={data}
+      errors={errors}
+      isSubmitDisabled={isSubmitDisabled}
+      onInputChange={onInputChange}
+      showPassword={showPassword}
+      onShowPasswordClick={onShowPasswordClick}
     />
   );
 };

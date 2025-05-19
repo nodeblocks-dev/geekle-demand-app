@@ -165,7 +165,7 @@ function App() {
             break;
           }
           case 'login': {
-            Page = <LoginPage state={state} middleware={middleware} />;
+            Page = <LoginPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'sign_up': {
