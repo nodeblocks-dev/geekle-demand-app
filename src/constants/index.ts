@@ -39,6 +39,7 @@ export const errorMessages = {
   LOGIN_ERROR: 'ログイン情報が正しくありません',
   NO_SINGLE_EMAIL_ADDRESS: 'メールアドレスが存在しません',
   ALREADY_EXISTS: 'メールアドレスはすでに存在します',
+  LINK_EXPIRED: 'リンクが期限切れです。',
 };
 
 export const successMessages = {

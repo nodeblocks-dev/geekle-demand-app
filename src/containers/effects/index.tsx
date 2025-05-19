@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 
-import {successMessages} from '../../constants';
+import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {Toast} from '../../types/common';
@@ -29,15 +29,20 @@ const ignoreErrorPaths = [
 export function Effects({toast, state, middleware, updateState}: EffectsProps) {
   const updateStateRef = useRef(updateState);
   const [page, setPage] = useState(state.currentPage);
-  const success = toast.success;
   const errors = state.errors;
 
   useEffect(() => {
     const path = window?.location?.pathname || '';
     if (path.includes('settings/verify-change-email-success')) {
-      success(successMessages.VERIFY_EMAIL_SUCCESS);
+      const searchParams = new URLSearchParams(window.location.search);
+      const expiredAt = Number(searchParams.get('expiredAt') || 0);
+      if (expiredAt > new Date().getTime()) {
+        toast.success(successMessages.VERIFY_EMAIL_SUCCESS);
+      } else {
+        toast.error(errorMessages.LINK_EXPIRED);
+      }
     }
-  }, [success]);
+  }, [toast]);
 
   useEffect(() => {
     if (errors?.length && state.currentPage !== page) {
