@@ -248,6 +248,15 @@ export const validatePassword = (value: string, repeatPassword?: string): Valida
   return {isValid: true};
 };
 
+export const validateLoginPassword = (value: string): ValidationResult => {
+  // Maximum length of 100 characters
+  if (value.length > 100) {
+    return {isValid: false, errorMessage: 'パスワードは100文字以内で入力してください'};
+  }
+
+  return {isValid: true};
+};
+
 export const validateDescription = (value: string): ValidationResult => {
   if (!value || !value.trim()) {
     return {isValid: false, errorMessage: '説明を入力してください'};
