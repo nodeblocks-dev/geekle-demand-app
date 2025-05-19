@@ -31,7 +31,6 @@ export const AsideBar = ({
   onLogout,
   currentPath,
 }: MatchingAppSideNavigationProps) => {
-  console.log(currentPath);
   return (
     <SideNavigation isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen}>
       <SideNavigation.Items>
