@@ -37,6 +37,7 @@ export const errorMessages = {
   SIGN_UP_FAILED: 'メールアドレスはすでに存在します',
   LINK_IS_INVALID: 'リンクが無効です',
   LOGIN_ERROR: 'ログイン情報が正しくありません',
+  NO_SINGLE_EMAIL_ADDRESS: 'メールアドレスが存在しません',
 };
 
 export const successMessages = {
