@@ -36,6 +36,7 @@ export const errorMessages = {
   PASSWORD_INVALID: '数字と小文字のアルファベットを1文字以上含めてください',
   SIGN_UP_FAILED: 'メールアドレスはすでに存在します',
   LINK_IS_INVALID: 'リンクが無効です',
+  VERIFY_EMAIL_ERROR: 'メールアドレスの変更に失敗しました。',
 };
 
 export const successMessages = {
