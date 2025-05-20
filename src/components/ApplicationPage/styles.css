@@ -54,6 +54,13 @@
 
     .nbb-product-content-tags {
         gap: 16px;
+
+        > div {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+        }
     }
 
     .nbb-description-detail-block {
