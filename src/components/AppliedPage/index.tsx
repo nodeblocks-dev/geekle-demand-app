@@ -57,7 +57,7 @@ export const AppliedPage = ({
         onSearchChange={onSearchChange}
         searchPlaceholder="社名など、フリーワードで検索"
       />
-      {!data?.length ? (
+      {!data?.length && !isLoading ? (
         <div className="applied-orders-empty">
           <Typography size="M" weight="bold">
             応募された求人はありません
