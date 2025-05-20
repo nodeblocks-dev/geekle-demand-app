@@ -101,11 +101,13 @@
                 grid-template-columns: repeat(1, 100%);
     
                 > a > div {
+                    height: 332px;
                     max-width: 100%;
                     flex-direction: row;
                     flex-wrap: wrap;
                     row-gap: 20px;
                     column-gap: 24px;
+                    
                     > img {
                         flex: 1;
                         min-height: 170px;
