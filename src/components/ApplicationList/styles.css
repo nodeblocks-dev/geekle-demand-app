@@ -46,6 +46,7 @@
 
     .nbb-list-product-items-container {
         padding-top: 16px;
+        padding-bottom: 56px;
         
         > div > div:nth-child(1) {
             display: none;
@@ -90,6 +91,7 @@
         }
 
         @media screen and (min-width: 1280px) {
+            padding-bottom: 120px;
             width: var(--page-width);
             margin: 0 auto;
             padding-left: 0;

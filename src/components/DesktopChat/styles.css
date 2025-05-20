@@ -12,14 +12,21 @@
         padding-left: 0;
         padding-right: 0;
 
-        > :nth-child(1) {
-            padding-left: 24px;
-            padding-right: 24px;
+        > .nbb-chat-desktopchatheading {
+            padding: 10px 16px;
         }
     }
 
     .nbb-chat-chatviewheading {
         min-height: 79px;
+    }
+
+    @media screen and (min-width: 1280px) {
+        .nbb-chat {
+            > .nbb-chat-desktopchatheading {
+                padding: 32px 24px 24px 24px;
+            }
+        }
     }
     
     @media screen and (max-width: 1280px) {
