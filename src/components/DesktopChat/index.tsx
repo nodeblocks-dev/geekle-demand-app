@@ -20,6 +20,7 @@ export type DesktopChatPageProps = {
     topics: boolean;
     messages: boolean;
   };
+  username: string;
 };
 
 export const DesktopChatPage = ({
@@ -31,12 +32,13 @@ export const DesktopChatPage = ({
   onLoadMoreMessages,
   onLoadMoreTopics,
   isLoading,
+  username,
 }: DesktopChatPageProps) => {
   const handleSendMessage = async (message: string) => {
     await onSendMessage(message);
   };
 
-  const formattedMessages = messageFormatter(messages, selectedTopic);
+  const formattedMessages = messageFormatter(messages, username, selectedTopic);
   const formattedTopics = topicFormatter(topics, messages, selectedTopic);
 
   return (

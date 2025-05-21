@@ -20,6 +20,7 @@ export type MobileChatPageProps = {
     topics: boolean;
     messages: boolean;
   };
+  username: string;
 };
 
 export const MobileChatPage = ({
@@ -31,12 +32,13 @@ export const MobileChatPage = ({
   onLoadMoreTopics,
   selectedTopic,
   topics,
+  username,
 }: MobileChatPageProps) => {
   const handleSendMessage = async (message: string) => {
     await onSendMessage(message);
   };
 
-  const formattedMessages = messageFormatter(messages, selectedTopic);
+  const formattedMessages = messageFormatter(messages, username, selectedTopic);
   const formattedTopics = topicFormatter(topics, messages, selectedTopic);
 
   return (
