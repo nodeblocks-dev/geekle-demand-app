@@ -4,16 +4,23 @@ import {Message, Topic} from '../types/common';
 import {CustomOrganization} from '../types/organization';
 import {getAvatarColor} from './common';
 
-export const messageFormatter = (messages: Message[], selectedTopic?: Topic) => {
-  return messages?.map(message => ({
-    ...message,
-    title: message?.organizationId ? selectedTopic?.owners?.[0]?.name || '-' : '',
-    avatarColor: getAvatarColor(message?.topicId),
-    avatarUrl: message?.organizationId
-      ? (selectedTopic?.owners?.[0] as CustomOrganization)?.iconImageUri || fallbackIcon
-      : undefined,
-    isOwnMessage: !message?.organizationId,
-  }));
+export const messageFormatter = (messages: Message[], username: string, selectedTopic?: Topic) => {
+  return messages?.map(message => {
+    const title = message?.organizationId
+      ? // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        //@ts-ignore
+        `${selectedTopic?.owners?.[0]?.name} ${selectedTopic?.owners?.[0]?.customFields?.application_user_info?.contact_name}`
+      : username;
+    return {
+      ...message,
+      title: title,
+      avatarColor: getAvatarColor(message?.topicId),
+      avatarUrl: message?.organizationId
+        ? (selectedTopic?.owners?.[0] as CustomOrganization)?.iconImageUri || fallbackIcon
+        : undefined,
+      isOwnMessage: !message?.organizationId,
+    };
+  });
 };
 
 export const topicFormatter = (topics: Topic[], messages: Message[], selectedTopic?: Topic) => {

@@ -24,6 +24,7 @@ export const TopicsPageContainer: React.FC<MessagesPageContainerProps> = ({state
       onLoadMoreMessages={messagesPage.data.onLoadMoreMessages}
       onLoadMoreTopics={messagesPage.data.onLoadMoreTopics}
       isLoading={messagesPage.data.isLoading}
+      username={state.loggedInUser?.name || '-'}
     />
   );
 };
@@ -41,6 +42,7 @@ export const MessagesPageContainer: React.FC<MessagesPageContainerProps> = ({sta
       isLoading={messagesPage.data.isLoading}
       topics={messagesPage.data.topics}
       selectedTopic={messagesPage.data.selectedTopic}
+      username={state.loggedInUser?.name || '-'}
     />
   );
 };
