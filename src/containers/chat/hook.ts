@@ -6,7 +6,6 @@ import {TopicsPageResultData} from './types';
 
 export const useMessagesPage = (state: AppState, middleware: AppMiddleware): ResultRender<TopicsPageResultData> => {
   const topicId = state.topicId || '';
-
   const selectedTopic = state.topics.find(topic => topic.id === topicId);
 
   const [isLoading, setIsLoading] = useState({
@@ -26,9 +25,7 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
   };
 
   const onRedirect = (url: string) => {
-    // todo: fix backedn redirect logic to be able to use native redirect
-    // middleware.redirect(url);
-    window.location.href = url;
+    middleware.redirect(url);
   };
 
   const onLoadMoreMessages = async () => {

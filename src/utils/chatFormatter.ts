@@ -25,7 +25,8 @@ export const topicFormatter = (topics: Topic[], messages: Message[], selectedTop
       avatarSize: 'medium' as const,
       avatarUrl: (topic?.owners?.[0] as CustomOrganization)?.iconImageUri || fallbackIcon,
     },
-    href: routes.topicMessagesDesktop(topic.id),
+    //todo: fix this if needed
+    href: window?.innerWidth > 1280 ? routes.topicMessagesDesktop(topic.id) : routes.topicMessagesMobile(topic.id),
     dateTime: new Date(topic?.lastMessage?.createdAt || topic?.createdAt || '').toLocaleString() || '-',
     content: selectedTopic?.id === topic.id ? messages?.[0]?.content : topic?.lastMessage?.content,
     unreadCount: selectedTopic?.id === topic.id ? 0 : topic?.unreadCount || 0,

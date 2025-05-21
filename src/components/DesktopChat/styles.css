@@ -32,6 +32,10 @@
     @media screen and (max-width: 1280px) {
         display: none;
     }
+
+    [class*="_bubble-primary_"] {
+        max-width: 85%;
+    }
 }
 
 .chat-block-container-mobile {
