@@ -33,8 +33,12 @@
         display: none;
     }
 
-    [class*="_bubble-primary_"] {
+    [class*="_bubble-primary_"], [class*="_bubble-neutral_"] {
         max-width: 85%;
+
+        span {
+            white-space: pre-line;
+        }
     }
 }
 
