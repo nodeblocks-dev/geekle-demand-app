@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 
 import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {ResultRender} from '../types';
@@ -6,12 +6,49 @@ import {PositionsListResultData} from './types';
 
 type ScrollDirection = 'down' | 'up' | 'none';
 
+interface SearchBarRefs {
+  searchBar: HTMLDivElement | null;
+  placeholder: HTMLDivElement | null;
+  height: number;
+  initialPosition: number;
+}
+
+const getScrollDirection = (currentPosition: number, lastPosition: number): ScrollDirection => {
+  if (currentPosition > lastPosition) return 'down';
+  if (currentPosition < lastPosition) return 'up';
+  return 'none';
+};
+
+const setSearchBarFixed = (refs: SearchBarRefs, isVisible: boolean) => {
+  if (!refs.searchBar || !refs.placeholder) return;
+
+  const style = isVisible
+    ? `position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: top 0.3s`
+    : `position: fixed; top: -${refs.height}px; left: 0; right: 0; z-index: 100; transition: top 0.3s`;
+
+  refs.searchBar.setAttribute('style', style);
+  refs.placeholder.style.height = `${refs.height}px`;
+};
+
+const resetSearchBar = (refs: SearchBarRefs) => {
+  if (!refs.searchBar || !refs.placeholder) return;
+
+  refs.searchBar.setAttribute('style', '');
+  refs.placeholder.style.height = '0';
+};
+
 export const usePositionsList = (
   state: AppState,
   middleware: AppMiddleware,
   updateState: UpdateState,
 ): ResultRender<PositionsListResultData> => {
   const [lastScrollPosition, setLastScrollPosition] = useState<number>(0);
+  const refs = useRef<SearchBarRefs>({
+    searchBar: null,
+    placeholder: null,
+    height: 0,
+    initialPosition: 0,
+  });
 
   const onGetMore = async () => {
     if (!state.pagination?.products?.nextToken || state.isLoading || !state?.products?.length) return;
@@ -23,71 +60,50 @@ export const usePositionsList = (
     await middleware.onFilterProducts();
   };
 
-  const searchBar = document.querySelector('.nbb-search-container');
-  let placeholder: HTMLElement | null = null;
-  let searchBarHeight: number = 0;
-  let initialPosition: number = 0;
+  useEffect(() => {
+    const searchBar = document.querySelector('.nbb-search-container');
+    let placeholder: HTMLElement | null = null;
 
-  if (searchBar) {
-    placeholder = document.getElementById('search-bar-placeholder');
-    if (!placeholder) {
-      placeholder = document.createElement('div');
-      placeholder.id = 'search-bar-placeholder';
-      searchBar.parentNode?.insertBefore(placeholder, searchBar);
+    if (searchBar) {
+      placeholder = document.getElementById('search-bar-placeholder');
+      if (!placeholder) {
+        placeholder = document.createElement('div');
+        placeholder.id = 'search-bar-placeholder';
+        searchBar.parentNode?.insertBefore(placeholder, searchBar);
+      }
+
+      refs.current = {
+        searchBar: searchBar as HTMLDivElement,
+        placeholder: placeholder as HTMLDivElement,
+        height: searchBar.getBoundingClientRect().height,
+        initialPosition: placeholder.offsetTop,
+      };
+    }
+  }, []);
+
+  const handleScroll = useCallback(() => {
+    const {searchBar, placeholder, height, initialPosition} = refs.current;
+
+    if (!searchBar || !placeholder) return;
+
+    const currentScrollPosition = document.documentElement.scrollTop;
+    const scrollDirection = getScrollDirection(currentScrollPosition, lastScrollPosition);
+
+    setLastScrollPosition(currentScrollPosition);
+
+    if (currentScrollPosition < initialPosition) {
+      resetSearchBar(refs.current);
+      return;
     }
 
-    searchBarHeight = searchBar.getBoundingClientRect().height;
-    initialPosition = placeholder.offsetTop;
-  }
-
-  const handleScroll = useCallback(
-    (e: Event) => {
-      if (!searchBar || !placeholder) return;
-
-      const target = e.target as HTMLElement;
-      const currentScrollPosition = target.scrollTop;
-
-      let scrollDirection: ScrollDirection = 'none';
-      if (currentScrollPosition > lastScrollPosition) {
-        scrollDirection = 'down';
-      } else if (currentScrollPosition < lastScrollPosition) {
-        scrollDirection = 'up';
-      }
-
-      setLastScrollPosition(currentScrollPosition);
-
-      if (scrollDirection === 'down' && currentScrollPosition > initialPosition + searchBarHeight) {
-        searchBar.setAttribute(
-          'style',
-          `position: fixed; top: -${searchBarHeight}px; left: 0; right: 0; z-index: 100; transition: top 0.3s`,
-        );
-        placeholder.style.height = `${searchBarHeight}px`;
-      } else if (scrollDirection === 'up' && currentScrollPosition > initialPosition + searchBarHeight) {
-        searchBar.setAttribute(
-          'style',
-          'position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: top 0.3s',
-        );
-        placeholder.style.height = `${searchBarHeight}px`;
-      } else if (currentScrollPosition < initialPosition) {
-        searchBar.setAttribute('style', '');
-        placeholder.style.height = '0';
-      }
-    },
-    [lastScrollPosition, searchBar, placeholder, initialPosition, searchBarHeight],
-  );
+    if (currentScrollPosition > initialPosition + height) {
+      setSearchBarFixed(refs.current, scrollDirection === 'up');
+    }
+  }, [lastScrollPosition]);
 
   useEffect(() => {
-    const throttledHandleScroll: EventListener = e => {
-      requestAnimationFrame(() => handleScroll(e));
-    };
-
-    const root = document.getElementById('root');
-
-    root?.addEventListener('scroll', throttledHandleScroll, {passive: true});
-
-    return () => {
-      root?.removeEventListener('scroll', throttledHandleScroll);
-    };
+    document.addEventListener('scroll', handleScroll, {passive: true});
+    return () => document.removeEventListener('scroll', handleScroll);
   }, [handleScroll]);
 
   return {
