@@ -54,7 +54,7 @@ export const validationErrors = {
   TERMS_AND_PRIVACY_POLICY_REQUIRED: '利用規約とプライバシーポリシーに同意してください',
   PASSWORD_TOO_SHORT: (limit: number) => `パスワードは${limit}文字以上で入力してください`,
   PASSWORD_TOO_LONG: (limit: number) => `パスワードは${limit}文字以下で入力してください`,
-  PASSWORD_INVALID: 'パスワードは小文字、大文字、数字、記特殊文字(!@#$%^&*()_+\\-=を含めてください',
+  PASSWORD_INVALID: 'パスワードは小文字、大文字、数字、記特殊文字(!@#$%^&*()_+\\-=)を含めてください',
   PASSWORD_NOT_MATCH: 'パスワードが一致しません',
   STRING_TOO_SHORT: (limit: number) => `文字数は${limit}文字以上で入力してください`,
   STRING_TOO_LONG: (limit: number) => `文字数は${limit}文字以下で入力してください`,
