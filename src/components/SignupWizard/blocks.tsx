@@ -138,6 +138,16 @@ export const SkillsInformation = ({
     ?.filter(([, value]) => !!value)
     .map(([key]) => key);
 
+  const attr = attributes?.[0];
+
+  console.log(
+    attr.items?.filter(item =>
+      attr?.itemGroups?.find(
+        group => group.key === item.groupName && group.categoryIds?.find(id => experienceKeys.includes(id)),
+      ),
+    ),
+  );
+
   const [step, setStep] = useState(experienceKeys[0]);
   const [selectedSkills, setSelectedSkills] = useState<string[]>(skills);
 
