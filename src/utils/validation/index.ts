@@ -19,17 +19,6 @@ export const validateName = (value: string): ValidationResult => {
     };
   }
 
-  // Check for valid name characters (includes English, Japanese, and spaces)
-  // This regex allows Japanese characters, English letters, and spaces
-  const nameRegex = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}a-zA-Z\s]*$/u;
-
-  if (!nameRegex.test(value)) {
-    return {
-      isValid: false,
-      errorMessage: validationErrors.NAME_INVALID,
-    };
-  }
-
   return {isValid: true};
 };
 
