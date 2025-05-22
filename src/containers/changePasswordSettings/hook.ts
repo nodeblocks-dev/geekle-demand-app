@@ -1,6 +1,6 @@
 import {useState} from 'react';
 
-import {errorMessages, successMessages} from '../../constants';
+import {errorMessages, successMessages, validationErrors} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
 import {validatePassword} from '../../utils/validation';
@@ -33,13 +33,13 @@ export const useChangePasswordSettingsPage = (
     }
 
     if (!password) {
-      toast.error(errorMessages.PASSWORD_INVALID);
+      toast.error(validationErrors.PASSWORD_REQUIRED);
       return;
     }
 
     const {isValid: isValidNew, errorMessage: errorMessageNew} = validatePassword(newPassword, repeatPassword);
     if (!isValidNew) {
-      toast.error(errorMessageNew || errorMessages.PASSWORD_INVALID);
+      toast.error(errorMessageNew || validationErrors.PASSWORD_INVALID);
       return;
     }
 

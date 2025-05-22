@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 
-import {errorMessages} from '../../constants';
+import {errorMessages, validationErrors} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
 import {validatePassword} from '../../utils/validation';
@@ -36,7 +36,7 @@ export const useResetPasswordSubmitPage = (
 
   const onSubmitResetPassword = async (password: string, repeatPassword: string) => {
     if (!password || !repeatPassword) {
-      toast.error(errorMessages.ALL_FIELDS_REQUIRED);
+      toast.error(validationErrors.PASSWORD_REQUIRED);
       return;
     }
 

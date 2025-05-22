@@ -1,6 +1,6 @@
 import {useState} from 'react';
 
-import {errorMessages} from '../../constants';
+import {errorMessages, validationErrors} from '../../constants';
 import {AppMiddleware, Toast, UpdateState} from '../../types/common';
 import {validateEmail, validatePassword, ValidationResult} from '../../utils/validation';
 import {ResultRender} from '../types';
@@ -40,8 +40,8 @@ export const useSignUpPage = (
       updateState('errors', [
         {
           code: 'ALL_FIELDS_REQUIRED',
-          error: new Error(errorMessages.ALL_FIELDS_REQUIRED),
-          message: errorMessages.ALL_FIELDS_REQUIRED,
+          error: new Error(validationErrors.ALL_FIELDS_REQUIRED),
+          message: validationErrors.ALL_FIELDS_REQUIRED,
         },
       ]);
       return {displayModal: false, email: ''};
@@ -50,8 +50,8 @@ export const useSignUpPage = (
       updateState('errors', [
         {
           code: 'TERMS_AND_PRIVACY_POLICY_REQUIRED',
-          error: new Error(errorMessages.TERMS_AND_PRIVACY_POLICY_REQUIRED),
-          message: errorMessages.TERMS_AND_PRIVACY_POLICY_REQUIRED,
+          error: new Error(validationErrors.TERMS_AND_PRIVACY_POLICY_REQUIRED),
+          message: validationErrors.TERMS_AND_PRIVACY_POLICY_REQUIRED,
         },
       ]);
       return {displayModal: false, email: ''};

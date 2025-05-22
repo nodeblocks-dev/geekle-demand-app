@@ -1,4 +1,4 @@
-import {errorMessages} from '../../constants';
+import {validationErrors} from '../../constants';
 import {limits} from '../../constants/validation';
 
 export type ValidationResult = {
@@ -9,13 +9,13 @@ export type ValidationResult = {
 export const validateName = (value: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: '名前を入力してください'};
+    return {isValid: false, errorMessage: validationErrors.NAME_REQUIRED};
   }
 
   if (value.length > limits.textInput.maxLength) {
     return {
       isValid: false,
-      errorMessage: `名前は${limits.textInput.maxLength}文字以内で入力してください`,
+      errorMessage: validationErrors.NAME_TOO_LONG(limits.textInput.maxLength),
     };
   }
 
@@ -26,7 +26,7 @@ export const validateName = (value: string): ValidationResult => {
   if (!nameRegex.test(value)) {
     return {
       isValid: false,
-      errorMessage: '名前に無効な文字が含まれています',
+      errorMessage: validationErrors.NAME_INVALID,
     };
   }
 
@@ -36,13 +36,13 @@ export const validateName = (value: string): ValidationResult => {
 export const validateFurigana = (value: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: 'フリガナを入力してください'};
+    return {isValid: false, errorMessage: validationErrors.FURIGANA_REQUIRED};
   }
 
   if (value.length > limits.textInput.maxLength) {
     return {
       isValid: false,
-      errorMessage: `フリガナは${limits.textInput.maxLength}文字以内で入力してください`,
+      errorMessage: validationErrors.FURIGANA_TOO_LONG(limits.textInput.maxLength),
     };
   }
 
@@ -53,7 +53,7 @@ export const validateFurigana = (value: string): ValidationResult => {
   if (!katakanaRegex.test(value)) {
     return {
       isValid: false,
-      errorMessage: 'フリガナはカタカナで入力してください',
+      errorMessage: validationErrors.FURIGANA_INVALID,
     };
   }
 
@@ -62,7 +62,7 @@ export const validateFurigana = (value: string): ValidationResult => {
 
 export const validateNumber = (value: string): ValidationResult => {
   if (!value || isNaN(Number(value))) {
-    return {isValid: false, errorMessage: '数値を入力してください'};
+    return {isValid: false, errorMessage: validationErrors.NUMBER_REQUIRED};
   }
 
   return {isValid: true};
@@ -71,7 +71,7 @@ export const validateNumber = (value: string): ValidationResult => {
 export const validateEmail = (value: string): ValidationResult => {
   // Empty check
   if (!value.trim()) {
-    return {isValid: false, errorMessage: 'メールアドレスを入力してください'};
+    return {isValid: false, errorMessage: validationErrors.EMAIL_REQUIRED};
   }
 
   // Email regex
@@ -80,7 +80,7 @@ export const validateEmail = (value: string): ValidationResult => {
   if (!emailRegex.test(value)) {
     return {
       isValid: false,
-      errorMessage: '有効なメールアドレスを入力してください',
+      errorMessage: validationErrors.EMAIL_INVALID,
     };
   }
   return {isValid: true};
@@ -89,7 +89,7 @@ export const validateEmail = (value: string): ValidationResult => {
 export const validatePhoneNumber = (value: string): ValidationResult => {
   // Empty check
   if (!value.trim()) {
-    return {isValid: false, errorMessage: '電話番号を入力してください'};
+    return {isValid: false, errorMessage: validationErrors.PHONE_NUMBER_REQUIRED};
   }
 
   // Phone number regex - Japanese format
@@ -99,7 +99,7 @@ export const validatePhoneNumber = (value: string): ValidationResult => {
   if (!phoneRegex.test(value)) {
     return {
       isValid: false,
-      errorMessage: '有効な電話番号を入力してください',
+      errorMessage: validationErrors.PHONE_NUMBER_INVALID,
     };
   }
 
@@ -109,7 +109,7 @@ export const validatePhoneNumber = (value: string): ValidationResult => {
 export const validateUrl = (value: string): ValidationResult => {
   // Empty check
   if (!value.trim()) {
-    return {isValid: false, errorMessage: 'URLを入力してください'};
+    return {isValid: false, errorMessage: validationErrors.URL_REQUIRED};
   }
 
   // URL regex
@@ -120,7 +120,7 @@ export const validateUrl = (value: string): ValidationResult => {
   } catch {
     return {
       isValid: false,
-      errorMessage: '有効なURLを入力してください',
+      errorMessage: validationErrors.URL_INVALID,
     };
   }
 };
@@ -128,7 +128,7 @@ export const validateUrl = (value: string): ValidationResult => {
 export const validatePostalCode = (value: string): ValidationResult => {
   // Empty check
   if (!value.trim()) {
-    return {isValid: false, errorMessage: '郵便番号を入力してください'};
+    return {isValid: false, errorMessage: validationErrors.POSTAL_CODE_REQUIRED};
   }
 
   // Japanese postal code regex (format: 123-4567 or 1234567)
@@ -137,7 +137,7 @@ export const validatePostalCode = (value: string): ValidationResult => {
   if (!postalCodeRegex.test(value)) {
     return {
       isValid: false,
-      errorMessage: '有効な郵便番号を入力してください（例：123-4567）',
+      errorMessage: validationErrors.POSTAL_CODE_INVALID,
     };
   }
 
@@ -147,14 +147,14 @@ export const validatePostalCode = (value: string): ValidationResult => {
 export const validateAddress = (value: string): ValidationResult => {
   // Empty check
   if (!value.trim()) {
-    return {isValid: false, errorMessage: '住所を入力してください'};
+    return {isValid: false, errorMessage: validationErrors.ADDRESS_REQUIRED};
   }
 
   // Max length check
   if (value.length > limits.textInput.maxLength) {
     return {
       isValid: false,
-      errorMessage: `住所は${limits.textInput.maxLength}文字以内で入力してください`,
+      errorMessage: validationErrors.ADDRESS_TOO_LONG(limits.textInput.maxLength),
     };
   }
 
@@ -162,7 +162,7 @@ export const validateAddress = (value: string): ValidationResult => {
   if (value.length < 2) {
     return {
       isValid: false,
-      errorMessage: '正しい住所を入力してください',
+      errorMessage: validationErrors.ADDRESS_INVALID,
     };
   }
 
@@ -172,14 +172,14 @@ export const validateAddress = (value: string): ValidationResult => {
 export const validateCompanyName = (value: string): ValidationResult => {
   // Empty check
   if (!value.trim()) {
-    return {isValid: false, errorMessage: '会社名を入力してください'};
+    return {isValid: false, errorMessage: validationErrors.COMPANY_NAME_REQUIRED};
   }
 
   // For company names, we primarily check if it's not empty and has reasonable length
   if (value.length < 2) {
     return {
       isValid: false,
-      errorMessage: '正しい会社名を入力してください',
+      errorMessage: validationErrors.COMPANY_NAME_INVALID,
     };
   }
 
@@ -189,7 +189,7 @@ export const validateCompanyName = (value: string): ValidationResult => {
 export const validateSelectedOption = (value: string): ValidationResult => {
   // Empty check
   if (!value) {
-    return {isValid: false, errorMessage: 'オプションを選択してください'};
+    return {isValid: false, errorMessage: validationErrors.SELECTED_OPTION_REQUIRED};
   }
 
   return {isValid: true};
@@ -198,11 +198,11 @@ export const validateSelectedOption = (value: string): ValidationResult => {
 export const validateArray = (value: string[]): ValidationResult => {
   // Empty check
   if (!value) {
-    return {isValid: false, errorMessage: '選択してください'};
+    return {isValid: false, errorMessage: validationErrors.SELECTED_OPTION_REQUIRED};
   }
 
   if (value.length === 0) {
-    return {isValid: false, errorMessage: '選択してください'};
+    return {isValid: false, errorMessage: validationErrors.SELECTED_OPTION_REQUIRED};
   }
 
   return {isValid: true};
@@ -211,7 +211,7 @@ export const validateArray = (value: string[]): ValidationResult => {
 export const validateRequired = (value: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: `必須項目です`};
+    return {isValid: false, errorMessage: validationErrors.REQUIRED_FIELD};
   }
 
   return {isValid: true};
@@ -220,28 +220,28 @@ export const validateRequired = (value: string): ValidationResult => {
 export const validatePassword = (value: string, repeatPassword?: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: 'パスワードを入力してください'};
+    return {isValid: false, errorMessage: validationErrors.PASSWORD_REQUIRED};
   }
 
   // Minimum length of 8 characters
   if (value.length < 8) {
-    return {isValid: false, errorMessage: 'パスワードは8文字以上で入力してください'};
+    return {isValid: false, errorMessage: validationErrors.PASSWORD_TOO_SHORT(8)};
   }
 
   // Maximum length of 64 characters
   if (value.length > 64) {
-    return {isValid: false, errorMessage: 'パスワードは64文字以内で入力してください'};
+    return {isValid: false, errorMessage: validationErrors.PASSWORD_TOO_LONG(64)};
   }
 
   // Check if repeat password matches
   if (repeatPassword && value !== repeatPassword) {
-    return {isValid: false, errorMessage: errorMessages.PASSWORD_NOT_MATCH};
+    return {isValid: false, errorMessage: validationErrors.PASSWORD_NOT_MATCH};
   }
   // Check if password contains at least one lowercase one uppercase letter, special character and one number
   if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/\d/.test(value) || !/[!@#$%^&*()_+\-=]/.test(value)) {
     return {
       isValid: false,
-      errorMessage: 'パスワードは小文字、大文字、数字、記特殊文字(!@#$%^&*()_+\\-=を含めてください',
+      errorMessage: validationErrors.PASSWORD_INVALID,
     };
   }
 
@@ -251,7 +251,7 @@ export const validatePassword = (value: string, repeatPassword?: string): Valida
 export const validateLoginPassword = (value: string): ValidationResult => {
   // Maximum length of 100 characters
   if (value.length > 100) {
-    return {isValid: false, errorMessage: 'パスワードは100文字以内で入力してください'};
+    return {isValid: false, errorMessage: validationErrors.PASSWORD_TOO_LONG(100)};
   }
 
   return {isValid: true};
@@ -259,21 +259,21 @@ export const validateLoginPassword = (value: string): ValidationResult => {
 
 export const validateDescription = (value: string): ValidationResult => {
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: '説明を入力してください'};
+    return {isValid: false, errorMessage: validationErrors.DESCRIPTION_REQUIRED};
   }
 
   return {isValid: true};
 };
 export const validateSummary = (value: string): ValidationResult => {
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: '概要を入力してください'};
+    return {isValid: false, errorMessage: validationErrors.SUMMARY_REQUIRED};
   }
 
   return {isValid: true};
 };
 export const validateDate = (value: string): ValidationResult => {
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: '日付を入力してください'};
+    return {isValid: false, errorMessage: validationErrors.DATE_REQUIRED};
   }
 
   return {isValid: true};
