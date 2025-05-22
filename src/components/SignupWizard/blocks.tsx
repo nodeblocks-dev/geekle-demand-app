@@ -2,7 +2,7 @@ import {Button, CheckboxField, Select, Typography} from '@basaldev/blocks-fronte
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import React, {useState} from 'react';
 
-import {compensationAmountValues, compensationTypeValues, skills_name, years_experience} from '../../constants';
+import {compensationAmountValues, compensationTypeValues, years_experience} from '../../constants';
 import {SignupWizardValues} from '../../containers/signUpWizard/types';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
@@ -134,31 +134,31 @@ export const SkillsInformation = ({
   skills,
   isUpdate,
 }: SkillsInformationProps) => {
-  const experienceKeys = Object.entries(experience)
-    ?.filter(([, value]) => !!value)
-    .map(([key]) => key);
-
+  const experienceYears = Object.keys(experience).filter(key => experience[key]);
   const attr = attributes?.[0];
 
-  console.log(
-    attr.items?.filter(item =>
-      attr?.itemGroups?.find(
-        group => group.key === item.groupName && group.categoryIds?.find(id => experienceKeys.includes(id)),
-      ),
-    ),
+  const skillsByExperience = attr.items?.reduce(
+    (acc, item) => {
+      const group = attr?.itemGroups?.find(
+        group => group.key === item.groupName && group.categoryIds?.find(id => experienceYears.includes(id)),
+      );
+
+      if (group) {
+        if (!acc[group.key]) {
+          acc[group.key] = [];
+        }
+        acc[group.key].push(item);
+      }
+      return acc;
+    },
+    {} as Record<string, typeof attr.items>,
   );
 
+  const experienceKeys = Object.keys(skillsByExperience || {});
+
   const [step, setStep] = useState(experienceKeys[0]);
+
   const [selectedSkills, setSelectedSkills] = useState<string[]>(skills);
-
-  const groupKeys = attributes
-    ?.find(attr => attr.name === skills_name)
-    ?.itemGroups?.filter(group => group.categoryIds?.find(id => id === step))
-    .map(group => group.key);
-
-  const items = attributes
-    ?.find(attr => attr.name === skills_name)
-    ?.items?.filter(item => groupKeys?.includes(item.groupName || ''));
 
   const onNext = () => {
     if (experienceKeys.indexOf(step) === experienceKeys.length - 1) {
@@ -176,12 +176,13 @@ export const SkillsInformation = ({
     }
   };
 
-  const isDisabled = !selectedSkills.length || !items?.find(item => selectedSkills.includes(item?.key));
+  const isDisabled =
+    !selectedSkills.length || !skillsByExperience?.[step]?.find(item => selectedSkills.includes(item?.key));
 
   return (
     <div className="skills-information-container">
       <Typography className="experience-information-title" weight="bold" size="2XL">
-        スキル ({translations.categories[step as keyof typeof translations.categories]})
+        スキル ({translations.skillGroups[step as keyof typeof translations.skillGroups]})
       </Typography>
       <Typography className="experience-information-subtitle" weight="bold" size="S">
         お持ちのスキルを選択してください
@@ -193,7 +194,7 @@ export const SkillsInformation = ({
           fill={'fill'}
           onChange={setSelectedSkills}
           items={
-            items?.map(attr => ({
+            skillsByExperience?.[step]?.map(attr => ({
               key: attr.key,
               label: attr.value,
             })) ?? []
