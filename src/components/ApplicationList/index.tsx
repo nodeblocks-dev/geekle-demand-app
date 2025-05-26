@@ -9,6 +9,7 @@ import {type CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
 
 import {useLoadMore} from '../../hooks/common';
 import {routes} from '../../routes';
+import {translations} from '../../translations';
 import {ProductCustomFields} from '../../types/product';
 import {Loader} from '../../ui-kit/Loader';
 import {formatProductsList} from '../../utils/productFormatter';
@@ -81,6 +82,7 @@ export default function ApplicationList({
         filters={selectedFilters?.map(filter => ({
           label: filter.label,
           key: filter.value,
+          groupName: translations.filterGroups[filter.groupName as keyof typeof translations.filterGroups],
         }))}
       />
       {selectedFilters?.length > 0 && (

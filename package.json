@@ -20,7 +20,7 @@
     "@nodeblocks/frontend-error-block": "0.0.4",
     "@nodeblocks/frontend-faq-block": "0.0.3",
     "@nodeblocks/frontend-filter-list-block": "0.0.3",
-    "@nodeblocks/frontend-filter-search-panel-block": "0.0.3",
+    "@nodeblocks/frontend-filter-search-panel-block": "0.1.0",
     "@nodeblocks/frontend-footer-block": "0.0.3",
     "@nodeblocks/frontend-hero-block": "0.0.3",
     "@nodeblocks/frontend-how-to-use-block": "0.0.7",
