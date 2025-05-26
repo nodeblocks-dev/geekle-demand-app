@@ -51,7 +51,6 @@
   .signup-wizard-progress-bar-container {
     padding: 24px;
     padding-top: 56px;
-    margin-top: 32px;
 
     @media screen and (min-width: 1280px) {
       width: var(--page-width);
