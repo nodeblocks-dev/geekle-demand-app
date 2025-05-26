@@ -17,6 +17,7 @@ export const ApplicationPage = ({
   productsCount,
   modal,
   isApplied,
+  applicantName,
   handleSetModal,
 }: PositionShowData) => {
   const productSections = formatProduct(product);
@@ -95,7 +96,13 @@ export const ApplicationPage = ({
           {isApplied ? '応募済み' : '応募する'}
         </Button>
       </div>
-      <JobApplyModal name={product?.name} open={modal === 'apply'} onApply={handleApply} onClose={handleModalClose} />
+      <JobApplyModal
+        name={product?.name}
+        open={modal === 'apply'}
+        onApply={handleApply}
+        onClose={handleModalClose}
+        applicantName={applicantName}
+      />
       <JobLoginModal
         open={modal === 'login'}
         onClose={handleModalClose}

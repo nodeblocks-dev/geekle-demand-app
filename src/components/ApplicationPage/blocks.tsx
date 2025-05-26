@@ -6,9 +6,10 @@ type JobApplyModalProps = {
   onApply: () => void;
   onClose: () => void;
   name: string;
+  applicantName: string;
 };
 
-export const JobApplyModal = ({open, onApply, onClose, name}: JobApplyModalProps) => {
+export const JobApplyModal = ({open, onApply, onClose, name, applicantName}: JobApplyModalProps) => {
   return (
     <Modal
       displayModal={open}
@@ -20,7 +21,7 @@ export const JobApplyModal = ({open, onApply, onClose, name}: JobApplyModalProps
       titleSize="S"
       paddingSize="M"
       contentPadding={true}
-      description2="応募を確定すると若田さんのプロフィールが企業に送信されます"
+      description2={`応募を確定すると${applicantName}さんのプロフィールが企業に送信されます`}
       actionItems={[
         {
           actionItemType: 'modalButtonPair',
