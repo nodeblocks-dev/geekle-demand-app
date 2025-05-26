@@ -33,6 +33,7 @@ export const usePositionShowPage = (state: AppState, middleware: AppMiddleware):
         modal: undefined,
         handleSetModal: () => {},
         isApplied: false,
+        applicantName: '-',
       },
     };
   }
@@ -99,6 +100,7 @@ export const usePositionShowPage = (state: AppState, middleware: AppMiddleware):
       modal,
       handleSetModal,
       isApplied,
+      applicantName: state.loggedInUser?.name || '-',
     },
   };
 };

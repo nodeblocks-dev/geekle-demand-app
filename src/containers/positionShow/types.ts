@@ -9,4 +9,5 @@ export type PositionShowData = {
   modal: 'apply' | 'login' | 'success' | undefined;
   handleSetModal: (modal: 'apply' | 'login' | 'success' | undefined) => void;
   isApplied: boolean;
+  applicantName: string;
 };
