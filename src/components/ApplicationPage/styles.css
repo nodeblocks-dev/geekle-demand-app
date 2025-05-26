@@ -10,6 +10,7 @@
 
     .nbb-product-image {
         object-position: center;
+        height: 270px;
     }
 
     @media screen and (min-width: 1280px) {
