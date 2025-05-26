@@ -32,4 +32,10 @@ export const translations = {
     qa_engineer: 'QA技術',
     security_engineer: 'セキュリティ技術',
   },
+  filterGroups: {
+    location: '勤務地',
+    remote: 'リモート勤務',
+    profession: '職種',
+    skills: 'スキル',
+  },
 };
