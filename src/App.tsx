@@ -54,7 +54,7 @@ const invertNavBar = [
   'messages_list',
 ];
 
-const disableGlobalLoader = ['positions_list', 'orders', 'organization_products_list'];
+const disableGlobalLoader = ['positions_list', 'orders', 'organization_products_list', 'login'];
 
 const invertBackButtonData = (
   onRedirect: (path: string) => void,
