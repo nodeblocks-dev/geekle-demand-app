@@ -7,6 +7,7 @@ import {TextFormField} from '@nodeblocks/frontend-signup-block';
 import React from 'react';
 
 import {routes} from '../../routes';
+import {LoadingIcon} from '../../ui-kit/LoadingIcon';
 
 export type LoginPageProps = {
   isLoading: boolean;
@@ -91,7 +92,7 @@ export function SigninPage({
         },
         LoginButton: {
           disable: isLoading || isSubmitDisabled,
-          children: <React.Fragment>ログイン</React.Fragment>,
+          children: <React.Fragment>{isLoading && <LoadingIcon />} ログイン</React.Fragment>,
         },
       }}
     >
