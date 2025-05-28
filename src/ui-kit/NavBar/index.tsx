@@ -95,7 +95,7 @@ export const NavBar = ({
                   <span className="material-symbols-outlined">search</span>
                   <span>求人検索</span>
                 </a>
-                <a className="link" key="job-applications" href={links.termsOfUse}>
+                <a className="link" key="job-applications" href={links.termsOfUse} target="_blank">
                   <span className="material-symbols-outlined">maps_home_work</span>
                   <span>求人掲載したい企業の方</span>
                 </a>

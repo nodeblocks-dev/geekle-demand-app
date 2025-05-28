@@ -10,7 +10,8 @@ export const fallbackImageNoBackground = NoImageNoBackground;
 
 export const links = {
   privacyPolicy: '/home',
-  termsOfUse: '/home',
+  //todo: check if its correct
+  termsOfUse: 'https://geekle-supply-app-u4q6fb7vaq-an.a.run.app',
 };
 
 export const statuses: Record<AuditStatus, string> = {
