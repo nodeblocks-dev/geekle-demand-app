@@ -23,19 +23,9 @@ export type SignUpData = {
     email: string;
     password: string;
   };
-  onSignUp: (
-    email: string,
-    password: string,
-    termsOfUse: boolean,
-    privacyPolicy: boolean,
-  ) => Promise<{displayModal: boolean; email: string}>;
+  onSignUp: (email: string, password: string, termsOfUse: boolean, privacyPolicy: boolean) => Promise<boolean>;
   onRedirect: (url: string) => void;
   data: SignUpFormData;
   setData: Dispatch<SetStateAction<SignUpFormData>>;
-  modal: {
-    open: boolean;
-    email: string;
-  };
-  setModal: Dispatch<SetStateAction<{open: boolean; email: string}>>;
   onInputChange: (name: keyof SignUpData['errors']) => (value: string | boolean) => void;
 };

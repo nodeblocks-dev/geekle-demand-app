@@ -135,6 +135,23 @@ button {
     }
 }
 
+[class*="_modal--title--icon_"] {
+    font-size: 40px !important;
+}
+
+[class*="_modal--medium_"] {
+    width: 496px !important;
+    max-width: none !important;
+
+    @media screen and (max-width: 496px) {
+        width: 300px !important;
+
+        [class*="_modal--button--pair--horizontal--"] {
+            flex-direction: column-reverse !important;
+        }
+    }
+}
+
 .nav-back-button span, .filter-header-back-button span {
     display: inline-block;
     align-items: center;

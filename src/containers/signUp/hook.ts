@@ -27,14 +27,6 @@ export const useSignUpPage = (
     password: '',
   });
 
-  const [modal, setModal] = useState<{
-    open: boolean;
-    email: string;
-  }>({
-    open: false,
-    email: '',
-  });
-
   const onSignUp = async (email: string, password: string, termsOfUse: boolean, privacyPolicy: boolean) => {
     if (!email || !password) {
       updateState('errors', [
@@ -44,7 +36,7 @@ export const useSignUpPage = (
           message: validationErrors.ALL_FIELDS_REQUIRED,
         },
       ]);
-      return {displayModal: false, email: ''};
+      return false;
     }
     if (!privacyPolicy || !termsOfUse) {
       updateState('errors', [
@@ -54,7 +46,7 @@ export const useSignUpPage = (
           message: validationErrors.TERMS_AND_PRIVACY_POLICY_REQUIRED,
         },
       ]);
-      return {displayModal: false, email: ''};
+      return false;
     }
     const validationResult = validatePassword(password);
     if (!validationResult.isValid) {
@@ -65,16 +57,17 @@ export const useSignUpPage = (
           message: validationResult.errorMessage ?? '',
         },
       ]);
-      return {displayModal: false, email: ''};
+      return false;
     }
     updateState('errors', []);
     const result = await middleware.onActionSignUp({email, password, privacyPolicy: true, termsOfUse: true});
 
     if (result.ok) {
-      return {displayModal: true, email: result.value.email || ''};
+      await middleware.onActionLogin({email, password});
+      return true;
     }
     toast.error(errorMessages.SIGN_UP_FAILED);
-    return {displayModal: false, email: ''};
+    return false;
   };
 
   const onInputChange = (name: keyof SignUpData['errors']) => (value: string | boolean) => {
@@ -96,8 +89,6 @@ export const useSignUpPage = (
       onRedirect: middleware.redirect,
       data,
       setData,
-      modal,
-      setModal,
       onInputChange,
     },
   };

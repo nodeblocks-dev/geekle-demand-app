@@ -243,11 +243,22 @@ function App() {
           toast.success(successMessages.LOGOUT_SUCCESS);
         };
 
+        const onResendEmail = () => {
+          middleware.onActionResendVerificationEmail();
+        };
+
+        const isShowConfirmEmailModal = state.loggedInUser && !state.loggedInUser?.emailVerified;
+        const isShowLoadingScreen = state.isLoading || state.currentPage === 'launch_screen';
         return (
           <React.Fragment>
             {window && <Effects toast={toast} state={state} middleware={middleware} updateState={updateState} />}
-            {state.sessionState?.userId && state.loggedInUser && !state.loggedInUser?.emailVerified && (
-              <ConfirmEmailModal open={true} email={state.loggedInUser?.email || ''} />
+            {isShowConfirmEmailModal && (
+              <ConfirmEmailModal
+                open={true}
+                email={state.loggedInUser?.email || '-'}
+                onLogout={onLogOut}
+                onResendEmail={onResendEmail}
+              />
             )}
             <ToastContainer
               position="top-center"
@@ -285,8 +296,9 @@ function App() {
               onSuccessLogout={middleware.onSuccessLogout}
             />
             <main className={cx('main-container', invertNavBar.includes(state.currentPage) && 'main-container-invert')}>
-              {(state.isLoading || state.currentPage === 'launch_screen') &&
-                !disableGlobalLoader.includes(state.currentPage) && <LoadingScreen />}
+              {isShowLoadingScreen && (!disableGlobalLoader.includes(state.currentPage) || isShowConfirmEmailModal) && (
+                <LoadingScreen />
+              )}
               {Page}
             </main>
             <Footer
