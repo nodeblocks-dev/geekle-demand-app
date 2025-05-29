@@ -8,19 +8,9 @@ import {CheckUserAgreementProps} from '@nodeblocks/frontend-signup-block/dist/bl
 import {links} from '../../constants';
 import {SignUpData, SignUpFormData} from '../../containers/signUp/types';
 import {routes} from '../../routes';
-import {ConfirmEmailModal} from '../../ui-kit/ConfirmEmailModal';
 import {CheckPrivacyAgreement, CheckUserAgreement} from './blocks';
 
-export const SignUpPage = ({
-  onRedirect,
-  onSignUp,
-  errors,
-  data,
-  setData,
-  modal,
-  setModal,
-  onInputChange,
-}: SignUpData) => {
+export const SignUpPage = ({onRedirect, onSignUp, errors, data, setData, onInputChange}: SignUpData) => {
   const handleRedirect = (path: string) => () => {
     onRedirect(path);
   };
@@ -31,8 +21,7 @@ export const SignUpPage = ({
 
   const handleSignUp = async (data: SignUpFormData) => {
     const {email, password, agreesPrivacyPolicy, agreesUserAgreement} = data;
-    const result = await onSignUp(email, password, agreesUserAgreement, agreesPrivacyPolicy);
-    setModal({open: result.displayModal, email: result.email});
+    await onSignUp(email, password, agreesUserAgreement, agreesPrivacyPolicy);
   };
 
   const onOpenAgreement = (path: string) => (e: React.MouseEvent<HTMLSpanElement>) => {
@@ -42,7 +31,6 @@ export const SignUpPage = ({
 
   return (
     <div className="nbb-signup-container">
-      <ConfirmEmailModal open={modal.open} email={modal.email} />
       <SignUpBlock<SignUpFormData>
         onSignUp={handleSignUp}
         fieldOrder={['EmailField', 'PasswordField', 'CheckUserAgreement', 'CheckPrivacyAgreement']}
@@ -62,7 +50,9 @@ export const SignUpPage = ({
           CheckPrivacyAgreement: {
             label: (
               <Typography color="brand">
-                <span onClick={onOpenAgreement(links.privacyPolicy)}>プライバシーポリシー</span>
+                <span role="link" onClick={onOpenAgreement(links.privacyPolicy)}>
+                  プライバシーポリシー
+                </span>
                 <Typography>に同意</Typography>
               </Typography>
             ),
