@@ -129,6 +129,7 @@
 
             @media screen and (min-width: 1280px) {
                 p {
+                    word-break: break-all;
                     font-size: 18px;
                 }
             }
