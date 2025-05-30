@@ -143,6 +143,7 @@ export const SkillsInformation = ({
 }: SkillsInformationProps) => {
   const experienceYears = Object.keys(experience).filter(key => experience[key]);
   const attr = attributes?.[0];
+  const [isFormChanged, setIsFormChanged] = useState<boolean>(false);
 
   const skillsByExperience = attr.items?.reduce(
     (acc, item) => {
@@ -168,6 +169,7 @@ export const SkillsInformation = ({
   const [selectedSkills, setSelectedSkills] = useState<string[]>(skills);
 
   const onNext = () => {
+    setIsFormChanged(false);
     if (experienceKeys.indexOf(step) === experienceKeys.length - 1) {
       onSubmit(selectedSkills);
     } else {
@@ -186,6 +188,8 @@ export const SkillsInformation = ({
   const isDisabled =
     !selectedSkills.length || !skillsByExperience?.[step]?.find(item => selectedSkills.includes(item?.key));
 
+  const displayError = isDisabled && isFormChanged;
+
   return (
     <div className="skills-information-container">
       <Typography className="experience-information-title" weight="bold" size="2XL">
@@ -199,7 +203,10 @@ export const SkillsInformation = ({
           label={translations.skills[step as keyof typeof translations.categories]}
           cols={2}
           fill={'fill'}
-          onChange={setSelectedSkills}
+          onChange={value => {
+            setSelectedSkills(value);
+            setIsFormChanged(true);
+          }}
           items={
             skillsByExperience?.[step]?.map(attr => ({
               key: attr.key,
@@ -207,6 +214,7 @@ export const SkillsInformation = ({
             })) ?? []
           }
           value={selectedSkills}
+          errorText={(displayError && validationErrors.SELECTED_OPTION_REQUIRED) || ''}
         />
         <div className="signup-wizard-button-container">
           <Button isDisabled={isDisabled} fill="fill" width="full" onClick={onNext}>
