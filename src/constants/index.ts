@@ -35,7 +35,7 @@ export const errorMessages = {
   LINK_IS_INVALID: 'リンクが無効です',
   LOGIN_ERROR: 'ログイン情報が正しくありません',
   NO_SINGLE_EMAIL_ADDRESS: 'メールアドレスが存在しません',
-  ALREADY_EXISTS: 'メールアドレスはすでに存在します',
+  ALREADY_EXISTS: 'メールアドレスの変更に失敗しました',
   LINK_EXPIRED: 'リンクが期限切れです。',
 };
 
