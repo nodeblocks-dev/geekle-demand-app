@@ -1,4 +1,4 @@
-import NoIcon from '../assets/no_icon.svg';
+import NoIcon from '../assets/no_icon.png';
 import NoImage from '../assets/no_image.png';
 import NoImageNoBackground from '../assets/no_image-no-background.png';
 import {AuditStatus} from '../types/organization';
