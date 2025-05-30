@@ -63,6 +63,10 @@ export const validateEmail = (value: string): ValidationResult => {
     return {isValid: false, errorMessage: validationErrors.EMAIL_REQUIRED};
   }
 
+  if (value.length > limits.email.maxLength) {
+    return {isValid: false, errorMessage: validationErrors.STRING_TOO_LONG(limits.email.maxLength)};
+  }
+
   // Email regex
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
