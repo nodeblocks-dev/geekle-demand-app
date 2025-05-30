@@ -2,7 +2,7 @@ import {Button, CheckboxField, Select, Typography} from '@basaldev/blocks-fronte
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import React, {useState} from 'react';
 
-import {compensationAmountValues, compensationTypeValues, years_experience} from '../../constants';
+import {compensationAmountValues, compensationTypeValues, validationErrors, years_experience} from '../../constants';
 import {SignupWizardValues} from '../../containers/signUpWizard/types';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
@@ -29,6 +29,7 @@ export const ExperienceInformation = ({
   const [step, setStep] = useState<typeof initialStep>(initialStep);
   const [selectedAttributes, setSelectedAttributes] = useState<string[]>(defaultExperience);
   const [years, setYears] = useState<Record<string, string | null>>(experience);
+  const [isFormChanged, setIsFormChanged] = useState<boolean>(false);
 
   const handleSelect = (value: string | null, name?: string) => {
     if (!value || !name) return;
@@ -68,6 +69,8 @@ export const ExperienceInformation = ({
   const isDisabled =
     step === 'experience' ? !selectedAttributes.length : selectedAttributes.some(attribute => !years[attribute]);
 
+  const displayError = isDisabled && isFormChanged;
+
   return (
     <div className="experience-information-container">
       <Typography className="experience-information-title" weight="bold" size="2XL">
@@ -81,12 +84,16 @@ export const ExperienceInformation = ({
           <CheckboxField
             label="役割"
             fill={'fill'}
-            onChange={setSelectedAttributes}
+            onChange={value => {
+              setSelectedAttributes(value);
+              setIsFormChanged(true);
+            }}
             items={categories?.map(attr => ({
               key: attr.name,
               label: translations.categories[attr.name as keyof typeof translations.categories],
             }))}
             value={selectedAttributes}
+            errorText={(displayError && validationErrors.SELECTED_OPTION_REQUIRED) || ''}
           />
         )}
         {step === 'years' && (
