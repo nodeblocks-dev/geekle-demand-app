@@ -262,6 +262,8 @@ export const SalaryInformation = ({onSubmit, onRedirect, type, amount, isUpdate}
     setCompensationAmount(value ?? '');
   };
 
+  const isSubmitDisabled = !compensationType || !compensationAmount;
+
   return (
     <div className="salary-information-container">
       <Typography className="salary-information-title" weight="bold" size="2XL">
@@ -288,7 +290,7 @@ export const SalaryInformation = ({onSubmit, onRedirect, type, amount, isUpdate}
           value={compensationAmount}
         />
         <div className="signup-wizard-button-container">
-          <Button fill="fill" width="full" onClick={onNext}>
+          <Button fill="fill" width="full" onClick={onNext} isDisabled={isSubmitDisabled}>
             {isUpdate ? '完了' : '次へ'}
           </Button>
           <Button fill="fill0" width="full" onClick={onBack}>
