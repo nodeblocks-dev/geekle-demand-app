@@ -11,6 +11,13 @@
         min-height: 0;
     }
 
+    [class*="_normal-comment-input_"], [class*="_compact-comment-input-container_"] {
+        position: sticky;
+        bottom: 0;
+        z-index: 100;
+        background-color: #fff;
+    }
+
     .nbb-chat-topiclist {
         flex-shrink: 0;
         width: 100%;
@@ -36,6 +43,13 @@
             span {
                 white-space: pre-line;
             }
+        }
+
+        [class*="_normal-comment-input_"], [class*="_compact-comment-input-container_"] {
+            position: sticky;
+            bottom: 0;
+            z-index: 100;
+            background-color: #fff;
         }
     }
 }
