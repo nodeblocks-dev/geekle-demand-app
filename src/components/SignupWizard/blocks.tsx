@@ -86,7 +86,7 @@ export const ExperienceInformation = ({
             fill={'fill'}
             onChange={value => {
               setSelectedAttributes(value);
-              setIsFormChanged(true);
+              if (!isFormChanged) setIsFormChanged(true);
             }}
             items={categories?.map(attr => ({
               key: attr.name,
@@ -169,7 +169,7 @@ export const SkillsInformation = ({
   const [selectedSkills, setSelectedSkills] = useState<string[]>(skills);
 
   const onNext = () => {
-    setIsFormChanged(false);
+    if (isFormChanged) setIsFormChanged(false);
     if (experienceKeys.indexOf(step) === experienceKeys.length - 1) {
       onSubmit(selectedSkills);
     } else {
@@ -205,7 +205,7 @@ export const SkillsInformation = ({
           fill={'fill'}
           onChange={value => {
             setSelectedSkills(value);
-            setIsFormChanged(true);
+            if (!isFormChanged) setIsFormChanged(true);
           }}
           items={
             skillsByExperience?.[step]?.map(attr => ({
