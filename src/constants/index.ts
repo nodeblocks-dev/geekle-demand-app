@@ -31,11 +31,11 @@ export const errorMessages = {
   INVITATION_NOT_FOUND: '招待が見つかりません',
   FAILED_LOGIN: 'ログインに失敗しました',
   ERROR_PASSWORD_CHANGE: 'パスワードの変更に失敗しました',
-  SIGN_UP_FAILED: 'メールアドレスはすでに存在します',
+  SIGN_UP_FAILED: '登録に失敗しました。別のメールアドレスをお試しいただくか、後ほど再度お試しください。',
   LINK_IS_INVALID: 'リンクが無効です',
   LOGIN_ERROR: 'ログイン情報が正しくありません',
   NO_SINGLE_EMAIL_ADDRESS: 'メールアドレスが存在しません',
-  ALREADY_EXISTS: 'メールアドレスはすでに存在します',
+  ALREADY_EXISTS: 'メールアドレスの変更に失敗しました',
   LINK_EXPIRED: 'リンクが期限切れです。',
 };
 

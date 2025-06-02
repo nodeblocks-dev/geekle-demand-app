@@ -2,7 +2,7 @@ import {Button, CheckboxField, Select, Typography} from '@basaldev/blocks-fronte
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import React, {useState} from 'react';
 
-import {compensationAmountValues, compensationTypeValues, years_experience} from '../../constants';
+import {compensationAmountValues, compensationTypeValues, validationErrors, years_experience} from '../../constants';
 import {SignupWizardValues} from '../../containers/signUpWizard/types';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
@@ -29,6 +29,7 @@ export const ExperienceInformation = ({
   const [step, setStep] = useState<typeof initialStep>(initialStep);
   const [selectedAttributes, setSelectedAttributes] = useState<string[]>(defaultExperience);
   const [years, setYears] = useState<Record<string, string | null>>(experience);
+  const [isFormChanged, setIsFormChanged] = useState<boolean>(false);
 
   const handleSelect = (value: string | null, name?: string) => {
     if (!value || !name) return;
@@ -68,6 +69,8 @@ export const ExperienceInformation = ({
   const isDisabled =
     step === 'experience' ? !selectedAttributes.length : selectedAttributes.some(attribute => !years[attribute]);
 
+  const displayError = isDisabled && isFormChanged;
+
   return (
     <div className="experience-information-container">
       <Typography className="experience-information-title" weight="bold" size="2XL">
@@ -81,12 +84,16 @@ export const ExperienceInformation = ({
           <CheckboxField
             label="役割"
             fill={'fill'}
-            onChange={setSelectedAttributes}
+            onChange={value => {
+              setSelectedAttributes(value);
+              if (!isFormChanged) setIsFormChanged(true);
+            }}
             items={categories?.map(attr => ({
               key: attr.name,
               label: translations.categories[attr.name as keyof typeof translations.categories],
             }))}
             value={selectedAttributes}
+            errorText={(displayError && validationErrors.SELECTED_OPTION_REQUIRED) || ''}
           />
         )}
         {step === 'years' && (
@@ -136,6 +143,7 @@ export const SkillsInformation = ({
 }: SkillsInformationProps) => {
   const experienceYears = Object.keys(experience).filter(key => experience[key]);
   const attr = attributes?.[0];
+  const [isFormChanged, setIsFormChanged] = useState<boolean>(false);
 
   const skillsByExperience = attr.items?.reduce(
     (acc, item) => {
@@ -161,6 +169,7 @@ export const SkillsInformation = ({
   const [selectedSkills, setSelectedSkills] = useState<string[]>(skills);
 
   const onNext = () => {
+    if (isFormChanged) setIsFormChanged(false);
     if (experienceKeys.indexOf(step) === experienceKeys.length - 1) {
       onSubmit(selectedSkills);
     } else {
@@ -179,6 +188,8 @@ export const SkillsInformation = ({
   const isDisabled =
     !selectedSkills.length || !skillsByExperience?.[step]?.find(item => selectedSkills.includes(item?.key));
 
+  const displayError = isDisabled && isFormChanged;
+
   return (
     <div className="skills-information-container">
       <Typography className="experience-information-title" weight="bold" size="2XL">
@@ -192,7 +203,10 @@ export const SkillsInformation = ({
           label={translations.skills[step as keyof typeof translations.categories]}
           cols={2}
           fill={'fill'}
-          onChange={setSelectedSkills}
+          onChange={value => {
+            setSelectedSkills(value);
+            if (!isFormChanged) setIsFormChanged(true);
+          }}
           items={
             skillsByExperience?.[step]?.map(attr => ({
               key: attr.key,
@@ -200,6 +214,7 @@ export const SkillsInformation = ({
             })) ?? []
           }
           value={selectedSkills}
+          errorText={(displayError && validationErrors.SELECTED_OPTION_REQUIRED) || ''}
         />
         <div className="signup-wizard-button-container">
           <Button isDisabled={isDisabled} fill="fill" width="full" onClick={onNext}>
@@ -247,6 +262,8 @@ export const SalaryInformation = ({onSubmit, onRedirect, type, amount, isUpdate}
     setCompensationAmount(value ?? '');
   };
 
+  const isSubmitDisabled = !compensationType || !compensationAmount;
+
   return (
     <div className="salary-information-container">
       <Typography className="salary-information-title" weight="bold" size="2XL">
@@ -273,7 +290,7 @@ export const SalaryInformation = ({onSubmit, onRedirect, type, amount, isUpdate}
           value={compensationAmount}
         />
         <div className="signup-wizard-button-container">
-          <Button fill="fill" width="full" onClick={onNext}>
+          <Button fill="fill" width="full" onClick={onNext} isDisabled={isSubmitDisabled}>
             {isUpdate ? '完了' : '次へ'}
           </Button>
           <Button fill="fill0" width="full" onClick={onBack}>

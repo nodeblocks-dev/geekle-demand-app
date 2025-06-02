@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {errorMessages, successMessages, validationErrors} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
-import {validatePassword} from '../../utils/validation';
+import {validateLoginPassword, validatePassword} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {ChangePasswordForm, ChangePasswordSettingsData} from './types';
 
@@ -61,8 +61,9 @@ export const useChangePasswordSettingsPage = (
     let errorMessage = '';
 
     const repeatPassword = name === 'repeatPassword' ? value.newPassword : undefined;
+    const validate = name === 'oldPassword' ? validateLoginPassword : validatePassword;
 
-    const validationResult = validatePassword(val, repeatPassword);
+    const validationResult = validate(val, repeatPassword);
     if (!validationResult.isValid) {
       errorMessage = validationResult.errorMessage || '';
     }

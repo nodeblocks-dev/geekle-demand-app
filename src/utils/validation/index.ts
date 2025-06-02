@@ -63,6 +63,10 @@ export const validateEmail = (value: string): ValidationResult => {
     return {isValid: false, errorMessage: validationErrors.EMAIL_REQUIRED};
   }
 
+  if (value.length > limits.email.maxLength) {
+    return {isValid: false, errorMessage: validationErrors.STRING_TOO_LONG(limits.email.maxLength)};
+  }
+
   // Email regex
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -135,7 +139,7 @@ export const validatePostalCode = (value: string): ValidationResult => {
 
 export const validateAddress = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.ADDRESS_REQUIRED};
   }
 
@@ -144,14 +148,6 @@ export const validateAddress = (value: string): ValidationResult => {
     return {
       isValid: false,
       errorMessage: validationErrors.ADDRESS_TOO_LONG(limits.textInput.maxLength),
-    };
-  }
-
-  // For addresses, we just check if it's not empty and has reasonable length
-  if (value.length < 2) {
-    return {
-      isValid: false,
-      errorMessage: validationErrors.ADDRESS_INVALID,
     };
   }
 
