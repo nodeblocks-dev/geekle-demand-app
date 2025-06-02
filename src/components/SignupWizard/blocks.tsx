@@ -83,7 +83,7 @@ export const ExperienceInformation = ({
         {step === 'experience' && (
           <CheckboxField
             label="役割"
-            fill={'fill'}
+            fill="fill"
             onChange={value => {
               setSelectedAttributes(value);
               if (!isFormChanged) setIsFormChanged(true);
