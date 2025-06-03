@@ -26,7 +26,7 @@ export const messageFormatter = (messages: Message[], username: string, selected
 export const topicFormatter = (topics: Topic[], messages: Message[], selectedTopic?: Topic) => {
   return topics?.map(topic => {
     let content =
-      selectedTopic?.id === topic.id ? messages?.slice(-1)?.[0]?.content || '-' : topic?.lastMessage?.content || '-';
+      selectedTopic?.id === topic.id ? messages?.slice(-1)?.[0]?.content || '' : topic?.lastMessage?.content || '';
     if (content?.length > 150) {
       content = content?.slice(0, 150) + '...';
     }
