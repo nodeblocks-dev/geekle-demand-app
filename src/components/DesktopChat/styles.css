@@ -30,7 +30,7 @@
 
     .nbb-chat-topiclist {
         flex-shrink: 0;
-        width: 100%;
+        min-width: 40%;
     }
 
     @media screen and (min-width: 1280px) {
@@ -47,9 +47,12 @@
 
     [class*="_bubble-primary_"], [class*="_bubble-neutral_"] {
         max-width: 85%;
-
+        min-width: fit-content;
         span {
             white-space: pre-line;
+            word-break: break-word;
+            display: inline-block;
+            width: 100%;
         }
     }
 }
