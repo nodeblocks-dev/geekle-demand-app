@@ -55,6 +55,14 @@
             width: 100%;
         }
     }
+
+    .nbb-topic-row-title-column {
+        > :last-child {
+            max-width: 150px;
+            text-overflow: ellipsis;
+            display: inline-block;
+        }
+    }
 }
 
 .chat-block-container-mobile {
@@ -71,6 +79,13 @@
             bottom: 0;
             z-index: 100;
             background-color: #fff;
+        }
+    }
+    .nbb-topic-row-title-column {
+        > :last-child {
+            max-width: 150px;
+            text-overflow: ellipsis;
+            display: inline-block;
         }
     }
 }

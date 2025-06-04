@@ -104,8 +104,18 @@ button {
 #root [class*="_menu--items_"]:hover {
     background-color: var(--color-grey-50);
 }
-#root .nbb-settings-row:hover {
-    background-color: var(--color-grey-50);
+#root .nbb-settings-row {
+    &:hover {
+        background-color: var(--color-grey-25);
+        border-top: 1px solid #e0e0e0;
+        border-bottom: none;
+        border-left: none;
+        border-right: none;
+    }
+
+    &:first-child:hover {
+        border-top: 1px solid transparent;
+    }
 }
 
 /* fix select input */
