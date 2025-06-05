@@ -58,6 +58,7 @@ export const validationErrors = {
   PASSWORD_NOT_MATCH: 'パスワードが一致しません',
   STRING_TOO_SHORT: (limit: number) => `文字数は${limit}文字以上で入力してください`,
   STRING_TOO_LONG: (limit: number) => `文字数は${limit}文字以下で入力してください`,
+  TEXT_TOO_LONG: (limit: number) => `文字数は${limit}文字以内で入力してください`,
   PASSWORD_REQUIRED: 'パスワードを入力してください',
   INVALID_STRING: '文字列を入力してください',
   NAME_TOO_LONG: (limit: number) => `名前は${limit}文字以内で入力してください`,

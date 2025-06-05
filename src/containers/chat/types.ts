@@ -14,4 +14,6 @@ export type TopicsPageResultData = {
     topics: boolean;
     messages: boolean;
   };
+  onCommentInputChange: (value: string) => void;
+  commentInputError: string;
 };

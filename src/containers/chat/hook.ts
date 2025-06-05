@@ -1,12 +1,15 @@
 import {useEffect, useState} from 'react';
 
 import {AppMiddleware, AppState, Message} from '../../types/common';
+import {validateMultiLineField} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {TopicsPageResultData} from './types';
 
 export const useMessagesPage = (state: AppState, middleware: AppMiddleware): ResultRender<TopicsPageResultData> => {
   const topicId = state.topicId || '';
   const selectedTopic = state.topics.find(topic => topic.id === topicId);
+
+  const [commentInputError, setCommentInputError] = useState('');
 
   const [isLoading, setIsLoading] = useState({
     topics: false,
@@ -89,6 +92,11 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
     readMessages();
   }, [middleware, selectedTopic, state.sessionState?.userId]);
 
+  const onCommentInputChange = (value: string) => {
+    const validationResult = validateMultiLineField(value);
+    setCommentInputError(validationResult.errorMessage || '');
+  };
+
   return {
     type: 'render',
     data: {
@@ -102,6 +110,8 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
       onLoadMoreMessages,
       onLoadMoreTopics,
       isLoading,
+      onCommentInputChange,
+      commentInputError,
     },
   };
 };

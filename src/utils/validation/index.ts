@@ -263,3 +263,12 @@ export const validateDate = (value: string): ValidationResult => {
 
   return {isValid: true};
 };
+
+export const validateMultiLineField = (value: string): ValidationResult => {
+  const maxLength = limits.multiLineInput.maxLength;
+  if (value && value.length > maxLength) {
+    return {isValid: false, errorMessage: validationErrors.TEXT_TOO_LONG(maxLength)};
+  }
+
+  return {isValid: true};
+};
