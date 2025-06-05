@@ -13,6 +13,10 @@
 
     .nbb-selected-filters  {
         background-color: var(--color-surface-secondary);
+
+        &:empty {
+            display: none;
+        }
     }
 
     .nbb-accordion-button {
@@ -23,10 +27,11 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 16px;
+        padding: var(--spacing-xxs);
         background-color: var(--color-surface-secondary);
 
         .filter-header-back-button {
+            display: contents;
             margin-bottom: -8px;
         }
     }
@@ -38,24 +43,24 @@
        
 
         .nbb-action-buttons {
-            height: 76px;
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 16px;
+            padding: 12px;
             background-color: #737D904D;
             backdrop-filter: blur(20px);
 
             :nth-child(1) {
                 max-width: 120px;
-                height: 52px;
+                height: 42px;
                 flex: 1;
+                color: var(--color-primary-800);
             }
 
             :nth-child(2) {
                 max-width: 548px;
-                height: 52px;
+                height: 42px;
                 flex: 1;
                 background-color: var(--color-object-accent-primary-emphasis);
             }
