@@ -21,6 +21,8 @@ export type DesktopChatPageProps = {
     messages: boolean;
   };
   username: string;
+  onCommentInputChange: (value: string) => void;
+  commentInputError: string;
 };
 
 export const DesktopChatPage = ({
@@ -33,6 +35,8 @@ export const DesktopChatPage = ({
   onLoadMoreTopics,
   isLoading,
   username,
+  onCommentInputChange,
+  commentInputError,
 }: DesktopChatPageProps) => {
   const handleSendMessage = async (message: string) => {
     await onSendMessage(message);
@@ -75,6 +79,13 @@ export const DesktopChatPage = ({
             onScrollBottom: onLoadMoreTopics,
           }}
           topics={formattedTopics}
+          onInputChange={onCommentInputChange}
+          commentSubmitButton={{
+            isDisabled: !!commentInputError,
+          }}
+          commentInput={{
+            errorText: commentInputError,
+          }}
         />
       </div>
       <div className="chat-block-container-mobile">
