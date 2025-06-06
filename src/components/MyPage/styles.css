@@ -32,6 +32,11 @@
             padding: 11px 12px 11px 18px;
             gap: 8px;
 
+            &:hover {
+                background-color: #c9d0da80;
+                transition: background-color 0.3s ease-in-out;
+            }
+
             > :nth-child(1) {
                 color: var(--color-text-accent-primary);
             }
