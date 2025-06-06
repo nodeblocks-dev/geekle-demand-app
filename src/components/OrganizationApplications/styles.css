@@ -10,8 +10,13 @@
     > :nth-child(1) {
         background-color: var(--color-surface-primary);
 
+        button:hover {
+            background-color: var(--color-feedback-mid-emphasis);
+        }
+
         button[aria-selected="true"] {
             border-bottom: 1px solid var(--color-object-accent-primary-emphasis);
+            
         }
     }
 
