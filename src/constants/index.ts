@@ -1,5 +1,5 @@
 import NoIcon from '../assets/no_icon.png';
-import NoImage from '../assets/no_image.png';
+import NoImage from '../assets/no_image.svg';
 import NoImageNoBackground from '../assets/no_image-no-background.png';
 import {AuditStatus} from '../types/organization';
 
