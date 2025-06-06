@@ -21,6 +21,11 @@
             padding: 0 16px;
         }
 
+        .nbb-filter-button:hover {
+            background-color: var(--color-surface-secondary);
+            transition: background-color 0.3s ease;
+        }
+
         .nbb-search-input {
             padding: 0 12px;
             input {
