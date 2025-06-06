@@ -21,6 +21,8 @@ export type MobileChatPageProps = {
     messages: boolean;
   };
   username: string;
+  onCommentInputChange: (value: string) => void;
+  commentInputError: string;
 };
 
 export const MobileChatPage = ({
@@ -33,6 +35,8 @@ export const MobileChatPage = ({
   selectedTopic,
   topics,
   username,
+  onCommentInputChange,
+  commentInputError,
 }: MobileChatPageProps) => {
   const handleSendMessage = async (message: string) => {
     await onSendMessage(message);
@@ -75,6 +79,13 @@ export const MobileChatPage = ({
             onScrollBottom: onLoadMoreTopics,
           }}
           topics={formattedTopics}
+          onInputChange={onCommentInputChange}
+          commentSubmitButton={{
+            isDisabled: !!commentInputError,
+          }}
+          commentInput={{
+            errorText: commentInputError,
+          }}
         />
       </div>
       <div className="chat-block-container-mobile">
@@ -83,10 +94,15 @@ export const MobileChatPage = ({
           commentInput={{
             onSubmit: handleSendMessage,
             placeholder: 'メッセージを入力',
+            onChange: onCommentInputChange,
+            errorText: commentInputError,
           }}
           isLoading={isLoading.messages}
           onNavigate={onRedirect}
           onScrollTop={onLoadMoreMessages}
+          commentSubmitButton={{
+            isDisabled: !!commentInputError,
+          }}
         />
       </div>
     </React.Fragment>

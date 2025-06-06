@@ -30,19 +30,21 @@ export const TopicsPageContainer: React.FC<MessagesPageContainerProps> = ({state
 };
 
 export const MessagesPageContainer: React.FC<MessagesPageContainerProps> = ({state, middleware}) => {
-  const messagesPage = useMessagesPage(state, middleware);
+  const {data} = useMessagesPage(state, middleware);
 
   return (
     <MobileChatPage
-      messages={messagesPage.data.messages}
-      onSendMessage={messagesPage.data.onSendMessage}
-      onRedirect={messagesPage.data.onRedirect}
-      onLoadMoreMessages={messagesPage.data.onLoadMoreMessages}
-      onLoadMoreTopics={messagesPage.data.onLoadMoreTopics}
-      isLoading={messagesPage.data.isLoading}
-      topics={messagesPage.data.topics}
-      selectedTopic={messagesPage.data.selectedTopic}
+      messages={data.messages}
+      onSendMessage={data.onSendMessage}
+      onRedirect={data.onRedirect}
+      onLoadMoreMessages={data.onLoadMoreMessages}
+      onLoadMoreTopics={data.onLoadMoreTopics}
+      isLoading={data.isLoading}
+      topics={data.topics}
+      selectedTopic={data.selectedTopic}
       username={state.loggedInUser?.name || '-'}
+      onCommentInputChange={data.onCommentInputChange}
+      commentInputError={data.commentInputError}
     />
   );
 };

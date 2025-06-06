@@ -16,7 +16,7 @@
     "@basaldev/blocks-frontend-sdk": "^1.5.0-rc.0",
     "@nodeblocks/frontend-basic-information-block": "0.1.3",
     "@nodeblocks/frontend-breadcrumb-block": "0.0.3",
-    "@nodeblocks/frontend-chat-block": "0.0.6",
+    "@nodeblocks/frontend-chat-block": "0.0.10",
     "@nodeblocks/frontend-error-block": "0.0.4",
     "@nodeblocks/frontend-faq-block": "0.0.3",
     "@nodeblocks/frontend-filter-list-block": "0.0.3",
