@@ -60,7 +60,7 @@ export const ApplicationPage = ({
 
   return (
     <div className="application-page-container">
-      <ViewProduct sections={productSections}>
+      <ViewProduct sections={productSections} key={'' + new Date().getTime()}>
         {({defaultBlocks: {Content, ...defaultBlocksRest}}) => {
           return {
             blocks: {
