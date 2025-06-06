@@ -67,6 +67,15 @@
             bottom: 0;
             z-index: 100;
             background-color: #fff;
+
+            [class*="_compact-comment-input_"]:focus-within {
+                border: 1px solid var(--color-object-accent-primary);
+            }
+
+        }
+
+        [class*="_compact-comment-input-container_"][class*="_input--error_"] textarea:focus-within {
+            border: 1px solid var(--color-error);
         }
     }
 }
