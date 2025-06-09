@@ -47,6 +47,9 @@ export const successMessages = {
   PASSWORD_CHANGED: 'パスワードを変更しました。',
   PASSWORD_RESET_REQUESTED: '再設定用のURLを記載したメールを送信しました',
   LOGOUT_SUCCESS: 'ログアウトしました',
+  BASE_INFO_UPDATED: '基本情報を変更しました',
+  SKILLS_INFO_UPDATED: '職種・スキルを変更しました',
+  SALARY_INFO_UPDATED: '希望報酬を変更しました',
 };
 
 export const validationErrors = {
