@@ -106,7 +106,9 @@ export const useSignUpWizardPage = (
             katakana_name: data.FuriganaInput,
           },
         });
-        if (res) middleware.redirect(isUpdate ? routes.profile : routes.signUpWizard('experience', isUpdate));
+        if (!res) return;
+        if (isUpdate) toast.success(successMessages.BASE_INFO_UPDATED);
+        middleware.redirect(isUpdate ? routes.profile : routes.signUpWizard('experience', isUpdate));
       };
     }
     if (step === 'experience') {
@@ -128,7 +130,9 @@ export const useSignUpWizardPage = (
             skills: data,
           },
         });
-        if (res) middleware.redirect(isUpdate ? routes.profile : routes.signUpWizard('salary', isUpdate));
+        if (!res) return;
+        if (isUpdate) toast.success(successMessages.SKILLS_INFO_UPDATED);
+        middleware.redirect(isUpdate ? routes.profile : routes.signUpWizard('salary', isUpdate));
       };
     }
     if (step === 'salary') {
@@ -140,7 +144,9 @@ export const useSignUpWizardPage = (
             compensation_amount: data.compensation_amount,
           },
         });
-        if (res) middleware.redirect(isUpdate ? routes.profile : routes.page);
+        if (!res) return;
+        if (isUpdate) toast.success(successMessages.SALARY_INFO_UPDATED);
+        middleware.redirect(isUpdate ? routes.profile : routes.page);
       };
     }
     return async () => {

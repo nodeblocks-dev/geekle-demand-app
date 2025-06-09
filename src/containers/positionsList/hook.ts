@@ -88,8 +88,13 @@ export const usePositionsList = (
 
     const currentScrollPosition = document.documentElement.scrollTop;
     const scrollDirection = getScrollDirection(currentScrollPosition, lastScrollPosition);
-
     setLastScrollPosition(currentScrollPosition);
+
+    if (currentScrollPosition + window.innerHeight > document.documentElement.scrollHeight - 300) {
+      // console.log('close to the bottom of the page');
+      setSearchBarFixed(refs.current, false);
+      return;
+    }
 
     if (currentScrollPosition < initialPosition) {
       resetSearchBar(refs.current);

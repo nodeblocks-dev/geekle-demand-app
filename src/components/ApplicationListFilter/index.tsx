@@ -1,6 +1,6 @@
 import './styles.css';
 
-import {Typography} from '@basaldev/blocks-frontend-framework';
+import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {FilterList} from '@nodeblocks/frontend-filter-list-block';
 import {type CatalogFilter} from '@nodeblocks/matching-app-domain/dist/types';
@@ -205,12 +205,17 @@ export const ApplicationListFilter = ({
         onCheckboxSelected={onCheckboxSelected}
       >
         {/* eslint-disable-next-line @typescript-eslint/no-unused-vars */}
-        {({defaultBlocks: {Checkbox: _, ...defaultBlocksRest}}) => {
+        {({defaultBlocks: {Checkbox: _, ResetButton, ...defaultBlocksRest}}) => {
           return {
             blocks: {
               ...defaultBlocksRest,
               Checkbox: props => (
                 <Checkbox {...props} disabled={!props.checked && isGroupLimitReached(props.child.groupName)} />
+              ),
+              ResetButton: props => (
+                <Button {...props} fill="fill0" isDisabled={!selectedFilters?.length}>
+                  条件解除
+                </Button>
               ),
             },
           };
