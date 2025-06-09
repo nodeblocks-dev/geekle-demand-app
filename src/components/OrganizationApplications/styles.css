@@ -15,7 +15,7 @@
         }
 
         button[aria-selected="true"] {
-            border-bottom: 1px solid var(--color-object-accent-primary-emphasis);
+            border-bottom: 2px solid var(--color-object-accent-primary-emphasis);
             
         }
     }
