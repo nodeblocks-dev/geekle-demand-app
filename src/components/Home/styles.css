@@ -47,7 +47,7 @@
             }
         
             h3 {
-                line-height: 150%;
+                line-height: 120%;
                 font-size: 30px;
                 font-weight: 700;
                 white-space: pre-line;
@@ -63,6 +63,11 @@
                 width: 240px;
                 font-size: 16px;
                 font-weight: 600;
+
+                &:hover {
+                    background-color: var(--color-primary-900);
+                    transition: background-color 0.3s ease-in-out;
+                }
             }
         
             span {
@@ -80,10 +85,17 @@
 
         @media screen and (min-width: 680px) {
             img {
-                width: 60%;
+                width: 70%;
                 margin-top: 0px;
                 clip-path: none;
                 margin-left: 0px;
+            }
+
+            .text-content {
+                position: absolute;
+                top: 20%;
+                left: 0;
+                width: 40%;
             }
         }
     
