@@ -51,6 +51,9 @@
             background-color: #737D904D;
             backdrop-filter: blur(20px);
 
+            padding-top: 24px;
+            padding-bottom: 24px;
+
             :nth-child(1) {
                 max-width: 120px;
                 height: 42px;
