@@ -54,6 +54,10 @@ export function Effects({toast, state, middleware, updateState}: EffectsProps) {
   }, [state.currentPage, errors, page]);
 
   useEffect(() => {
+    updateStateRef.current('product', {});
+  }, [state.currentPage]);
+
+  useEffect(() => {
     if (errors.length > 0 && !ignoreErrorPaths.includes(page)) {
       //todo: fix type error
       //@ts-expect-error bad response typing
