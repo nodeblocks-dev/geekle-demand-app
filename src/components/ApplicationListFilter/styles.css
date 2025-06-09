@@ -21,6 +21,7 @@
 
     .nbb-accordion-button {
         padding: 10px 16px;
+        height: 48px;
     }
 
     .filter-header {
@@ -33,6 +34,12 @@
         .filter-header-back-button {
             display: contents;
             margin-bottom: -8px;
+            span {
+                position: absolute;
+            }
+        }
+        .filter-header-title {
+            margin: auto;
         }
     }
 
