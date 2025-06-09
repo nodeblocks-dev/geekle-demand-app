@@ -70,10 +70,10 @@
                     color: var(--color-grey-300);
                     background-color: var(--color-surface-secondary);
                 }
+                transition: background-color 0.3s ease-in-out;
 
                 &:hover {
                     background-color: var(--color-surface-secondary);
-                    transition: background-color 0.3s ease-in-out;
                 }
             }
 
