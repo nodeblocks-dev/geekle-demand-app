@@ -46,8 +46,10 @@
             position: fixed;
             bottom: 0;
             left: 0;
+            gap: 12px;
             right: 0;
             padding: 12px;
+            justify-content: center;
             background-color: #737D904D;
             backdrop-filter: blur(20px);
 
@@ -58,7 +60,16 @@
                 max-width: 120px;
                 height: 42px;
                 flex: 1;
+                min-height: 42px;
+                max-height: 42px;
+                font-size: 16px;
+                box-sizing: border-box;
                 color: var(--color-primary-800);
+
+                &:disabled {
+                    color: var(--color-grey-300);
+                    background-color: var(--color-surface-secondary);
+                }
 
                 &:hover {
                     background-color: var(--color-surface-secondary);
@@ -69,8 +80,12 @@
             :nth-child(2) {
                 max-width: 548px;
                 height: 42px;
+                min-height: 42px;
+                max-height: 42px;
+                box-sizing: border-box;
                 flex: 1;
                 background-color: var(--color-object-accent-primary-emphasis);
+                font-size: 16px;
 
                 &:hover {
                     background-color: var(--color-primary-900);
@@ -112,6 +127,4 @@
             }
         }
     }
-    
-   
 }
