@@ -91,7 +91,7 @@ export const usePositionsList = (
     setLastScrollPosition(currentScrollPosition);
 
     if (currentScrollPosition + window.innerHeight > document.documentElement.scrollHeight - 300) {
-      console.log('close to the bottom of the page');
+      // console.log('close to the bottom of the page');
       setSearchBarFixed(refs.current, false);
       return;
     }
