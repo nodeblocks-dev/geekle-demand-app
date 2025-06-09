@@ -1,4 +1,4 @@
-import {Menu, MenuContainer, MenuItemHeader} from '@basaldev/blocks-frontend-framework';
+import {Icon, Menu, MenuItemHeader} from '@basaldev/blocks-frontend-framework';
 import {Avatar, MenuItem} from '@basaldev/blocks-frontend-framework';
 import React, {useEffect} from 'react';
 
@@ -50,53 +50,51 @@ export const NavMenu = ({
   return (
     <React.Fragment>
       <button className="nav-menu-button-mobile" onClick={onToggleMenu}>
-        <span className="material-symbols-outlined">menu</span>
+        <Icon icon="menu" />
       </button>
       {isLoggedIn && (
         <React.Fragment>
           <div className="nav-menu-user-avatar" onClick={onToggleMenu}>
             <Avatar avatarSize="medium" />
           </div>
-          <MenuContainer>
-            <Menu
-              isMenuOpen={isMenuOpen}
-              items={[
-                <MenuItemHeader key="header" email={email} name={name} />,
-                <MenuItem
-                  key="profile-settings"
-                  onClick={() => {
-                    onRedirect(routes.profile);
-                    onToggleMenu();
-                  }}
-                  onNavigate={() => {}}
-                  text="プロフィール"
-                />,
-                <MenuItem
-                  key="account-settings"
-                  onClick={() => {
-                    onRedirect(routes.settings);
-                    onToggleMenu();
-                  }}
-                  onNavigate={() => {}}
-                  text="アカウント設定"
-                />,
-                <MenuItem
-                  key="logout"
-                  onClick={() => {
-                    handleLogout();
-                    onToggleMenu();
-                  }}
-                  onNavigate={() => {}}
-                  text="ログアウト"
-                />,
-              ]}
-              placement="right-end"
-              onMenuOpenUpdate={function Ua() {}}
-              onNavigate={function Ua() {}}
-              size="wide"
-              anchorToClassName={'nav-menu-user-avatar'}
-            />
-          </MenuContainer>
+          <Menu
+            isMenuOpen={isMenuOpen}
+            items={[
+              <MenuItemHeader key="header" email={email} name={name} />,
+              <MenuItem
+                key="profile-settings"
+                onClick={() => {
+                  onRedirect(routes.profile);
+                  onToggleMenu();
+                }}
+                onNavigate={() => {}}
+                text="プロフィール"
+              />,
+              <MenuItem
+                key="account-settings"
+                onClick={() => {
+                  onRedirect(routes.settings);
+                  onToggleMenu();
+                }}
+                onNavigate={() => {}}
+                text="アカウント設定"
+              />,
+              <MenuItem
+                key="logout"
+                onClick={() => {
+                  handleLogout();
+                  onToggleMenu();
+                }}
+                onNavigate={() => {}}
+                text="ログアウト"
+              />,
+            ]}
+            placement="right-end"
+            onMenuOpenUpdate={function Ua() {}}
+            onNavigate={function Ua() {}}
+            size="wide"
+            anchorToClassName={'nav-menu-user-avatar'}
+          />
         </React.Fragment>
       )}
     </React.Fragment>

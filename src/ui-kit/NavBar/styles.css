@@ -38,7 +38,6 @@
     }
     
     .nav-menu-button-mobile {
-        margin-left: 16px;
         @media screen and (min-width: 1280px) {
             display: none;
             margin-left: 0px;
@@ -50,21 +49,17 @@
         }
     }
     .nav-right-item-container-logged-in {
-        gap: 16px;
+        gap: 24px;
         display: flex;
         align-items: center;
         flex-direction: row;
 
         @media screen and (max-width: 1280px) {
-            gap: 24px;
             > :nth-child(2) {
                 display: none !important;
             }
             > :nth-child(1) {
                 display: none !important;
-            }
-            > :nth-child(4) {
-                margin-right: -24px;
             }
         }
 
@@ -113,6 +108,12 @@
         align-items: center;
         gap: 8px;
         flex-direction: row;
+
+        .nav-menu-button-mobile {
+            margin-left: 16px;
+
+        }
+
         .link-container {
             display: none;
             align-items: center;
