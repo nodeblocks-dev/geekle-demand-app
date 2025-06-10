@@ -23,6 +23,10 @@
     }
 }
 
+.footer-hidden {
+    display: none;
+}
+
 .nbb-breadcrumb-item {
     text-overflow: ellipsis;
     overflow: hidden;

@@ -3,9 +3,9 @@ import './style.css';
 import {Typography} from '@basaldev/blocks-frontend-framework';
 import {Breadcrumbs} from '@nodeblocks/frontend-breadcrumb-block';
 import {Footer as FooterBlock} from '@nodeblocks/frontend-footer-block';
-import React from 'react';
 
 import logo from '../../assets/logo.svg';
+import cx from '../../utils/cx';
 
 type BreadcrumbItem = {
   label: string;
@@ -13,14 +13,20 @@ type BreadcrumbItem = {
 };
 
 export type FooterProps = {
+  hideOnMobile?: boolean;
   isHideLinks?: boolean;
   includeSpacer?: boolean;
   breadcrumbs?: BreadcrumbItem[];
 };
 
-export const Footer = ({breadcrumbs, isHideLinks = false, includeSpacer = false}: FooterProps) => {
+export const Footer = ({
+  breadcrumbs,
+  isHideLinks = false,
+  includeSpacer = false,
+  hideOnMobile = false,
+}: FooterProps) => {
   return (
-    <React.Fragment>
+    <div className={cx('footer', hideOnMobile && 'footer-hidden')}>
       {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
       <FooterBlock
         className="footer"
@@ -40,6 +46,6 @@ export const Footer = ({breadcrumbs, isHideLinks = false, includeSpacer = false}
         }
       />
       {includeSpacer ? <div className="footer-spacer" /> : null}
-    </React.Fragment>
+    </div>
   );
 };
