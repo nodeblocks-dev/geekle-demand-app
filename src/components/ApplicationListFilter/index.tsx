@@ -153,18 +153,8 @@ export const ApplicationListFilter = ({
     value: filter.value,
   }));
 
-  console.log('selectedFilters', selectedFilters);
-  console.log('defaultSelectedFilters', defaultSelectedFilters);
-
   const onCheckboxSelected = (data: FilterChild, selected: FilterChild[]) => {
     if (selected.find(item => item.value === data.value)) {
-      console.log('remove', {
-        command: filterCommands[data.groupName as keyof typeof filterCommands],
-        fields: filterFields[data.groupName as keyof typeof filterFields],
-        groupName: data.groupName || '',
-        label: data.label,
-        value: data.value,
-      });
       onRemoveFilter({
         command: filterCommands[data.groupName as keyof typeof filterCommands],
         fields: filterFields[data.groupName as keyof typeof filterFields],
