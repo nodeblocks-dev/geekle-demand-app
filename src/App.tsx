@@ -54,6 +54,8 @@ const invertNavBar = [
   'messages_list',
 ];
 
+const hideFooter = ['messages_list'];
+
 const disableGlobalLoader = ['positions_list', 'orders', 'organization_products_list', 'login'];
 
 const invertBackButtonData = (
@@ -302,6 +304,7 @@ function App() {
               {Page}
             </main>
             <Footer
+              hideOnMobile={hideFooter.includes(state.currentPage)}
               includeSpacer={footerSpacerPaths.includes(state.currentPage)}
               isHideLinks={emptyNavigationPaths.includes(state.currentPage)}
               breadcrumbs={getBreadcrumbs(window.location.pathname, state)}
