@@ -175,7 +175,7 @@ button {
     }
 }
 
-.MuiInput-multiline, .MuiSelect-listbox {
+.MuiInput-multiline, .MuiSelect-listbox, [class*="_compact-comment-input-container"] {
     scrollbar-color: #9EA4B180 transparent;
 
     &::-webkit-scrollbar {
