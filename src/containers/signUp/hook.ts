@@ -2,12 +2,12 @@ import {useState} from 'react';
 
 import {errorMessages, validationErrors} from '../../constants';
 import {AppMiddleware, Toast, UpdateState} from '../../types/common';
-import {validateEmail, validatePassword, ValidationResult} from '../../utils/validation';
+import {validateEmailOnBlur, validateEmailOnChange, validatePassword, ValidationResult} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {SignUpData, SignUpFormData} from './types';
 
 const validateMap: Record<keyof SignUpData['errors'], (value: string) => ValidationResult> = {
-  email: validateEmail,
+  email: validateEmailOnChange,
   password: validatePassword,
 };
 
@@ -70,6 +70,19 @@ export const useSignUpPage = (
     return false;
   };
 
+  const validateInputOnBlur = (value: string, name: string) => {
+    let errorMessage = '';
+
+    if (name === 'email') {
+      const validationResult = validateEmailOnBlur(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  };
+
   const onInputChange = (name: keyof SignUpData['errors']) => (value: string | boolean) => {
     setData({...data, [name]: value});
 
@@ -78,6 +91,11 @@ export const useSignUpPage = (
     if (!validationResult.isValid) {
       errorMessage = validationResult.errorMessage ?? '';
     }
+    setErrors({...errors, [name]: errorMessage});
+  };
+
+  const onInputBlur = (value: string, name: string) => {
+    const errorMessage = validateInputOnBlur(value, name);
     setErrors({...errors, [name]: errorMessage});
   };
 
@@ -90,6 +108,7 @@ export const useSignUpPage = (
       data,
       setData,
       onInputChange,
+      onInputBlur,
     },
   };
 };

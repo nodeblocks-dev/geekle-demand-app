@@ -8,7 +8,7 @@ import {SignUpData, SignUpFormData} from '../../containers/signUp/types';
 import {routes} from '../../routes';
 import {CheckPrivacyAgreement, CheckUserAgreement} from './blocks';
 
-export const SignUpPage = ({onRedirect, onSignUp, errors, data, setData, onInputChange}: SignUpData) => {
+export const SignUpPage = ({onRedirect, onSignUp, errors, data, setData, onInputChange, onInputBlur}: SignUpData) => {
   const handleRedirect = (path: string) => () => {
     onRedirect(path);
   };
@@ -42,7 +42,7 @@ export const SignUpPage = ({onRedirect, onSignUp, errors, data, setData, onInput
                   name="email"
                   onChange={onInputChange('email')}
                   errorText={errors.email}
-                  onBlur={() => console.log('blur')}
+                  onBlur={({target}) => onInputBlur(target.value, target.name)}
                   value={data.email}
                   isRequired={false}
                 />
