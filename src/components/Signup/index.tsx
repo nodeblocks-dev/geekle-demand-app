@@ -2,8 +2,6 @@ import './styles.css';
 
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import SignUpBlock from '@nodeblocks/frontend-signup-block';
-import {CheckPrivacyAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
-import {CheckUserAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
 
 import {links} from '../../constants';
 import {SignUpData, SignUpFormData} from '../../containers/signUp/types';
@@ -31,82 +29,79 @@ export const SignUpPage = ({onRedirect, onSignUp, errors, data, setData, onInput
 
   return (
     <div className="nbb-signup-container">
-      <SignUpBlock<SignUpFormData>
-        onSignUp={handleSignUp}
-        fieldOrder={['EmailField', 'PasswordField', 'CheckUserAgreement', 'CheckPrivacyAgreement']}
-        fieldOptions={{
-          SignUpTitle: {
-            content: 'メールアドレスで登録',
-          },
-          CheckUserAgreement: {
-            label: (
-              <Typography color="brand">
-                <span onClick={onOpenAgreement(links.termsOfUse)}>利用規約</span>
-                <Typography>に同意</Typography>
-              </Typography>
-            ),
-            name: 'agreesUserAgreement',
-          },
-          CheckPrivacyAgreement: {
-            label: (
-              <Typography color="brand">
-                <span role="link" onClick={onOpenAgreement(links.privacyPolicy)}>
-                  プライバシーポリシー
-                </span>
-                <Typography>に同意</Typography>
-              </Typography>
-            ),
-            name: 'agreesPrivacyPolicy',
-          },
-          EmailField: {
-            label: 'メールアドレス',
-            placeholder: 'メールアドレスを入力',
-            name: 'email',
-            onChange: onInputChange('email'),
-            errorText: errors.email,
-          },
-          PasswordField: {
-            label: 'パスワード',
-            placeholder: 'パスワードを入力',
-            name: 'password',
-            errorText: errors.password,
-            onChange: onInputChange('password'),
-          },
-          RegisterButton: {
-            children: '登録',
-            disable: !Object.values(data).every(value => value) || Object.values(errors).some(error => error),
-          },
-          GotoSignIn: {
-            content: (
-              <div onClick={handleRedirect(routes.signIn)}>
-                <Typography color="mid-emphasis">
-                  すでに会員の方はこちらから<Typography color="brand">ログイン</Typography>
-                </Typography>
-              </div>
-            ),
-          },
-        }}
-      >
-        {({defaultBlocks, fieldOrder}) => {
+      <SignUpBlock<SignUpFormData> onSubmit={handleSignUp} onChange={() => {}} data={data}>
+        {({defaultBlocks, defaultBlockOrder}) => {
           return {
             blocks: {
               ...defaultBlocks,
-              CheckUserAgreement: (props: CheckUserAgreementProps) => (
-                <CheckUserAgreement
-                  {...props}
-                  checked={data.agreesUserAgreement}
-                  onChange={handleChange('agreesUserAgreement')}
+              signUpTitle: <SignUpBlock.SignUpTitle>メールアドレスで登録</SignUpBlock.SignUpTitle>,
+              emailField: (
+                <SignUpBlock.EmailField
+                  label="メールアドレス"
+                  placeholder="メールアドレスを入力"
+                  name="email"
+                  onChange={onInputChange('email')}
+                  errorText={errors.email}
+                  onBlur={() => console.log('blur')}
+                  value={data.email}
+                  isRequired={false}
                 />
               ),
-              CheckPrivacyAgreement: (props: CheckPrivacyAgreementProps) => (
+              passwordField: (
+                <SignUpBlock.PasswordField
+                  label="パスワード"
+                  placeholder="パスワードを入力"
+                  name="password"
+                  onChange={onInputChange('password')}
+                  errorText={errors.password}
+                  value={data.password}
+                  isRequired={false}
+                />
+              ),
+              signUpButton: (
+                <SignUpBlock.SignUpButton
+                  isDisabled={!Object.values(data).every(value => value) || Object.values(errors).some(error => error)}
+                >
+                  登録
+                </SignUpBlock.SignUpButton>
+              ),
+              gotoSignIn: (
+                <SignUpBlock.GotoSignIn>
+                  <div onClick={handleRedirect(routes.signIn)}>
+                    <Typography color="mid-emphasis">
+                      すでに会員の方はこちらから<Typography color="brand">ログイン</Typography>
+                    </Typography>
+                  </div>
+                </SignUpBlock.GotoSignIn>
+              ),
+              termsOfUse: (
+                <CheckUserAgreement
+                  checked={data.agreesUserAgreement}
+                  onChange={handleChange('agreesUserAgreement')}
+                  label={
+                    <Typography color="brand">
+                      <span onClick={onOpenAgreement(links.termsOfUse)}>利用規約</span>
+                      <Typography>に同意</Typography>
+                    </Typography>
+                  }
+                  name="agreesUserAgreement"
+                />
+              ),
+              privacyPolicy: (
                 <CheckPrivacyAgreement
-                  {...props}
                   checked={data.agreesPrivacyPolicy}
                   onChange={handleChange('agreesPrivacyPolicy')}
+                  label={
+                    <Typography color="brand">
+                      <span onClick={onOpenAgreement(links.privacyPolicy)}>プライバシーポリシー</span>
+                      <Typography>に同意</Typography>
+                    </Typography>
+                  }
+                  name="agreesPrivacyPolicy"
                 />
               ),
             },
-            fieldOrder: fieldOrder,
+            blockOrder: defaultBlockOrder,
           };
         }}
       </SignUpBlock>

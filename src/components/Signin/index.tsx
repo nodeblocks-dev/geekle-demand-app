@@ -2,8 +2,8 @@ import './styles.css';
 
 import {Typography} from '@basaldev/blocks-frontend-framework';
 import {SignInBlock} from '@nodeblocks/frontend-signin-block';
+import {TextFormField} from '@nodeblocks/frontend-signin-block';
 import {PasswordFieldProps} from '@nodeblocks/frontend-signin-block/dist/blocks';
-import {TextFormField} from '@nodeblocks/frontend-signup-block';
 import React from 'react';
 
 import {routes} from '../../routes';

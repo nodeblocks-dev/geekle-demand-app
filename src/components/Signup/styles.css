@@ -33,6 +33,32 @@
     margin-top: 32px;
     border-radius: 12px;
   }
+
+  .nbb-signup .nbb-checkbox.col {
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    flex-direction: column;
+    position: relative;
+    row-gap: 0px;
+
+    .label {
+      display: grid;
+      grid-template-columns: 24px auto;
+      gap: 8px;
+      color: #1d1e20;
+      font-family: var(--font-family);
+      font-size: 1rem;
+      font-weight: 300;
+      cursor: pointer;
+    }
+
+    .input {
+      width: 18px;
+      height: 18px;
+      margin: 3px 3px 3px 4px;
+    }
+  }
 }
 
 .go-home-button {
