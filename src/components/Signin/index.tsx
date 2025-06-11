@@ -1,9 +1,7 @@
 import './styles.css';
 
-import {Typography} from '@basaldev/blocks-frontend-framework';
-import {SignInBlock} from '@nodeblocks/frontend-signin-block';
-import {TextFormField} from '@nodeblocks/frontend-signin-block';
-import {PasswordFieldProps} from '@nodeblocks/frontend-signin-block/dist/blocks';
+import {InputTextProps, Typography} from '@basaldev/blocks-frontend-framework';
+import {SignIn as SignInBlock} from '@nodeblocks/frontend-signin-block';
 import React from 'react';
 
 import {routes} from '../../routes';
@@ -21,6 +19,7 @@ export type LoginPageProps = {
   onInputChange: (value: string, name?: string) => void;
   showPassword: boolean;
   onShowPasswordClick: () => void;
+  onInputBlur: (value: string, name: string) => void;
 };
 
 type LoginFormData = {
@@ -38,6 +37,7 @@ export function SigninPage({
   onInputChange,
   showPassword,
   onShowPasswordClick,
+  onInputBlur,
 }: LoginPageProps) {
   const handleLoginSubmit = async (data: LoginFormData) => {
     const {email, password} = data;
@@ -49,67 +49,62 @@ export function SigninPage({
   };
 
   return (
-    <SignInBlock
-      onSignIn={handleLoginSubmit}
-      className="sign-in-block"
-      showResetPassword={true}
-      showSignUp={false}
-      showTitle={true}
-      fieldOptions={{
-        SignInTitle: {
-          content: 'ログイン',
-        },
-        EmailField: {
-          label: 'メールアドレス',
-          placeholder: 'メールアドレスを入力',
-          onChange: onInputChange,
-          // @ts-expect-error todo: fix backend types
-          value: data.email,
-          errorText: errors.email,
-        },
-        PasswordField: {
-          label: 'パスワード',
-          placeholder: 'パスワードを入力',
-          errorText: errors.password,
-          onChange: onInputChange,
-          // @ts-expect-error todo: fix backend types
-          value: data.password,
-          resetPasswordRedirect,
-          showPassword,
-          onShowPasswordClick,
-        },
-        ResetPassword: {
-          content: (
-            <a href={routes.signUp}>
-              <Typography type="paragraph" size="S">
-                まだアカウントをお持ちでない方はこちら
-              </Typography>
-              <Typography type="paragraph" color="link" size="S">
-                会員登録（無料）
-              </Typography>
-            </a>
-          ),
-        },
-        LoginButton: {
-          disable: isLoading || isSubmitDisabled,
-          children: <React.Fragment>{isLoading && <LoadingIcon />} ログイン</React.Fragment>,
-        },
-      }}
-    >
-      {({defaultBlocks, fieldOrder}) => {
+    <SignInBlock onSubmit={handleLoginSubmit} onChange={() => {}} data={data} className="sign-in-block">
+      {/* eslint-disable-next-line */}
+      {({defaultBlocks: {gotoSignUp: _, ...defaultBlocks}, defaultBlockOrder}) => {
         return {
           blocks: {
             ...defaultBlocks,
-            PasswordField: CustomPasswordField,
+            signInTitle: <SignInBlock.SignInTitle>ログイン</SignInBlock.SignInTitle>,
+            emailField: (
+              <SignInBlock.EmailField
+                label="メールアドレス"
+                placeholder="メールアドレスを入力"
+                onChange={onInputChange}
+                value={data.email}
+                errorText={errors.email}
+                isRequired={false}
+                onBlur={({target}) => onInputBlur(target.value, target.name)}
+              />
+            ),
+            resetPassword: (
+              <SignInBlock.ResetPassword>
+                <a href={routes.signUp}>
+                  <Typography type="paragraph" size="S">
+                    まだアカウントをお持ちでない方はこちら
+                  </Typography>
+                  <Typography type="paragraph" color="link" size="S">
+                    会員登録（無料）
+                  </Typography>
+                </a>
+              </SignInBlock.ResetPassword>
+            ),
+            passwordField: (
+              <CustomPasswordField
+                label="パスワード"
+                placeholder="パスワードを入力"
+                onChange={onInputChange}
+                value={data.password}
+                errorText={errors.password}
+                resetPasswordRedirect={resetPasswordRedirect}
+                showPassword={showPassword}
+                onShowPasswordClick={onShowPasswordClick}
+              />
+            ),
+            signInButton: (
+              <SignInBlock.SignInButton isDisabled={isLoading || isSubmitDisabled}>
+                <React.Fragment>{isLoading && <LoadingIcon />} ログイン</React.Fragment>
+              </SignInBlock.SignInButton>
+            ),
           },
-          fieldOrder: fieldOrder,
+          blockOrder: defaultBlockOrder,
         };
       }}
     </SignInBlock>
   );
 }
 
-type CustomPasswordFieldProps = PasswordFieldProps & {
+type CustomPasswordFieldProps = InputTextProps & {
   resetPasswordRedirect: () => void;
   showPassword: boolean;
   onShowPasswordClick: () => void;
@@ -122,7 +117,7 @@ const CustomPasswordField: React.FC<CustomPasswordFieldProps> = ({
 }) => {
   return (
     <div>
-      <TextFormField
+      <SignInBlock.TextField
         {...props}
         name="password"
         inputType="password"

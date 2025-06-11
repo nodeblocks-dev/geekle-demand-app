@@ -35,7 +35,7 @@
     "@nodeblocks/frontend-search-by-chip-block": "0.0.3",
     "@nodeblocks/frontend-settings-block": "0.0.4",
     "@nodeblocks/frontend-side-navigation-block": "0.0.5",
-    "@nodeblocks/frontend-signin-block": "0.0.6",
+    "@nodeblocks/frontend-signin-block": "0.1.0",
     "@nodeblocks/frontend-signup-block": "file:../../nodeblocks-frontend-blocks/packages/sign-up",
     "@nodeblocks/frontend-view-organization-block": "0.0.4",
     "@nodeblocks/frontend-view-product-block": "0.0.4",

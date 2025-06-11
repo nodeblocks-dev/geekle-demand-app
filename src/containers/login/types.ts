@@ -10,6 +10,7 @@ export type LoginResultData = {
   onInputChange: (value: string, name?: string) => void;
   showPassword: boolean;
   onShowPasswordClick: () => void;
+  onInputBlur: (value: string, name: string) => void;
 };
 
 export type LoginFormData = {

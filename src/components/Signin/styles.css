@@ -9,6 +9,20 @@
         margin-top: 32px;
         border-radius: 12px;
       }
+
+    form {
+        >:first-child {
+            gap: var(--spacing-l)
+        }
+
+        button[type="submit"] {
+            font-weight: bold;
+            font-size: var(--text-md);
+            span:not(.loading-icon) {
+                display: none;
+            }
+        }
+    }
 }
 
 .nbb-signin-forgot-password {

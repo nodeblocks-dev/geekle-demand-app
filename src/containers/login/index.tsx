@@ -22,6 +22,7 @@ export const LoginPage = ({state, middleware, toast}: LoginPageProps) => {
       onInputChange,
       showPassword,
       onShowPasswordClick,
+      onInputBlur,
     },
   } = useLoginPage(state, middleware, toast);
 
@@ -38,6 +39,7 @@ export const LoginPage = ({state, middleware, toast}: LoginPageProps) => {
       onInputChange={onInputChange}
       showPassword={showPassword}
       onShowPasswordClick={onShowPasswordClick}
+      onInputBlur={onInputBlur}
     />
   );
 };
