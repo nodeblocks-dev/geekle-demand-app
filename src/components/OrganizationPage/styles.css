@@ -134,7 +134,7 @@
 
         .nbb-banner {
             border-bottom: none;            
-
+            margin: 0;
         }
     }
 }
