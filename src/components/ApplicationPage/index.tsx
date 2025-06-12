@@ -3,7 +3,7 @@ import './styles.css';
 import {Button} from '@basaldev/blocks-frontend-framework';
 import {ViewProduct} from '@nodeblocks/frontend-view-product-block';
 
-import {fallbackImage} from '../../constants';
+import {fallbackImageNoBackground} from '../../constants';
 import {PositionShowData} from '../../containers/positionShow/types';
 import {routes} from '../../routes';
 import {formatProduct} from '../../utils/productFormatter';
@@ -77,7 +77,7 @@ export const ApplicationPage = ({
                           {...props}
                           productsCount={productsCount}
                           companyName={product?.organization?.name || ''}
-                          logo={product?.organization?.logoImageUri || fallbackImage}
+                          logo={product?.organization?.logoImageUri || fallbackImageNoBackground}
                         />
                       ),
                     }}

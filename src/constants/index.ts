@@ -1,6 +1,6 @@
 import NoIcon from '../assets/no_icon.png';
 import NoImage from '../assets/no_image.svg';
-import NoImageNoBackground from '../assets/no_image-no-background.png';
+import NoImageNoBackground from '../assets/no_image-no-background.svg';
 import {AuditStatus} from '../types/organization';
 
 export const skills_name = 'skills';
