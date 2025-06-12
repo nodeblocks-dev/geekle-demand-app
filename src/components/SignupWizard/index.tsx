@@ -56,7 +56,10 @@ export function SignupWizard({
           onSubmit={onSubmit('base-info')}
           defaultValues={defaultBaseInfo}
         >
-          {({defaultBlocks: {furiganaInput, submitButton, ...defaultBlocks}, defaultBlockOrder}) => {
+          {({
+            defaultBlocks: {furiganaInput, submitButton, postalCodeInput, phoneInput, ...defaultBlocks},
+            defaultBlockOrder,
+          }) => {
             return {
               blockOrder: defaultBlockOrder,
               blocks: {
@@ -88,6 +91,20 @@ export function SignupWizard({
                     name: 'FuriganaInput',
                     required: true,
                     placeholder: 'フリガナを入力',
+                  },
+                },
+                postalCodeInput: {
+                  ...postalCodeInput,
+                  props: {
+                    ...postalCodeInput.props,
+                    inputMode: 'numeric',
+                  },
+                },
+                phoneInput: {
+                  ...phoneInput,
+                  props: {
+                    ...phoneInput.props,
+                    inputMode: 'numeric',
                   },
                 },
               },
