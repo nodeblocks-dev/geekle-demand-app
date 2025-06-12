@@ -55,6 +55,7 @@ export function Effects({toast, state, middleware, updateState}: EffectsProps) {
 
   useEffect(() => {
     updateStateRef.current('product', {});
+    updateStateRef.current('isMenuOpen', false);
   }, [state.currentPage]);
 
   useEffect(() => {
