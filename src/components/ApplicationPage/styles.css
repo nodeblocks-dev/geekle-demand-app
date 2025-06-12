@@ -54,7 +54,8 @@
     }
 
     .nbb-product-content-tags {
-        gap: 16px;
+        column-gap: 24px;
+        row-gap: 8px;
 
         > div {
             display: flex;
