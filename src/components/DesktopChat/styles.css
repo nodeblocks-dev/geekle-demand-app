@@ -12,6 +12,17 @@
         padding-left: 0;
         padding-right: 0;
 
+        .nbb-chat-emptystate {
+            > :first-child {
+                color: var(--color-grey-200);
+                font-size: 48px;
+            }
+            > :last-child {
+                color: var(--color-text-placeholder);
+                font-weight: bold;
+            }
+        }
+
         > .nbb-chat-desktopchatheading {
             padding: 10px 16px;
         }
@@ -81,6 +92,24 @@
     .nbb-topic-row-title-column {
         > :last-child {
             word-break: break-all;
+        }
+    }
+    .nbb-chat-emptystate {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: calc(100% - 53px);
+
+        > :first-child {
+            top: 100px;
+            color: var(--color-grey-200);
+            font-size: 48px;
+        }
+        > :last-child {
+            color: var(--color-text-placeholder);
+            font-weight: bold;
         }
     }
 }

@@ -7,6 +7,7 @@ import {routes} from '../../routes';
 import {Message, Topic} from '../../types/common';
 import {messageFormatter, topicFormatter} from '../../utils/chatFormatter';
 import {getAvatarColor} from '../../utils/common';
+import {EmptyState} from './blocks';
 
 export type DesktopChatPageProps = {
   messages: Message[];
@@ -115,6 +116,7 @@ export const DesktopChatPage = ({
             };
           }}
         </MobileConversationList>
+        {!formattedTopics.length && <EmptyState />}
       </div>
     </React.Fragment>
   );
