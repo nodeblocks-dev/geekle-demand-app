@@ -108,7 +108,10 @@
 
             > :nth-child(4) {
                 margin-bottom: 30px;
-                border-bottom: none;
+
+                > .nbb-accordion-content > :last-child {
+                    border-bottom: none;
+                }
             }
 
             > :nth-child(2) {
