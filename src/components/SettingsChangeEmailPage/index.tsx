@@ -1,7 +1,7 @@
 import './styles.css';
 
 import {Button, InputText, Typography} from '@basaldev/blocks-frontend-framework';
-import {FormEvent} from 'react';
+import {FocusEventHandler, FormEvent} from 'react';
 
 export type SettingsChangeEmailPageProps = {
   email: string;
@@ -10,6 +10,7 @@ export type SettingsChangeEmailPageProps = {
   emailError: string;
   onChange: (value: string, name?: string) => void;
   isSubmitDisabled: boolean;
+  onInputBlur: FocusEventHandler<HTMLInputElement>;
 };
 
 export const SettingsChangeEmailPage = ({
@@ -19,6 +20,7 @@ export const SettingsChangeEmailPage = ({
   onChange,
   isSubmitDisabled,
   onSubmit,
+  onInputBlur,
 }: SettingsChangeEmailPageProps) => {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -44,6 +46,7 @@ export const SettingsChangeEmailPage = ({
           onChange={onChange}
           value={newEmail}
           errorText={emailError}
+          onBlur={onInputBlur}
         />
       </div>
       <Button fill="fill" width="full" type="submit" isDisabled={isSubmitDisabled}>

@@ -4,7 +4,7 @@ import {successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {validateEmail} from '../../utils/validation';
+import {validateEmailOnBlur, validateEmailOnChange} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {ChangeEmailSettingsResultData} from './types';
 
@@ -32,13 +32,31 @@ export const useChangeEmailSettingsPage = (
     setEmail(value);
 
     setEmailError('');
-    const validationResult = validateEmail(value);
+    const validationResult = validateEmailOnChange(value);
     if (!validationResult.isValid) {
       setEmailError(validationResult.errorMessage || '');
     }
   };
 
+  const validateInputOnBlur = (value: string, name: string) => {
+    let errorMessage = '';
+
+    if (name === 'email') {
+      const validationResult = validateEmailOnBlur(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  };
+
   const isSubmitDisabled = !email || !!emailError;
+
+  const onInputBlur = ({target: {name, value}}: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const errorMessage = validateInputOnBlur(value, name);
+    setEmailError(errorMessage);
+  };
 
   return {
     type: 'render',
@@ -49,6 +67,7 @@ export const useChangeEmailSettingsPage = (
       emailError,
       onChange,
       isSubmitDisabled,
+      onInputBlur,
     },
   };
 };
