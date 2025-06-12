@@ -1,6 +1,10 @@
-import {CheckPrivacyAgreementProps} from '@nodeblocks/frontend-signup-block/dist/blocks';
-
 import {Checkbox} from '../../ui-kit/Checkbox';
+
+type CheckPrivacyAgreementProps = {
+  label?: React.ReactNode;
+  name?: string;
+  message?: React.ReactNode;
+};
 
 type CheckboxProps = {
   checked: boolean;
