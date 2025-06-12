@@ -28,4 +28,5 @@ export type SignUpData = {
   data: SignUpFormData;
   setData: Dispatch<SetStateAction<SignUpFormData>>;
   onInputChange: (name: keyof SignUpData['errors']) => (value: string | boolean) => void;
+  onInputBlur: (value: string, name: string) => void;
 };
