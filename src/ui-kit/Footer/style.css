@@ -1,5 +1,9 @@
 .footer-spacer {
-    padding-top: 80px;
+    padding-top: 60px;
+
+    @media screen and (min-width: 1280px) {
+        padding-top: 100px;
+    }
 }
 
 #root .nbb-footer {
