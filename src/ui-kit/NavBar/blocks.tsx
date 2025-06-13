@@ -50,7 +50,7 @@ export const NavMenu = ({
   return (
     <React.Fragment>
       <button className="nav-menu-button-mobile" onClick={onToggleMenu}>
-        <Icon icon="menu" />
+        <Icon icon="menu" iconSize="medium" />
       </button>
       {isLoggedIn && (
         <React.Fragment>
