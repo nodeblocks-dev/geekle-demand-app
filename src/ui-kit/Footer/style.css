@@ -9,12 +9,21 @@
 #root .nbb-footer {
     flex-shrink: 0;
     width: 100%;
+
+    .nbb-footer-logo {
+        margin-bottom: var(--spacing-s);
+    }
+
     @media screen and (min-width: 1280px) {
         height: 72px;
         display: flex;
         flex-direction: row;
         align-items: center;
         gap: 12px;
+
+        .nbb-footer-logo {
+            margin-bottom: 0;
+        }
 
         p {
             margin: 0px;
