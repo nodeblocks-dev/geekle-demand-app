@@ -53,6 +53,10 @@
     }
 }
 
+body:has(.chat-block-container-mobile) {
+    overscroll-behavior: none;
+}
+
 .chat-block-container-mobile {
     display: none;
 
