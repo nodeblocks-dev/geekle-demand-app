@@ -1,3 +1,5 @@
+import {FocusEventHandler} from 'react';
+
 export type ResetPasswordRequestResultData = {
   onResetPassword: (email: string) => Promise<void>;
   onInputChange: (value: string, name?: string) => void;
@@ -8,4 +10,5 @@ export type ResetPasswordRequestResultData = {
     email: string;
   };
   isSubmitDisabled: boolean;
+  onInputBlur: FocusEventHandler<HTMLInputElement>;
 };

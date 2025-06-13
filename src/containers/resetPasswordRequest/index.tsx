@@ -9,7 +9,7 @@ export type ResetPasswordRequestPageProps = {
 
 export const ResetPasswordRequestPage = ({middleware, toast}: ResetPasswordRequestPageProps) => {
   const {
-    data: {onResetPassword, onInputChange, data, errors, isSubmitDisabled},
+    data: {onResetPassword, onInputChange, data, errors, isSubmitDisabled, onInputBlur},
   } = useResetPasswordRequestPage(middleware, toast);
 
   return (
@@ -19,6 +19,7 @@ export const ResetPasswordRequestPage = ({middleware, toast}: ResetPasswordReque
       data={data}
       errors={errors}
       isSubmitDisabled={isSubmitDisabled}
+      onInputBlur={onInputBlur}
     />
   );
 };

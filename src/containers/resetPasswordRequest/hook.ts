@@ -4,7 +4,7 @@ import {successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {validateEmail} from '../../utils/validation';
+import {validateEmailOnBlur, validateEmailOnChange} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {ResetPasswordRequestResultData} from './types';
 
@@ -30,7 +30,7 @@ export const useResetPasswordRequestPage = (
     let errorMessage = '';
 
     if (name == 'email') {
-      const validationResult = validateEmail(value);
+      const validationResult = validateEmailOnChange(value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || '';
       }
@@ -47,8 +47,26 @@ export const useResetPasswordRequestPage = (
     }
   };
 
+  const validateInputOnBlur = (value: string, name: string) => {
+    let errorMessage = '';
+
+    if (name === 'email') {
+      const validationResult = validateEmailOnBlur(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  };
+
   const isSubmitDisabled =
     Object.values(errors).some(error => error !== '') || Object.values(data).some(value => value === '');
+
+  const onInputBlur = ({target: {name, value}}: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const errorMessage = validateInputOnBlur(value, name);
+    setErrors({...errors, [name]: errorMessage});
+  };
 
   return {
     type: 'render',
@@ -58,6 +76,7 @@ export const useResetPasswordRequestPage = (
       errors,
       onInputChange,
       isSubmitDisabled,
+      onInputBlur,
     },
   };
 };
