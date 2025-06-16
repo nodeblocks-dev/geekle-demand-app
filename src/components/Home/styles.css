@@ -19,7 +19,8 @@
             margin-top: 42px;
             /* //remove 120 px from the left corner, Image should be 100% width of the container */
             clip-path: inset(0px 0px 0px 150px);
-            margin-left: -150px;
+            min-width: calc(100% + 150px);
+            transform: translateX(-150px);
         }
     
         .text-content {
@@ -86,9 +87,10 @@
         @media screen and (min-width: 680px) {
             img {
                 width: 70%;
+                min-width: auto;
                 margin-top: 0px;
                 clip-path: none;
-                margin-left: 0px;
+                transform: none;
             }
 
             .text-content {
