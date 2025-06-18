@@ -6,3 +6,8 @@ export const serviceEndpoints = {
   chat: import.meta.env.VITE_CHAT_SERVICE || 'https://chat-service-u4q6fb7vaq-an.a.run.app',
   order: import.meta.env.VITE_ORDER_SERVICE || 'https://order-service-u4q6fb7vaq-an.a.run.app',
 };
+
+export const siteEndpoints = {
+  privacyPolicy: import.meta.env.VITE_PRIVACY_POLICY_SERVICE || '#',
+  termsOfUse: import.meta.env.VITE_TERMS_OF_USE_SERVICE || 'https://geekle-supply-app-u4q6fb7vaq-an.a.run.app',
+};

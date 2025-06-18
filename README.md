@@ -1,6 +1,6 @@
-# Geekle Admin App
+# Geekle Engineer App
 
-This is the administration application for the Geekle platform. It provides interfaces for managing organizations, users, applications, and other administrative tasks.
+This is the engineer application for the Geekle platform. 
 
 ## Prerequisites
 
@@ -14,7 +14,7 @@ This is the administration application for the Geekle platform. It provides inte
 1. Clone the repository:
    ```bash
    git clone <repository-url>
-   cd geekle-admin-app
+   cd geekle-engineer-app
    ```
 
 2. Install dependencies:
@@ -34,6 +34,10 @@ VITE_ORGANIZATION_SERVICE=https://organization-service-u4q6fb7vaq-an.a.run.app
 VITE_CATALOG_SERVICE=https://catalog-service-u4q6fb7vaq-an.a.run.app
 VITE_CHAT_SERVICE=https://chat-service-u4q6fb7vaq-an.a.run.app
 VITE_ORDER_SERVICE=https://order-service-u4q6fb7vaq-an.a.run.app
+
+# Site Endpoints
+VITE_PRIVACY_POLICY_SERVICE=https://privacy-policy-service-u4q6fb7vaq-an.a.run.app
+VITE_TERMS_OF_USE_SERVICE=https://terms-of-use-service-u4q6fb7vaq-an.a.run.app
 ```
 
 > **Note:** The default values are provided in the code, but you can override them with your own endpoints if needed.
