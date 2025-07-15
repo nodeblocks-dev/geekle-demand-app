@@ -16,7 +16,13 @@ export const useOrdersPage = (
 
   const onFilter = async () => {
     updateState('ordersList', []);
-    await middleware.onFilterOrders();
+    await middleware.onFilterOrders(undefined, {
+      expand: ['lineItems.product'],
+      pagination: {
+        type: 'token',
+        limit: state.pageSize?.ordersList,
+      },
+    });
   };
 
   const filterOrders = (orderList?: CustomOrder[]) => {
@@ -30,12 +36,12 @@ export const useOrdersPage = (
 
       const now = new Date().getTime();
 
-      const isAfterSince = publication.since === '' ? true : now > new Date(publication.since).getTime();
-      const isBeforeUntil = publication.until === '' ? true : now < new Date(publication.until).getTime();
+      const isAfterSince = !publication?.since ? true : now > new Date(publication.since).getTime();
+      const isBeforeUntil = !publication?.until ? true : now < new Date(publication.until).getTime();
 
       const isInsideTimeRange = isAfterSince && isBeforeUntil;
 
-      return publication.status === 'ACTIVE' && isInsideTimeRange;
+      return publication?.status === 'ACTIVE' && isInsideTimeRange;
     });
   };
 
